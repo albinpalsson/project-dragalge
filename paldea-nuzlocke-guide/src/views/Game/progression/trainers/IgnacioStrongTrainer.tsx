@@ -57,8 +57,6 @@ export function IgnacioStrongTrainer() {
                     <ProgressionDescription>
                         Ignacio stands on a cliff on Glaseado Mountain, looking
                         down toward North Province (A3).
-                        <br />
-                        Consider stealing the Life Orb item from his Hypno.
                     </ProgressionDescription>
                     <BossRoster roster={roster} iconSize="lg" zoomedIcon />
                 </>

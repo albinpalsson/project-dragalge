@@ -56,8 +56,7 @@ export function SeverinoStrongTrainer() {
                     </ProgressionCardHeader>
                     <ProgressionDescription>
                         You can find Severino close to the Pokémon Center in
-                        South Province (A3). <br />
-                        Consider stealing the Leftovers item from his Skiddo.
+                        South Province (A3).
                     </ProgressionDescription>
                     <BossRoster roster={roster} iconSize="lg" zoomedIcon />
                 </>

@@ -55,7 +55,7 @@ export function AngelStrongTrainer() {
                         />
                     </ProgressionCardHeader>
                     <ProgressionDescription>
-                        Angel is found at the crossroads just east of Cortondo
+                        Angel is found at the crossroads just east of Cortondo.
                     </ProgressionDescription>
                     <BossRoster roster={roster} iconSize="lg" zoomedIcon />
                 </>
