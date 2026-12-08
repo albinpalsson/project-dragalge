@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { css } from '@project-dragalge/css-in-js';
+import { css, cx } from '@project-dragalge/css-in-js';
 
 interface RadioOption<TValue extends string> {
     value: TValue;
@@ -11,6 +11,7 @@ interface RadioGroupProps<TValue extends string> {
     value: TValue;
     options: readonly RadioOption<TValue>[];
     onChange: (value: TValue) => void;
+    inline?: boolean;
 }
 
 export function RadioGroup<TValue extends string>({
@@ -18,10 +19,11 @@ export function RadioGroup<TValue extends string>({
     value,
     options,
     onChange,
+    inline = false,
 }: RadioGroupProps<TValue>) {
     const name = useId();
     return (
-        <fieldset className={group}>
+        <fieldset className={inline ? cx(group, inlineGroup) : group}>
             <legend className={legendStyle}>{legend}</legend>
             {options.map((option) => (
                 <label className={radio} key={option.value}>
@@ -47,6 +49,12 @@ const group = css`
     margin: 0;
     padding: 0;
     border: 0;
+`;
+
+const inlineGroup = css`
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: var(--space-4);
 `;
 
 const legendStyle = css`

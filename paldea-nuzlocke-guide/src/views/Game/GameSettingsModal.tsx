@@ -69,7 +69,9 @@ export function GameSettingsModal() {
                         <GameSettingsPanel
                             value={draft}
                             onChange={handleChange}
-                            suggestions={pokemonQuery.data ?? []}
+                            suggestions={(pokemonQuery.data ?? []).map(
+                                (pokemon) => pokemon.name,
+                            )}
                             presets={presets}
                         />
                     )}

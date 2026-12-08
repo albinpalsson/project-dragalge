@@ -281,10 +281,24 @@ export async function getPokemon(
     };
 }
 
-export async function listAllPokemon(): Promise<string[]> {
+export interface PokemonListEntry {
+    name: string;
+    bst: number;
+}
+
+export async function listAllPokemon(): Promise<PokemonListEntry[]> {
     const db = await getPokemonDb();
     const rows = await db.selectFrom('pokemon').selectAll().execute();
-    return rows.map((row) => row.name);
+    return rows.map((row) => ({
+        name: row.name,
+        bst:
+            row.base_hp +
+            row.base_attack +
+            row.base_defense +
+            row.base_sp_attack +
+            row.base_sp_defense +
+            row.base_speed,
+    }));
 }
 
 export interface PokemonTypeCatalog {

@@ -5,6 +5,7 @@ import { Box } from './Box/Box';
 import { GameProvider, useGame } from './GameContext';
 import { useEvolutionGraphQuery } from '../../hooks/useEvolutionGraphQuery';
 import { usePersistentStorageRequest } from '../../hooks/usePersistentStorageRequest';
+import { usePokemonListQuery } from '../../hooks/usePokemonListQuery';
 import { usePokemonTypeCatalogQuery } from '../../hooks/usePokemonTypeCatalogQuery';
 import { ProgressionTimeline } from './progression/ProgressionTimeline';
 import {
@@ -13,6 +14,7 @@ import {
     useGameRunQuery,
 } from './queries';
 import { GameSettingsModal } from './GameSettingsModal';
+import { getAdvancedRuleBans, splitBanList } from '../../utils/advanced-rules';
 import {
     BAN_REASON,
     buildSpeciesBans,
@@ -103,10 +105,12 @@ function useGameBanReason(game: Game): GameBanReasonResult {
     const banListEntriesQuery = useBanListEntriesQuery(game.name);
     const evolutionGraphQuery = useEvolutionGraphQuery();
     const typeCatalogQuery = usePokemonTypeCatalogQuery();
+    const pokemonListQuery = usePokemonListQuery();
     const encounterRolls = encounterRollsQuery.data;
     const banListEntries = banListEntriesQuery.data;
     const evolutionGraph = evolutionGraphQuery.data;
     const typeCatalog = typeCatalogQuery.data;
+    const pokemonList = pokemonListQuery.data;
 
     // Walks the whole catalog, so it is kept apart from the encounter-driven
     // memo below.
@@ -121,13 +125,41 @@ function useGameBanReason(game: Game): GameBanReasonResult {
         );
     }, [game.settings, typeCatalog, evolutionGraph]);
 
+    const banList = useMemo(
+        () =>
+            banListEntries
+                ? splitBanList(
+                      banListEntries.map((entry) => entry.pokemon_name),
+                  )
+                : undefined,
+        [banListEntries],
+    );
+
+    const advancedRuleBans = useMemo(() => {
+        if (!banList || !evolutionGraph || !pokemonList) {
+            return undefined;
+        }
+        return getAdvancedRuleBans({
+            rules: banList.rules,
+            pokemonList,
+            graph: evolutionGraph,
+            applyToLines: game.settings.banFullEvolutionLines,
+        });
+    }, [
+        banList,
+        evolutionGraph,
+        pokemonList,
+        game.settings.banFullEvolutionLines,
+    ]);
+
     // Part of the game context value, so it must only change with its inputs.
     const getBanReason = useMemo<GetBanReason | undefined>(() => {
         if (
             !encounterRolls ||
-            !banListEntries ||
+            !banList ||
             !evolutionGraph ||
-            !typeCatalog
+            !typeCatalog ||
+            !advancedRuleBans
         ) {
             return undefined;
         }
@@ -141,7 +173,7 @@ function useGameBanReason(game: Game): GameBanReasonResult {
             .map((encounter) => encounter.pokemon_name);
 
         const speciesBans = buildSpeciesBans({
-            manualBanNames: banListEntries.map((entry) => entry.pokemon_name),
+            manualBanNames: banList.names,
             getEvolutionFamily: evolutionGraph.getEvolutionFamily,
             banFullEvolutionLines: game.settings.banFullEvolutionLines,
             dupesClauseEnabled: game.settings.dupesClauseEnabled,
@@ -153,8 +185,14 @@ function useGameBanReason(game: Game): GameBanReasonResult {
             if (speciesBan) {
                 return speciesBan;
             }
+            if (options?.ignoreRunRules) {
+                return undefined;
+            }
+            const ruleBan = advancedRuleBans.get(pokemonName);
+            if (ruleBan) {
+                return ruleBan;
+            }
             if (
-                !options?.ignoreMonoRun &&
                 monoRunEligibleNames &&
                 !monoRunEligibleNames.has(pokemonName)
             ) {
@@ -164,9 +202,10 @@ function useGameBanReason(game: Game): GameBanReasonResult {
         };
     }, [
         encounterRolls,
-        banListEntries,
+        banList,
         evolutionGraph,
         typeCatalog,
+        advancedRuleBans,
         monoRunEligibleNames,
         game.settings,
     ]);
@@ -175,7 +214,8 @@ function useGameBanReason(game: Game): GameBanReasonResult {
         encounterRollsQuery.isPending ||
         banListEntriesQuery.isPending ||
         evolutionGraphQuery.isPending ||
-        typeCatalogQuery.isPending
+        typeCatalogQuery.isPending ||
+        pokemonListQuery.isPending
     ) {
         return { status: 'pending' };
     }
@@ -191,6 +231,9 @@ function useGameBanReason(game: Game): GameBanReasonResult {
     }
     if (typeCatalogQuery.isError) {
         return { status: 'error', error: typeCatalogQuery.error };
+    }
+    if (pokemonListQuery.isError) {
+        return { status: 'error', error: pokemonListQuery.error };
     }
     if (!getBanReason) {
         return { status: 'pending' };

@@ -28,7 +28,7 @@ export function StarterCard({ isNext }: StarterCardProps) {
     const isBusy = encounterActions.isBusy || clearStarterMutation.isPending;
 
     const availableStarterChoices = STARTER_CHOICES.filter(
-        (choice) => !game.getBanReason(choice.name, { ignoreMonoRun: true }),
+        (choice) => !game.getBanReason(choice.name, { ignoreRunRules: true }),
     );
 
     const randomizeStarter = () => {
@@ -155,7 +155,7 @@ export function StarterCard({ isNext }: StarterCardProps) {
                                 {STARTER_CHOICES.map((starterChoice) => {
                                     const banReason = game.getBanReason(
                                         starterChoice.name,
-                                        { ignoreMonoRun: true },
+                                        { ignoreRunRules: true },
                                     );
                                     return (
                                         <li key={starterChoice.name}>

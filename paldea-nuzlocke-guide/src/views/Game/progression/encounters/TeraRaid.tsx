@@ -56,9 +56,9 @@ export function TeraRaid({ stars, isNext, zoomedIcon = true }: TeraRaidProps) {
         rows.length === 1 && rows[0].row.status !== 'pending'
             ? rows[0].row.status
             : undefined;
-    const suggestions = (pokemonQuery.data ?? []).filter(
-        (name) => !game.getBanReason(name),
-    );
+    const suggestions = (pokemonQuery.data ?? [])
+        .map((pokemon) => pokemon.name)
+        .filter((name) => !game.getBanReason(name));
     const addPokemon = (pokemonName: string) => {
         const sequence = nextTeraRaidSequence(
             rows.map(({ row }) => row.location_name),

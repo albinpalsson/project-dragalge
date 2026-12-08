@@ -1,4 +1,5 @@
 import type { GameSettings } from '../db/game-db/queries';
+import { parseAdvancedRule } from './advanced-rules';
 import { DEFAULT_BAN_PRESET } from './ban-list';
 
 export type SettingsPresetKey = 'fun' | 'challenging' | 'clean';
@@ -23,6 +24,33 @@ export function applyMonoRunRules(
         teraRaids: 'unlimited',
         releaseStarterEnabled: !hasStarterTypeMatch,
     };
+}
+
+// Every starter levels up into a Pokémon with a BST of 530.
+const STARTER_FINAL_EVOLUTION_BST = 530;
+
+function capRulesBanStarters(settings: FullGameSettingsValue): boolean {
+    return (
+        settings.banFullEvolutionLines &&
+        settings.banList.some((entry) => {
+            const rule = parseAdvancedRule(entry);
+            return (
+                rule?.kind === 'cap' && rule.value < STARTER_FINAL_EVOLUTION_BST
+            );
+        })
+    );
+}
+
+// Only flips the setting when a change starts or stops banning the starters,
+// so the player's own choice is kept otherwise.
+export function applyStarterReleaseRules(
+    previous: FullGameSettingsValue,
+    next: FullGameSettingsValue,
+): FullGameSettingsValue {
+    const startersBanned = capRulesBanStarters(next);
+    return startersBanned === capRulesBanStarters(previous)
+        ? next
+        : { ...next, releaseStarterEnabled: startersBanned };
 }
 
 export interface GameSettingsPreset {

@@ -51,7 +51,7 @@ export function NewGameDialog({ onClose, onOpenGame }: NewGameDialogProps) {
     const storedGames = useGameRunSnapshotsQuery();
     const presets = useBanListPresetOptions();
     const pokemonQuery = usePokemonListQuery();
-    const pokemon = pokemonQuery.data ?? [];
+    const pokemon = (pokemonQuery.data ?? []).map((entry) => entry.name);
 
     const defaultName = useMemo(
         () => generateDefaultGameName(variant),

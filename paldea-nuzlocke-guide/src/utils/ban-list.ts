@@ -1,3 +1,5 @@
+import type { AdvancedRuleText } from './advanced-rules';
+
 export const DEFAULT_BAN_PRESET = [
     'Chansey',
     'Gyarados',
@@ -22,11 +24,15 @@ export const BAN_REASON = {
     MonoRun: 'Not allowed in mono run',
 } as const;
 
-export type BanReason = (typeof BAN_REASON)[keyof typeof BAN_REASON];
+export type BanReason =
+    | (typeof BAN_REASON)[keyof typeof BAN_REASON]
+    | AdvancedRuleText;
 
 export type GetBanReason = (
     pokemonName: string,
-    options?: { ignoreMonoRun?: boolean },
+    // Skips the mono type and advanced rules. Starters use it, since the game
+    // needs one; the Release starter setting covers those rules instead.
+    options?: { ignoreRunRules?: boolean },
 ) => BanReason | undefined;
 
 interface BuildSpeciesBansInput {

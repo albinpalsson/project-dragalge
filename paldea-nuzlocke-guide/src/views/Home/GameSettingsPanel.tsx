@@ -1,13 +1,20 @@
 import { css } from '@project-dragalge/css-in-js';
 import { useState } from 'react';
+import { AdvancedRulesModal } from '../../components/AdvancedRulesModal';
 import { BadgeButton } from '../../components/Badge';
 import { Checkbox } from '../../components/Checkbox';
+import { IconButton } from '../../components/IconButton';
+import { BarChartIcon } from '../../components/icons';
 import { Modal } from '../../components/Modal';
 import { PokemonAutocomplete } from '../../components/PokemonAutocomplete';
 import { RandomizerModesGuide } from '../../components/RandomizerModesGuide';
 import { Select } from '../../components/Select';
 import { RANDOMIZER_MODE_OPTIONS } from '../../randomizer';
-import type { FullGameSettingsValue } from '../../utils/game-setting-presets';
+import { formatAdvancedRule } from '../../utils/advanced-rules';
+import {
+    applyStarterReleaseRules,
+    type FullGameSettingsValue,
+} from '../../utils/game-setting-presets';
 import { POKEMON_TYPES } from '../../utils/pokemon-types';
 
 interface Preset {
@@ -26,12 +33,15 @@ interface GameSettingsPanelProps {
 
 export function GameSettingsPanel({
     value,
-    onChange,
+    onChange: onSettingsChange,
     suggestions,
     presets,
 }: GameSettingsPanelProps) {
+    const onChange = (next: FullGameSettingsValue) =>
+        onSettingsChange(applyStarterReleaseRules(value, next));
     const banListSet = new Set(value.banList);
     const [isModesGuideOpen, setModesGuideOpen] = useState(false);
+    const [isAdvancedRulesOpen, setAdvancedRulesOpen] = useState(false);
     const monoRunTypeOptions = POKEMON_TYPES.map((type) => ({
         value: type,
         label: `${type.charAt(0).toUpperCase()}${type.slice(1)}`,
@@ -181,10 +191,23 @@ export function GameSettingsPanel({
             />
             <section className={section}>
                 <h3 className={banHeading}>Ban list</h3>
+                {isAdvancedRulesOpen && (
+                    <AdvancedRulesModal
+                        applyToLines={value.banFullEvolutionLines}
+                        onApplyToLinesChange={(banFullEvolutionLines) =>
+                            onChange({ ...value, banFullEvolutionLines })
+                        }
+                        onClose={() => setAdvancedRulesOpen(false)}
+                        onApply={(rule) => {
+                            addNames([formatAdvancedRule(rule)]);
+                            setAdvancedRulesOpen(false);
+                        }}
+                    />
+                )}
                 <Checkbox
-                    label="Ban full evolution lines"
+                    label="Apply bans to evolution lines"
                     checked={value.banFullEvolutionLines}
-                    title="When enabled, manual bans and presets also ban every Pokémon in the same evolution line."
+                    title="Pokémon bans also cover the rest of their evolution line."
                     onChange={(banFullEvolutionLines) =>
                         onChange({ ...value, banFullEvolutionLines })
                     }
@@ -215,11 +238,22 @@ export function GameSettingsPanel({
                         );
                     })}
                 </div>
-                <PokemonAutocomplete
-                    label="Add a Pokémon ban"
-                    suggestions={suggestions}
-                    onAdd={(name) => addNames([name])}
-                />
+                <div className={banInputRow}>
+                    <div className={banInputField}>
+                        <PokemonAutocomplete
+                            label="Add a Pokémon ban"
+                            suggestions={suggestions}
+                            onAdd={(name) => addNames([name])}
+                        />
+                    </div>
+                    <IconButton
+                        label="Advanced rules"
+                        className={advancedRulesButton}
+                        onClick={() => setAdvancedRulesOpen(true)}
+                    >
+                        <BarChartIcon />
+                    </IconButton>
+                </div>
                 <div className={banList}>
                     {value.banList.map((name) => (
                         <BadgeButton
@@ -308,6 +342,27 @@ const section = css`
     gap: var(--space-2);
     padding-top: var(--space-2);
     border-top: 0.1rem solid var(--color-border);
+`;
+
+const banInputRow = css`
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-1);
+`;
+
+const banInputField = css`
+    flex: 1;
+    min-width: 0;
+`;
+
+const advancedRulesButton = css`
+    && {
+        color: var(--color-text-muted);
+    }
+
+    &&:hover {
+        color: var(--color-text);
+    }
 `;
 
 const banHeading = css`

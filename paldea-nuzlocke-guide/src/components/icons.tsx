@@ -29,6 +29,15 @@ export function ListIcon() {
     );
 }
 
+export function BarChartIcon() {
+    return (
+        <svg viewBox="0 0 16 16" className={icon} aria-hidden="true">
+            <path d="M2 13.75h12" />
+            <path d="M4 11.25V7.5M8 11.25V3.5M12 11.25V6" />
+        </svg>
+    );
+}
+
 export function KebabIcon() {
     return (
         <svg viewBox="0 0 16 16" className={kebabIcon} aria-hidden="true">
