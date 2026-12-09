@@ -7,6 +7,7 @@ type LinkableView = Exclude<ActiveView, { view: 'home' } | { view: 'game' }>;
 const VIEW_HASHES: Record<LinkableView['view'], string> = {
     about: '#/about',
     friendship: '#/friendship',
+    ivCalculator: '#/iv-calculator',
     randomizerModes: '#/randomizer-modes',
     monoPlanner: '#/mono-planner',
     licenses: '#/licenses',

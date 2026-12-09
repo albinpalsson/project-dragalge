@@ -2,4 +2,5 @@
 // chunk: each alone is below the bundler's minChunkBytes and would be folded
 // back into the main file.
 export { About } from './About';
+export { IvCalculator } from './IvCalculator/IvCalculator';
 export { Licenses } from './Licenses';

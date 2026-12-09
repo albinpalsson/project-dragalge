@@ -28,10 +28,10 @@ import { track } from '../analytics/analytics';
 import { APP_VERSION } from '../analytics/config';
 
 // Home stays static: it is the landing view. Game and MonoPlanner are their
-// own chunks; About and Licenses share one chunk through a single import()
-// target. Friendship and RandomizerModes stay static: their guides are also
-// used from main-bundle and Game code, so lazy-loading them would move almost
-// nothing.
+// own chunks; About, Licenses and IvCalculator share one chunk through a
+// single import() target. Friendship and RandomizerModes stay static: their
+// guides are also used from main-bundle and Game code, so lazy-loading them
+// would move almost nothing.
 const Game = lazy(() =>
     import('./Game/Game').then((module) => ({ default: module.Game })),
 );
@@ -41,6 +41,11 @@ const About = lazy(() =>
 const Licenses = lazy(() =>
     import('./secondary-views').then((module) => ({
         default: module.Licenses,
+    })),
+);
+const IvCalculator = lazy(() =>
+    import('./secondary-views').then((module) => ({
+        default: module.IvCalculator,
     })),
 );
 const MonoPlanner = lazy(() =>
@@ -133,6 +138,13 @@ export function App() {
                         </MenuLink>
                         <MenuLink
                             secondary
+                            isCurrent={activeView.view === 'ivCalculator'}
+                            onClick={() => navigate({ view: 'ivCalculator' })}
+                        >
+                            IV calculator
+                        </MenuLink>
+                        <MenuLink
+                            secondary
                             isCurrent={activeView.view === 'monoPlanner'}
                             onClick={() => navigate({ view: 'monoPlanner' })}
                         >
@@ -216,6 +228,9 @@ export function App() {
                             />
                         )}
                         {activeView.view === 'friendship' && <Friendship />}
+                        {activeView.view === 'ivCalculator' && (
+                            <IvCalculator />
+                        )}
                         {activeView.view === 'randomizerModes' && (
                             <RandomizerModes />
                         )}
