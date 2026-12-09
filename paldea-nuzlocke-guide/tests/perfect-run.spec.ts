@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import {
     boxSection,
     cardFor,
@@ -446,14 +446,16 @@ async function inspectBossAndOwnedPokemon(page: Page, battle: string) {
         const moveDescription = bossPokemon
             .getByRole('button', { name: /description$/ })
             .first();
+        const tooltipOf = (trigger: Locator) =>
+            trigger.locator('xpath=following-sibling::*[@role="tooltip"]');
         await moveDescription.hover();
-        await expect(page.getByRole('tooltip')).toBeVisible();
+        await expect(tooltipOf(moveDescription)).toBeVisible();
         const ability = bossPokemon
             .locator('p')
             .filter({ hasText: 'Ability:' })
             .getByRole('button');
         await ability.hover();
-        await expect(page.getByRole('tooltip')).toBeVisible();
+        await expect(tooltipOf(ability)).toBeVisible();
 
         await bossPokemon
             .getByRole('button', { name: /type defenses$/ })
