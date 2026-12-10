@@ -82,6 +82,7 @@ export function AdvancedRulesModal({
                 inline
             />
             <TextField
+                className={bstField}
                 label="Base stat total"
                 type="number"
                 value={text}
@@ -122,6 +123,14 @@ const intro = css`
     margin: 0;
     color: var(--color-text-secondary);
     font-size: var(--font-size-sm);
+`;
+
+const bstField = css`
+    color-scheme: dark;
+
+    :root[data-theme='light'] & {
+        color-scheme: light;
+    }
 `;
 
 const linesRow = css`
