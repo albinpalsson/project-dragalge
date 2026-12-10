@@ -351,3 +351,21 @@ test('Home game card name can be edited', async ({ page }) => {
     ).toBeVisible();
     await expect(page.getByText('first-run', { exact: true })).toHaveCount(0);
 });
+
+test('the chosen game version is remembered', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Start New Game' }).click();
+    await page.getByLabel('Version').selectOption('v');
+
+    await page.reload();
+    await page.getByRole('button', { name: 'Start New Game' }).click();
+    await expect(page.getByLabel('Version')).toHaveValue('v');
+
+    await page.goto('/#/mono-planner');
+    await expect(page.getByLabel('Version')).toHaveValue('v');
+    await page.getByLabel('Version').selectOption('s');
+
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Start New Game' }).click();
+    await expect(page.getByLabel('Version')).toHaveValue('s');
+});

@@ -47,9 +47,7 @@ export async function createGame(
     { preset = 'Fun', variant = 's', custom }: CreateGameSettings = {},
 ) {
     await page.getByRole('button', { name: 'Start New Game' }).click();
-    if (variant === 'v') {
-        await page.getByLabel('Version').selectOption('v');
-    }
+    await page.getByLabel('Version').selectOption(variant);
     await page.getByLabel('Name (optional)').fill(name);
     await page.getByRole('button', { name: preset, exact: true }).click();
     await page.getByRole('button', { name: 'Next', exact: true }).click();

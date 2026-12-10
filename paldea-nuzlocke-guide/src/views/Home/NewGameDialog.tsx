@@ -30,6 +30,10 @@ import {
 } from '../../analytics/analytics';
 import type { AnalyticsConsent } from '../../analytics/consent';
 import { ConsentStep } from '../../analytics/ConsentStep';
+import {
+    getStoredGameVariant,
+    setStoredGameVariant,
+} from '../../game-variant-storage';
 
 interface NewGameDialogProps {
     onClose: () => void;
@@ -40,7 +44,9 @@ export function NewGameDialog({ onClose, onOpenGame }: NewGameDialogProps) {
     const [startStep, setStartStep] = useState<
         'basics' | 'settings' | 'consent'
     >('basics');
-    const [variant, setVariant] = useState<GameVariant>('s');
+    const [variant, setVariant] = useState<GameVariant>(
+        () => getStoredGameVariant() ?? 's',
+    );
     const [presetKey, setPresetKey] = useState<SettingsPresetKey>('fun');
     const [name, setName] = useState('');
     const [gameSettings, setGameSettings] = useState(() =>
@@ -57,6 +63,11 @@ export function NewGameDialog({ onClose, onOpenGame }: NewGameDialogProps) {
         () => generateDefaultGameName(variant),
         [variant],
     );
+
+    const selectVariant = (nextVariant: GameVariant) => {
+        setVariant(nextVariant);
+        setStoredGameVariant(nextVariant);
+    };
 
     const selectPreset = (nextPresetKey: SettingsPresetKey) => {
         setPresetKey(nextPresetKey);
@@ -115,7 +126,7 @@ export function NewGameDialog({ onClose, onOpenGame }: NewGameDialogProps) {
                 {startStep === 'basics' ? (
                     <BasicsStep
                         variant={variant}
-                        onVariantChange={setVariant}
+                        onVariantChange={selectVariant}
                         name={name}
                         onNameChange={setName}
                         defaultName={defaultName}

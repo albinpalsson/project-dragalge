@@ -2,6 +2,10 @@ import { css } from '@project-dragalge/css-in-js';
 import { useEffect, useMemo, useState } from 'react';
 import { Checkbox } from '../../components/Checkbox';
 import { Select } from '../../components/Select';
+import {
+    getStoredGameVariant,
+    setStoredGameVariant,
+} from '../../game-variant-storage';
 import { useEvolutionGraphQuery } from '../../hooks/useEvolutionGraphQuery';
 import { usePokemonTypeCatalogQuery } from '../../hooks/usePokemonTypeCatalogQuery';
 import { POKEMON_TYPES } from '../../utils/pokemon-types';
@@ -58,10 +62,10 @@ const STARTER_OPTIONS = [
 ];
 
 export function MonoPlanner() {
-    const [settings, setSettings] = useState<PlannerSettings>(() => ({
-        ...DEFAULT_SETTINGS,
-        ...loadPlannerSettings(),
-    }));
+    const [settings, setSettings] = useState<PlannerSettings>(() => {
+        const saved = { ...DEFAULT_SETTINGS, ...loadPlannerSettings() };
+        return { ...saved, variant: getStoredGameVariant() ?? saved.variant };
+    });
     const data = usePlannerData();
 
     useEffect(() => savePlannerSettings(settings), [settings]);
@@ -151,9 +155,11 @@ export function MonoPlanner() {
                 <Select
                     label="Version"
                     value={variant}
-                    onChange={(value) =>
-                        update({ variant: value === 'v' ? 'v' : 's' })
-                    }
+                    onChange={(value) => {
+                        const nextVariant = value === 'v' ? 'v' : 's';
+                        setStoredGameVariant(nextVariant);
+                        update({ variant: nextVariant });
+                    }}
                     options={VERSION_OPTIONS}
                 />
                 <Select
