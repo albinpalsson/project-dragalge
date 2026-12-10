@@ -63,6 +63,7 @@ import { WestProvinceAreaThree } from './encounters/WestProvinceAreaThree';
 import { WestProvinceAreaTwo } from './encounters/WestProvinceAreaTwo';
 import { ReleaseStarter } from './ReleaseStarter';
 import { ChanseyLevelingTip } from './ChanseyLevelingTip';
+import { HyperTrainingTip } from './HyperTrainingTip';
 import { FourthBadgeShoppingTip, MintsTip } from './ShoppingTips';
 import {
     AsadoDesertTrainerTip,
@@ -154,6 +155,7 @@ const PROGRESSION_COMPONENTS: Record<
     'casseroya-lake': CasseroyaLake,
     'socarrat-trail': SocarratTrail,
     'chansey-leveling-tip': ChanseyLevelingTip,
+    'hyper-training-tip': HyperTrainingTip,
     'eri-fighting-star': EriFightingStar,
     'dondozo-false-dragon-titan': DondozoFalseDragonTitan,
     'rika-elite-four': RikaEliteFour,

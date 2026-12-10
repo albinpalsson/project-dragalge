@@ -2,8 +2,9 @@ import { css } from '@project-dragalge/css-in-js';
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { BossBattleProgressRow } from '../../../db/game-db/queries';
 import { useStarter } from '../../../hooks/useStarter';
+import { splitBanList } from '../../../utils/advanced-rules';
 import { useGame } from '../GameContext';
-import { useBossBattleProgressQuery } from '../queries';
+import { useBanListEntriesQuery, useBossBattleProgressQuery } from '../queries';
 import { getProgressionComponent } from './progression-components';
 import {
     getVisibleProgressionItems,
@@ -43,16 +44,22 @@ function LoadedProgressionTimeline({
 }: LoadedProgressionTimelineProps) {
     const game = useGame();
     const starter = useStarter();
+    const banListEntries = useBanListEntriesQuery(game.name).data ?? [];
+    const { rules } = splitBanList(
+        banListEntries.map((entry) => entry.pokemon_name),
+    );
+    const progressionState = {
+        settings: game.settings,
+        encounters: game.encounters,
+        hasBstRule: rules.length > 0,
+    };
     const progression = calculateProgression(
-        { settings: game.settings, encounters: game.encounters },
+        progressionState,
         bossProgress,
         starter,
     );
     const visibleItems = indexProgressionItems(
-        getVisibleProgressionItems({
-            settings: game.settings,
-            encounters: game.encounters,
-        }),
+        getVisibleProgressionItems(progressionState),
     );
     // Keep the canonical start stable for this visit as settings change visibility.
     const [startIndex] = useState(() =>
