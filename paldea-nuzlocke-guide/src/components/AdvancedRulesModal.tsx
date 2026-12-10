@@ -87,7 +87,7 @@ export function AdvancedRulesModal({
                 type="number"
                 value={text}
                 onChange={setText}
-                placeholder="e.g. 450"
+                placeholder={kind === 'cap' ? 'e.g. 480' : 'e.g. 400'}
                 help={summary}
                 prefix={kind === 'cap' ? '>' : '<'}
             />
