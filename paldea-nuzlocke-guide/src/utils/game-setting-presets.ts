@@ -96,7 +96,7 @@ export const SETTINGS_PRESETS: readonly GameSettingsPreset[] = [
         defaults: {
             ...CLEAN_FULL_SETTINGS,
             randomizerMode: 'weighted',
-            banList: [...DEFAULT_BAN_PRESET, 'Garchomp', 'Salamance'].filter(
+            banList: [...DEFAULT_BAN_PRESET, 'Garchomp', 'Salamence'].filter(
                 (b) => b !== 'Skeledirge',
             ),
             banFullEvolutionLines: true,
