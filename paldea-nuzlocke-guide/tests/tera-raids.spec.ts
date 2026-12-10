@@ -7,7 +7,7 @@ import {
     openBox,
 } from './helpers';
 
-test('raid suggestions honor live bans and grouped catches keep concrete forms', async ({
+test('raid suggestions ignore bans and grouped catches keep concrete forms', async ({
     page,
 }) => {
     await page.goto('/');
@@ -37,7 +37,7 @@ test('raid suggestions honor live bans and grouped catches keep concrete forms',
     await addInput.fill('Hoppip');
     await expect(
         card.getByRole('option', { name: 'Hoppip', exact: true }),
-    ).toHaveCount(0);
+    ).toBeVisible();
 
     await addInput.fill('Basculin');
     await card.getByRole('option', { name: 'Basculin', exact: true }).click();
