@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox } from '../../../../components/Checkbox';
 import { EncounterCollapsedSummary } from '../../../../components/EncounterCollapsedSummary';
 import { EncounterHeader } from '../../../../components/EncounterHeader';
 import { EncounterTable } from '../../../../components/EncounterTable';
@@ -8,17 +9,28 @@ import { RollActions } from '../../../../components/RollActions';
 import { RollResult } from '../../../../components/RollResult';
 import { useEncounterActions } from '../../../../hooks/useEncounterActions';
 import { useEncounterRoll } from '../../../../hooks/useEncounterRoll';
+import { usePersistentGameState } from '../../../../hooks/usePersistentGameState';
+import type { LocationEncounterView } from '../../../../db/pokemon-data/queries';
+import { useGame } from '../../GameContext';
 import { useLocationEncounterCandidates } from '../../queries';
 
 const LOCATION_NAME = 'North Province (Area Two)';
+
+const EARLY_SUB_AREAS = ['Lake', 'Bamboo Forest'];
 
 interface NorthProvinceAreaTwoProps {
     isNext?: boolean;
 }
 
 export function NorthProvinceAreaTwo({ isNext }: NorthProvinceAreaTwoProps) {
+    const game = useGame();
     const encountersQuery = useLocationEncounterCandidates(LOCATION_NAME);
     const encounterRoll = useEncounterRoll(LOCATION_NAME);
+    const [includeLateAreas, setIncludeLateAreas] = usePersistentGameState(
+        game.name,
+        'NPA2-include-late-sub-areas',
+        false,
+    );
     const [isTableExpanded, setTableExpanded] = useState(false);
     const encounterActions = useEncounterActions();
 
@@ -36,6 +48,11 @@ export function NorthProvinceAreaTwo({ isNext }: NorthProvinceAreaTwoProps) {
     }
 
     const { allEncounters, rollableEncounters } = encountersQuery.data;
+    const activeEncounters = filter(allEncounters, includeLateAreas);
+    const activeRollableEncounters = filter(
+        rollableEncounters,
+        includeLateAreas,
+    );
 
     return (
         <ProgressionCard
@@ -47,7 +64,7 @@ export function NorthProvinceAreaTwo({ isNext }: NorthProvinceAreaTwoProps) {
                 <EncounterCollapsedSummary
                     locationName={LOCATION_NAME}
                     encounterRoll={encounterRoll}
-                    encounters={allEncounters}
+                    encounters={activeEncounters}
                     isNext={isNext}
                     onExpand={expand}
                 />
@@ -58,24 +75,30 @@ export function NorthProvinceAreaTwo({ isNext }: NorthProvinceAreaTwoProps) {
                     <EncounterHeader
                         location={encountersQuery.data.location}
                         encounterRoll={encounterRoll}
-                        encounters={allEncounters}
+                        encounters={activeEncounters}
                         canCollapse
                         onCollapse={collapse}
+                    />
+                    <Checkbox
+                        label="Include plateau sub-areas (Rocky Area, Cave, Flower, Ruins)"
+                        checked={includeLateAreas}
+                        title="These sub-areas are on the plateau, which you can't reach until you defeat Eri or the False Dragon Titan."
+                        onChange={setIncludeLateAreas}
                     />
                     <RollResult encounterRoll={encounterRoll} />
                     <RollActions
                         locationName={LOCATION_NAME}
-                        encounters={rollableEncounters}
+                        encounters={activeRollableEncounters}
                     />
                     <EncounterTableToggle
                         expanded={isTableExpanded}
-                        count={allEncounters.length}
+                        count={activeEncounters.length}
                         onToggle={() => setTableExpanded((value) => !value)}
                     />
                     {isTableExpanded && (
                         <EncounterTable
                             encounterRoll={encounterRoll}
-                            encounters={allEncounters}
+                            encounters={activeEncounters}
                             disabled={encounterActions.isBusy}
                             onPick={(pokemonName) =>
                                 encounterActions.rollEncounter(
@@ -89,4 +112,15 @@ export function NorthProvinceAreaTwo({ isNext }: NorthProvinceAreaTwoProps) {
             )}
         </ProgressionCard>
     );
+}
+
+function filter(
+    encounters: LocationEncounterView[],
+    includeLateAreas: boolean,
+): LocationEncounterView[] {
+    return includeLateAreas
+        ? encounters
+        : encounters.filter((encounter) =>
+              EARLY_SUB_AREAS.includes(encounter.subArea),
+          );
 }
