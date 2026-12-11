@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { EncounterCollapsedSummary } from '../../../../components/EncounterCollapsedSummary';
 import { EncounterHeader } from '../../../../components/EncounterHeader';
 import { EncounterTable } from '../../../../components/EncounterTable';
-import { EncounterTableToggle } from '../../../../components/EncounterTableToggle';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
 import { RollActions } from '../../../../components/RollActions';
 import { RollResult } from '../../../../components/RollResult';
@@ -67,24 +66,19 @@ export function WestProvinceAreaTwo({ isNext }: WestProvinceAreaTwoProps) {
                         locationName={LOCATION_NAME}
                         encounters={rollableEncounters}
                     />
-                    <EncounterTableToggle
+                    <EncounterTable
                         expanded={isTableExpanded}
-                        count={allEncounters.length}
                         onToggle={() => setTableExpanded((value) => !value)}
+                        encounterRoll={encounterRoll}
+                        encounters={allEncounters}
+                        disabled={encounterActions.isBusy}
+                        onPick={(pokemonName) =>
+                            encounterActions.rollEncounter(
+                                pokemonName,
+                                LOCATION_NAME,
+                            )
+                        }
                     />
-                    {isTableExpanded && (
-                        <EncounterTable
-                            encounterRoll={encounterRoll}
-                            encounters={allEncounters}
-                            disabled={encounterActions.isBusy}
-                            onPick={(pokemonName) =>
-                                encounterActions.rollEncounter(
-                                    pokemonName,
-                                    LOCATION_NAME,
-                                )
-                            }
-                        />
-                    )}
                 </>
             )}
         </ProgressionCard>

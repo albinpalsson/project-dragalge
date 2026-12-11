@@ -219,6 +219,77 @@ test('caught encounters update dupes and preserve manual, dupes, and mono reason
     await page.getByRole('button', { name: 'Close dialog' }).click();
 });
 
+test('the Eligible switch hides banned rows on every card and is remembered', async ({
+    page,
+}) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Start New Game' }).click();
+    await page.getByLabel('Name (optional)').fill('eligible-switch-run');
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await page.getByRole('checkbox', { name: 'Dupes clause' }).check();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    await chooseAnalyticsConsentIfPrompted(page);
+
+    const pocoPathCard = cardFor(page, 'Poco Path').first();
+    await pocoPathCard.click();
+    await pocoPathCard.getByRole('button', { name: 'Show encounters' }).click();
+    await pocoPathCard
+        .getByRole('button', { name: 'Pick Hoppip', exact: true })
+        .first()
+        .click();
+    await resolveEncounter(page, 'Poco Path', 'Caught');
+
+    const areaCard = cardFor(page, 'South Province (A1)').first();
+    await areaCard.click();
+    const showButton = areaCard.getByRole('button', {
+        name: 'Show encounters',
+    });
+    const count = (await showButton.innerText()).match(/\d+/)?.[0];
+    await showButton.click();
+
+    const hoppipRows = areaCard.locator('tbody tr', { hasText: 'Hoppip' });
+    await expect(hoppipRows.first()).toContainText('Dupes clause');
+    await areaCard.getByText('Eligible', { exact: true }).click();
+    await expect(hoppipRows).toHaveCount(0);
+    await expect(
+        areaCard.getByRole('button', { name: 'Hide encounters' }),
+    ).toContainText(`Hide ${count} encounters`);
+
+    // Another table follows once reopened, and keeps its caught Pokemon listed.
+    await pocoPathCard.getByRole('button', { name: 'Hide encounters' }).click();
+    await pocoPathCard.getByRole('button', { name: 'Show encounters' }).click();
+    await expect(
+        pocoPathCard.getByRole('switch', { name: 'Eligible only' }),
+    ).toBeChecked();
+    await expect(
+        pocoPathCard.locator('tr[data-picked="true"]').first(),
+    ).toContainText('Hoppip');
+
+    await waitForPersistence(page);
+    await page.reload();
+    await areaCard.click();
+    await areaCard.getByRole('button', { name: 'Show encounters' }).click();
+    await expect(
+        areaCard.getByRole('switch', { name: 'Eligible only' }),
+    ).toBeChecked();
+    await expect(hoppipRows).toHaveCount(0);
+
+    await areaCard.getByText('All', { exact: true }).first().click();
+    await expect(hoppipRows.first()).toContainText('Dupes clause');
+
+    // No Dragon types live here, so a Dragon mono run leaves nothing to list.
+    await areaCard.getByText('Eligible', { exact: true }).click();
+    await page.getByRole('button', { name: 'Game settings' }).click();
+    await page.getByLabel('Mono type run').check();
+    await page
+        .getByRole('combobox', { name: 'Mono type', exact: true })
+        .selectOption('dragon');
+    await page.getByRole('button', { name: 'Close dialog' }).click();
+    await expect(areaCard.locator('tbody tr')).toHaveText([
+        'No eligible encounters here.',
+    ]);
+});
+
 test('evolution preserves the original grouped encounter name and icon', async ({
     page,
 }) => {

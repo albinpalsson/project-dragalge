@@ -4,7 +4,6 @@ import { EncounterCollapsedSummary } from '../../../../components/EncounterColla
 import { ProgressionDescription } from '../../../../components/ProgressionDescription';
 import { EncounterHeader } from '../../../../components/EncounterHeader';
 import { EncounterTable } from '../../../../components/EncounterTable';
-import { EncounterTableToggle } from '../../../../components/EncounterTableToggle';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
 import { RollActions } from '../../../../components/RollActions';
 import { RollResult } from '../../../../components/RollResult';
@@ -86,25 +85,19 @@ export function InletGrotto({ isNext }: InletGrottoProps) {
                         encounters={rollableEncounters}
                     />
 
-                    <EncounterTableToggle
+                    <EncounterTable
                         expanded={isTableExpanded}
-                        count={allEncounters.length}
                         onToggle={() => setTableExpanded((value) => !value)}
+                        encounterRoll={encounterRoll}
+                        encounters={allEncounters}
+                        disabled={encounterActions.isBusy}
+                        onPick={(pokemonName) =>
+                            encounterActions.rollEncounter(
+                                pokemonName,
+                                LOCATION_NAME,
+                            )
+                        }
                     />
-
-                    {isTableExpanded && (
-                        <EncounterTable
-                            encounterRoll={encounterRoll}
-                            encounters={allEncounters}
-                            disabled={encounterActions.isBusy}
-                            onPick={(pokemonName) =>
-                                encounterActions.rollEncounter(
-                                    pokemonName,
-                                    LOCATION_NAME,
-                                )
-                            }
-                        />
-                    )}
                 </>
             )}
         </ProgressionCard>

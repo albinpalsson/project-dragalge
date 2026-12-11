@@ -3,7 +3,6 @@ import { Checkbox } from '../../../../components/Checkbox';
 import { EncounterCollapsedSummary } from '../../../../components/EncounterCollapsedSummary';
 import { EncounterHeader } from '../../../../components/EncounterHeader';
 import { EncounterTable } from '../../../../components/EncounterTable';
-import { EncounterTableToggle } from '../../../../components/EncounterTableToggle';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
 import { RollActions } from '../../../../components/RollActions';
 import { RollResult } from '../../../../components/RollResult';
@@ -90,24 +89,19 @@ export function NorthProvinceAreaTwo({ isNext }: NorthProvinceAreaTwoProps) {
                         locationName={LOCATION_NAME}
                         encounters={activeRollableEncounters}
                     />
-                    <EncounterTableToggle
+                    <EncounterTable
                         expanded={isTableExpanded}
-                        count={activeEncounters.length}
                         onToggle={() => setTableExpanded((value) => !value)}
+                        encounterRoll={encounterRoll}
+                        encounters={activeEncounters}
+                        disabled={encounterActions.isBusy}
+                        onPick={(pokemonName) =>
+                            encounterActions.rollEncounter(
+                                pokemonName,
+                                LOCATION_NAME,
+                            )
+                        }
                     />
-                    {isTableExpanded && (
-                        <EncounterTable
-                            encounterRoll={encounterRoll}
-                            encounters={activeEncounters}
-                            disabled={encounterActions.isBusy}
-                            onPick={(pokemonName) =>
-                                encounterActions.rollEncounter(
-                                    pokemonName,
-                                    LOCATION_NAME,
-                                )
-                            }
-                        />
-                    )}
                 </>
             )}
         </ProgressionCard>

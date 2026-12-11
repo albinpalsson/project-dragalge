@@ -30,6 +30,7 @@ html {
     --color-info: #6aa8ff;
     --color-info-bg: rgba(106, 168, 255, 0.15);
     --color-picked-row: #2d344b;
+    --color-table-head: #3a3646;
     --color-link: #c4c4c4;
     --color-link-hover: #eeeeee;
     --color-on-primary: #1a1a2e;
@@ -37,6 +38,8 @@ html {
     --color-google-bg: #131314;
     --color-google-border: #8e918f;
     --color-google-text: #e3e3e3;
+    --color-switch-thumb: var(--color-border);
+    --color-switch-thumb-text: var(--color-text);
 
     --space-1: 0.4rem;
     --space-2: 0.8rem;
@@ -91,6 +94,7 @@ html {
     --color-info: #1f5fbf;
     --color-info-bg: rgba(31, 95, 191, 0.1);
     --color-picked-row: #e9eff9;
+    --color-table-head: #ddd7e2;
     --color-link: #525252;
     --color-link-hover: #333333;
     --color-on-primary: #ffffff;
@@ -98,6 +102,8 @@ html {
     --color-google-bg: #ffffff;
     --color-google-border: #747775;
     --color-google-text: #1f1f1f;
+    --color-switch-thumb: var(--color-border);
+    --color-switch-thumb-text: var(--color-text);
 
     --shadow-sm: 0 0.1rem 0.3rem rgba(26, 26, 46, 0.12);
     --shadow-md: 0 0.4rem 1.2rem rgba(26, 26, 46, 0.16);
