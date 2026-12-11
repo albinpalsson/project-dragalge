@@ -46,26 +46,23 @@ export const STATS_IGNORE_PATTERNS: string[] = [
     '*Partner*',
 ];
 
-// Pokemon whose pages have two same-heading stat blocks due to old-gen stat changes
-export const LATE_GEN_STAT_CHANGES = new Set<string>([
-    'Bonsly',
-    'Pikachu',
-    'Masquerain',
-    'Meditite',
-    'Azumarill',
-    'Jumpluff',
-    'Pelipper',
-    'Electrode',
-    'Ampharos',
-    'Medicham',
-    'Beartic',
-    'Cryogonal',
-    'Wigglytuff',
-    'Staraptor',
-    'Qwilfish',
-    'Raichu',
-    'Dugtrio',
-]);
+// Scarlet and Violet, the games the app is about
+const APP_GENERATION = 9;
+
+const ROMAN_NUMERALS = [
+    'I',
+    'II',
+    'III',
+    'IV',
+    'V',
+    'VI',
+    'VII',
+    'VIII',
+    'IX',
+    'X',
+    'XI',
+    'XII',
+];
 
 function matchesIgnorePattern(heading: string, pattern: string): boolean {
     if (!pattern.includes('*')) {
@@ -442,10 +439,14 @@ function collectStatsBlocks(
     return results.sort((a, b) => a.start - b.start);
 }
 
-function findPrecedingHeading(wikitext: string, blockStart: number): string {
+function findPrecedingHeading(
+    wikitext: string,
+    blockStart: number,
+    maxDepth = 5,
+): string {
     const before = wikitext.slice(0, blockStart);
     let last = '';
-    const re = /^={2,5}([^=\n]+)={2,5}/gm;
+    const re = new RegExp(`^={2,${maxDepth}}([^=\\n]+)={2,${maxDepth}}`, 'gm');
     while (true) {
         const m = re.exec(before);
         if (m === null) {
@@ -454,6 +455,27 @@ function findPrecedingHeading(wikitext: string, blockStart: number): string {
         last = m[1].trim();
     }
     return last;
+}
+
+// True for headings such as "Generations III-VI" or "Generation VII onward" when
+// their range includes the generation.
+function headingCoversGeneration(heading: string, generation: number): boolean {
+    const plain = heading
+        .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1')
+        .replace(/\{\{gen\|([IVX]+)\}\}/gi, '$1');
+    const match =
+        /^Generations? ([IVX]+)(?: ?[-–] ?(?:Generation )?([IVX]+)|( onwards?))?$/.exec(
+            plain,
+        );
+    if (!match) {
+        return false;
+    }
+    const [, first, last, onwards] = match;
+    const from = ROMAN_NUMERALS.indexOf(first) + 1;
+    const to = onwards
+        ? Number.POSITIVE_INFINITY
+        : ROMAN_NUMERALS.indexOf(last ?? first) + 1;
+    return from <= generation && generation <= to;
 }
 
 function getNumParam(block: string, key: string): number {
@@ -503,35 +525,16 @@ export function parseBaseStats(
     });
     const candidates =
         formStats.length > 0 ? formStats : relevant.length > 0 ? relevant : all;
-    if (candidates.length === 1) {
-        return parseStatsBlock(candidates[0].block);
-    }
-    const allStats = candidates.map((c) => parseStatsBlock(c.block));
-    const first = allStats[0];
-    const allMatch = allStats.every(
-        (s) =>
-            s.base_hp === first.base_hp &&
-            s.base_attack === first.base_attack &&
-            s.base_defense === first.base_defense &&
-            s.base_sp_attack === first.base_sp_attack &&
-            s.base_sp_defense === first.base_sp_defense &&
-            s.base_speed === first.base_speed,
+    // A page can list several sets of stats for one Pokémon, split by level-6
+    // headings. Without one for our generation, the first is the main series
+    // one: side games such as Legends: Z-A are listed after it.
+    const current = candidates.find(({ start }) =>
+        headingCoversGeneration(
+            findPrecedingHeading(wikitext, start, 6),
+            APP_GENERATION,
+        ),
     );
-    if (allMatch) {
-        return first;
-    }
-    const headings = candidates.map(({ start }) =>
-        findPrecedingHeading(wikitext, start),
-    );
-    const allSameHeading = headings.every((h) => h === headings[0]);
-    if (
-        allSameHeading &&
-        pokemonName &&
-        LATE_GEN_STAT_CHANGES.has(pokemonName.replace(/\s*\([^)]+\)$/, ''))
-    ) {
-        return parseStatsBlock(candidates[candidates.length - 1].block);
-    }
-    return null;
+    return parseStatsBlock((current ?? candidates[0]).block);
 }
 
 export function parseTypes(
