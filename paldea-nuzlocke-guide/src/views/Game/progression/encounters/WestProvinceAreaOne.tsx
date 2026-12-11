@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Checkbox } from '../../../../components/Checkbox';
 import { EncounterCollapsedSummary } from '../../../../components/EncounterCollapsedSummary';
 import { EncounterHeader } from '../../../../components/EncounterHeader';
 import { EncounterTable } from '../../../../components/EncounterTable';
+import { LocationFilterCheckbox } from '../../../../components/LocationFilterCheckbox';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
 import { RollActions } from '../../../../components/RollActions';
 import { RollResult } from '../../../../components/RollResult';
@@ -74,7 +74,7 @@ export function WestProvinceAreaOne({ isNext }: WestProvinceAreaOneProps) {
                         canCollapse
                         onCollapse={collapse}
                     />
-                    <Checkbox
+                    <LocationFilterCheckbox
                         label="Include ocean encounters"
                         checked={!excludeOcean}
                         title="Ocean encounters become accessible after you defeat the Open Sky Titan."

@@ -5,6 +5,7 @@ interface CheckboxProps {
     checked: boolean;
     disabled?: boolean;
     title?: string;
+    className?: string;
     onChange: (checked: boolean) => void;
 }
 
@@ -13,11 +14,17 @@ export function Checkbox({
     checked,
     disabled = false,
     title,
+    className,
     onChange,
 }: CheckboxProps) {
     return (
         <label
-            className={cx(checkbox, !disabled && clickableStyle, disabled && disabledStyle)}
+            className={cx(
+                checkbox,
+                !disabled && clickableStyle,
+                disabled && disabledStyle,
+                className,
+            )}
             title={title}
         >
             <input

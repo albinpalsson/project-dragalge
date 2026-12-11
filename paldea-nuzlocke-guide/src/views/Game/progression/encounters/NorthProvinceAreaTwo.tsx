@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Checkbox } from '../../../../components/Checkbox';
 import { EncounterCollapsedSummary } from '../../../../components/EncounterCollapsedSummary';
 import { EncounterHeader } from '../../../../components/EncounterHeader';
 import { EncounterTable } from '../../../../components/EncounterTable';
+import { LocationFilterCheckbox } from '../../../../components/LocationFilterCheckbox';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
 import { RollActions } from '../../../../components/RollActions';
 import { RollResult } from '../../../../components/RollResult';
@@ -78,7 +78,7 @@ export function NorthProvinceAreaTwo({ isNext }: NorthProvinceAreaTwoProps) {
                         canCollapse
                         onCollapse={collapse}
                     />
-                    <Checkbox
+                    <LocationFilterCheckbox
                         label="Include plateau sub-areas (Rocky Area, Cave, Flower, Ruins)"
                         checked={includeLateAreas}
                         title="These sub-areas are on the plateau, which you can't reach until you defeat Eri or the False Dragon Titan."

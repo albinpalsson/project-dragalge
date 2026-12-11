@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Checkbox } from '../../../../components/Checkbox';
 import { EncounterCollapsedSummary } from '../../../../components/EncounterCollapsedSummary';
 import { EncounterHeader } from '../../../../components/EncounterHeader';
 import { EncounterTable } from '../../../../components/EncounterTable';
+import { LocationFilterCheckbox } from '../../../../components/LocationFilterCheckbox';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
 import { RollActions } from '../../../../components/RollActions';
 import { RollResult } from '../../../../components/RollResult';
@@ -74,7 +74,7 @@ export function PocoPath({ isNext }: PocoPathProps) {
                         onCollapse={collapse}
                     />
 
-                    <Checkbox
+                    <LocationFilterCheckbox
                         label="Include ocean/beach encounters"
                         checked={includeOcean}
                         title="Beach encounters become accessible after the Naranja Academy (Scarlet) or Uva Academy (Violet) introduction and the first rival battle. You can save this encounter for later."
