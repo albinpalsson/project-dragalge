@@ -1,21 +1,21 @@
 import { css, cx } from '@project-dragalge/css-in-js';
 import {
-    getEncounterOdds,
     RANDOMIZER_MODE_OPTIONS,
     type RandomizableEncounter,
 } from '../randomizer';
+import { formatChance } from '../utils/encounter-formatters';
+import { getEncounterOddsRows } from '../utils/encounter-table-rows';
 
 export function RandomizerModesGuide() {
-    const results = getEncounterOdds(EXAMPLE_ENCOUNTERS, 'weighted').map(
-        (odds) => odds.pokemonName,
+    const results = getEncounterOddsRows(EXAMPLE_ENCOUNTERS, 'weighted').map(
+        (row) => row.name,
     );
     const chanceByMode = RANDOMIZER_MODE_OPTIONS.map(
         (mode) =>
             new Map(
-                getEncounterOdds(EXAMPLE_ENCOUNTERS, mode.value).map((odds) => [
-                    odds.pokemonName,
-                    odds.chance,
-                ]),
+                getEncounterOddsRows(EXAMPLE_ENCOUNTERS, mode.value).map(
+                    (row) => [row.name, row.chance],
+                ),
             ),
     );
 
@@ -73,17 +73,17 @@ export function RandomizerModesGuide() {
                         <tr key={name}>
                             <td>{name}</td>
                             {chanceByMode.map((chances, index) => {
-                                const percent = (chances.get(name) ?? 0) * 100;
+                                const chance = chances.get(name) ?? 0;
                                 return (
                                     <td
                                         key={
                                             RANDOMIZER_MODE_OPTIONS[index].value
                                         }
                                         className={
-                                            getOddsLevel(percent).className
+                                            getOddsLevel(chance * 100).className
                                         }
                                     >
-                                        {percent.toFixed(1)}%
+                                        {formatChance(chance)}
                                     </td>
                                 );
                             })}

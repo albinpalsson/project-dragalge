@@ -290,6 +290,74 @@ test('the Eligible switch hides banned rows on every card and is remembered', as
     ]);
 });
 
+test('the Odds view lists roll chances and is remembered across cards', async ({
+    page,
+}) => {
+    await page.goto('/');
+    await createGame(page, 'roll-odds-run', {
+        preset: 'Clean',
+        custom: async () => {
+            await page
+                .getByRole('combobox', { name: 'Randomizer', exact: true })
+                .selectOption('equal');
+            await page.getByRole('checkbox', { name: 'Dupes clause' }).check();
+        },
+    });
+
+    const pocoPathCard = cardFor(page, 'Poco Path').first();
+    await pocoPathCard.click();
+    await pocoPathCard
+        .getByRole('button', { name: 'Show encounters' })
+        .click();
+    await pocoPathCard.getByText('Odds', { exact: true }).click();
+    await expect(pocoPathCard.locator('thead th')).toHaveText([
+        'Pokemon',
+        'Roll chance',
+        'Pick',
+    ]);
+
+    await pocoPathCard
+        .getByRole('button', { name: 'Pick Hoppip', exact: true })
+        .click();
+    await resolveEncounter(page, 'Poco Path', 'Caught');
+    const picked = pocoPathCard.locator('tr[data-picked="true"]');
+    await expect(picked).toHaveText(/Hoppip.*Dupes clause.*—/);
+
+    const areaCard = cardFor(page, 'South Province (A1)').first();
+    await areaCard.click();
+    await areaCard.getByRole('button', { name: 'Show encounters' }).click();
+    const rows = areaCard.locator('tbody tr');
+    const hoppipRow = rows.filter({ hasText: 'Hoppip' });
+    await expect(hoppipRow).toHaveCount(1);
+    await expect(hoppipRow).toHaveText(/Dupes clause.*—/);
+
+    const names = await rows.locator('td:first-child').allTextContents();
+    expect(new Set(names).size).toBe(names.length);
+    const eligibleCount = names.length - 1;
+    const share = `${(100 / eligibleCount).toFixed(1)}%`;
+    await expect(
+        rows.locator('td:nth-child(2)').filter({ hasText: share }),
+    ).toHaveCount(eligibleCount);
+
+    await areaCard.getByText('Eligible', { exact: true }).click();
+    await expect(rows).toHaveCount(eligibleCount);
+    await expect(hoppipRow).toHaveCount(0);
+
+    await waitForPersistence(page);
+    await page.reload();
+    await areaCard.click();
+    await areaCard.getByRole('button', { name: 'Show encounters' }).click();
+    await expect(
+        areaCard.getByRole('switch', { name: 'Show roll odds' }),
+    ).toBeChecked();
+    await expect(rows).toHaveCount(eligibleCount);
+
+    await areaCard.getByText('Spawns', { exact: true }).click();
+    await expect(
+        areaCard.getByRole('columnheader', { name: 'Spawn rate' }),
+    ).toBeVisible();
+});
+
 test('evolution preserves the original grouped encounter name and icon', async ({
     page,
 }) => {

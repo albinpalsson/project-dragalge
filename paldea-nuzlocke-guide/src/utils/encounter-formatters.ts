@@ -40,6 +40,13 @@ export function formatWeight(encounter: EncounterRates): string {
     return Number.isInteger(weight) ? String(weight) : weight.toFixed(1);
 }
 
+export function formatChance(chance: number): string {
+    if (chance === 0) {
+        return '0%';
+    }
+    return chance < 0.001 ? '<0.1%' : `${(chance * 100).toFixed(1)}%`;
+}
+
 export function formatRareWeight(
     encounter: EncounterRates,
 ): string | undefined {
