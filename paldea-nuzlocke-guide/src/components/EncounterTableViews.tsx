@@ -52,7 +52,7 @@ export function EncounterSpawnTable({
                         <th>Spawn rate</th>
                         <th>Time</th>
                         <th>Terrain</th>
-                        <th>Pick</th>
+                        <th className={cx(pickColumn, pickHeader)}>Pick</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -107,7 +107,7 @@ export function EncounterOddsTable({
                     <tr>
                         <th>Pokemon</th>
                         <th>Roll chance</th>
-                        <th>Pick</th>
+                        <th className={cx(pickColumn, pickHeader)}>Pick</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -183,7 +183,7 @@ interface PickCellProps {
 
 function PickCell({ name, disabled, onPick }: PickCellProps) {
     return (
-        <td>
+        <td className={pickColumn}>
             <Button
                 variant="secondary"
                 className={pickButton}
@@ -240,6 +240,18 @@ const pickedRow = css`
 
 const excludedRow = css`
     opacity: 0.6;
+`;
+
+const pickColumn = css`
+    && {
+        text-align: right;
+    }
+`;
+
+const pickHeader = css`
+    && {
+        padding-right: var(--space-3);
+    }
 `;
 
 const pickButton = css`
