@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { css, cx } from '@project-dragalge/css-in-js';
-import type { LocationEncounterView } from '../db/pokemon-data/queries';
 import type { BanReason } from '../utils/ban-list';
 import {
     formatChance,
@@ -13,10 +12,11 @@ import {
     selectTableRows,
 } from '../utils/encounter-table-rows';
 import { useGame } from '../views/Game/GameContext';
+import type { EncounterCandidate } from '../views/Game/queries';
 import { Button } from './Button';
 
 interface EncounterViewProps {
-    encounters: LocationEncounterView[];
+    encounters: EncounterCandidate[];
     pickedGroup: string | undefined;
     eligibleOnly: boolean;
     disabled: boolean;
@@ -30,13 +30,12 @@ export function EncounterSpawnTable({
     disabled,
     onPick,
 }: EncounterViewProps) {
-    const { getBanReason } = useGame();
     const rows = selectTableRows(
         encounters.map((encounter, index) => ({
             key: `${encounter.name}-${encounter.subArea}-${encounter.terrain}-${index}`,
             name: encounter.name,
             encounter,
-            banReason: getBanReason(encounter.name),
+            banReason: encounter.banReason,
         })),
         { eligibleOnly, pickedGroup },
     );
@@ -94,9 +93,9 @@ export function EncounterOddsTable({
     disabled,
     onPick,
 }: EncounterViewProps) {
-    const { getBanReason, randomizerMode } = useGame();
+    const { randomizerMode } = useGame();
     const rows = selectTableRows(
-        getEncounterOddsRows(encounters, randomizerMode, getBanReason),
+        getEncounterOddsRows(encounters, randomizerMode),
         { eligibleOnly, pickedGroup },
     );
 

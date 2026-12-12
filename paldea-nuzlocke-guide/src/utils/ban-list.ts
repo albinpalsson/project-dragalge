@@ -22,6 +22,8 @@ export const BAN_REASON = {
     Settings: 'Banned by game settings',
     DupesClause: 'Dupes clause',
     MonoRun: 'Not allowed in mono run',
+    ScarletOnly: 'Scarlet only',
+    VioletOnly: 'Violet only',
 } as const;
 
 export type BanReason =

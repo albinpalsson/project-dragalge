@@ -40,8 +40,13 @@ import {
     bossBattleProgressQueryKey,
     TYPE_CHART_QUERY_KEY,
 } from '../../query-keys';
-import { filterEncountersForVariant } from '../../utils/game-variant';
+import { BAN_REASON, type BanReason } from '../../utils/ban-list';
+import { isEncounterInVariant } from '../../utils/game-variant';
 import { useGame } from './GameContext';
+
+export type EncounterCandidate = LocationEncounterView & {
+    banReason: BanReason | undefined;
+};
 
 export function useGameRunQuery(gameName: string) {
     return useQuery({
@@ -81,12 +86,16 @@ export function useLocationEncounterCandidates(locationName: string) {
     }
 
     const { encounters, ...locationDetails } = query.data;
-    const allEncounters = filterEncountersForVariant(
-        encounters,
-        game.run.variant,
-    );
+    const allEncounters: EncounterCandidate[] = encounters.map((encounter) => ({
+        ...encounter,
+        banReason: isEncounterInVariant(encounter.games, game.run.variant)
+            ? game.getBanReason(encounter.name)
+            : game.run.variant === 's'
+              ? BAN_REASON.VioletOnly
+              : BAN_REASON.ScarletOnly,
+    }));
     const rollableEncounters = allEncounters.filter(
-        (encounter) => !game.getBanReason(encounter.name),
+        (encounter) => !encounter.banReason,
     );
 
     return {

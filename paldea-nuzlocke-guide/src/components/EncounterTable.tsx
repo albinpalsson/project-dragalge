@@ -1,10 +1,10 @@
 import { css, cx } from '@project-dragalge/css-in-js';
-import type { LocationEncounterView } from '../db/pokemon-data/queries';
 import type { EncounterRoll } from '../hooks/useEncounterRoll';
 import {
     useEligibleOnly,
     useShowRollOdds,
 } from '../hooks/useEncounterTablePrefs';
+import type { EncounterCandidate } from '../views/Game/queries';
 import { Button } from './Button';
 import { EncounterOddsTable, EncounterSpawnTable } from './EncounterTableViews';
 import { ListIcon } from './icons';
@@ -13,7 +13,7 @@ import { TwoWaySwitch } from './TwoWaySwitch';
 interface EncounterTableProps {
     expanded: boolean;
     onToggle: () => void;
-    encounters: LocationEncounterView[];
+    encounters: EncounterCandidate[];
     encounterRoll: EncounterRoll | undefined;
     disabled: boolean;
     onPick: (pokemonName: string) => void;

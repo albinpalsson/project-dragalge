@@ -104,10 +104,10 @@ export function WestProvinceAreaOne({ isNext }: WestProvinceAreaOneProps) {
     );
 }
 
-function filter(
-    encounters: LocationEncounterView[],
+function filter<T extends LocationEncounterView>(
+    encounters: T[],
     excludeOcean: boolean,
-): LocationEncounterView[] {
+): T[] {
     return excludeOcean
         ? encounters.filter((encounter) => encounter.subArea !== 'Ocean')
         : encounters;

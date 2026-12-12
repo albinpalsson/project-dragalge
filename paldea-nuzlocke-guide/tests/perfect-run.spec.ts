@@ -93,7 +93,7 @@ test('Fun preset plays through the available progression', async ({ page }) => {
         cardFor(page, 'South Paldean Sea')
             .first()
             .getByText(/Lv \d+-\d+/),
-    ).toHaveText('Lv 14-23');
+    ).toHaveText('Lv 15-23');
     await completeEncounter(page, 'South Paldean Sea');
     await completeEncounter(page, 'East Province (A1)');
     await completeBossBattle(page, 'Nemona (3rd rival battle)');

@@ -621,3 +621,26 @@ test('available Paldea trade offers replace and restore the current encounter Po
         }),
     ).toBeVisible();
 });
+
+test('other-version Pokemon are listed but cannot be picked or rolled', async ({
+    page,
+}) => {
+    await page.goto('/');
+    await createGame(page, 'other-version-run', {
+        preset: 'Clean',
+        variant: 's',
+    });
+    await expandCollapsedSummary(page, 'South Province (A2)');
+
+    const card = cardFor(page, 'South Province (A2)').first();
+    await card.getByRole('button', { name: 'Show encounters' }).click();
+    // Misdreavus is only found here in Violet.
+    const row = card.locator('tbody tr', { hasText: 'Misdreavus' }).first();
+    await expect(row).toContainText('Violet only');
+    await expect(
+        row.getByRole('button', { name: 'Pick Misdreavus' }),
+    ).toBeDisabled();
+
+    await card.getByText('Odds', { exact: true }).click();
+    await expect(row).toHaveText(/Violet only.*—/);
+});

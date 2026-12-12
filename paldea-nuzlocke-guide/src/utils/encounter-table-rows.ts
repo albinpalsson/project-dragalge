@@ -4,7 +4,7 @@ import {
     type RandomizableEncounter,
     type RandomizerMode,
 } from '../randomizer';
-import type { BanReason, GetBanReason } from './ban-list';
+import type { BanReason } from './ban-list';
 
 interface TableRowState {
     name: string;
@@ -37,13 +37,10 @@ export function selectTableRows<T extends TableRowState>(
  * encounter list. A group is excluded only when every one of its rows is.
  */
 export function getEncounterOddsRows(
-    encounters: readonly RandomizableEncounter[],
+    encounters: readonly (RandomizableEncounter & { banReason?: BanReason })[],
     mode: RandomizerMode,
-    getBanReason: GetBanReason = () => undefined,
 ): EncounterOddsRow[] {
-    const rollable = encounters.filter(
-        (encounter) => !getBanReason(encounter.name),
-    );
+    const rollable = encounters.filter((encounter) => !encounter.banReason);
     const chances = new Map(
         getEncounterOdds(rollable, mode).map((odds) => [
             odds.pokemonName,
@@ -62,7 +59,7 @@ export function getEncounterOddsRows(
                 chance: chances.get(name) ?? 0,
                 banReason: rollableGroups.has(name)
                     ? undefined
-                    : getBanReason(encounter.name),
+                    : encounter.banReason,
             });
         }
     }
