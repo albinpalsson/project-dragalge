@@ -308,6 +308,7 @@ const checks = css`
 `;
 
 const muted = css`
+    margin: 0;
     color: var(--color-text-muted);
 `;
 

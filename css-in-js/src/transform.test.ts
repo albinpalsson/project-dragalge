@@ -173,6 +173,48 @@ test('transform expands repeated ampersands', async () => {
     assert.match(emitted, /(\.c[a-z0-9_-]{6})\1\1 \{ color: #BF4F74; \}/);
 });
 
+test('transform scopes every item of a comma-separated selector', async () => {
+    const modulePath = path.resolve('virtual-css/list.js');
+    const { metadata } = await runModuleTransform(
+        'const cls = css`th, td { padding: 4px; }`;',
+        modulePath,
+    );
+    const emitted = await completeCss({ [modulePath]: metadata });
+
+    assert.match(
+        emitted,
+        /^\.(c[a-z0-9_-]{6}) th, \.\1 td \{ padding: 4px; \}$/m,
+    );
+});
+
+test('transform scopes only the items of a list that have no ampersand', async () => {
+    const modulePath = path.resolve('virtual-css/mixed-list.js');
+    const { metadata } = await runModuleTransform(
+        'const cls = css`&:hover, span { color: red; }`;',
+        modulePath,
+    );
+    const emitted = await completeCss({ [modulePath]: metadata });
+
+    assert.match(
+        emitted,
+        /^\.(c[a-z0-9_-]{6}):hover, \.\1 span \{ color: red; \}$/m,
+    );
+});
+
+test('transform keeps commas inside parentheses, brackets and strings together', async () => {
+    const modulePath = path.resolve('virtual-css/nested-commas.js');
+    const { metadata } = await runModuleTransform(
+        'const cls = css`:is(h2, h3), [data-x="a,b"] { margin: 0; }`;',
+        modulePath,
+    );
+    const emitted = await completeCss({ [modulePath]: metadata });
+
+    assert.match(
+        emitted,
+        /^\.(c[a-z0-9_-]{6}) :is\(h2, h3\), \.\1 \[data-x="a,b"\] \{ margin: 0; \}$/m,
+    );
+});
+
 test('transform rejects dynamic template values', async () => {
     const transform = cssInJsTransform();
     const input = programFrom(

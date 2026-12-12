@@ -322,6 +322,7 @@ const presetDescription = css`
 `;
 
 const mutedText = css`
+    margin: 0;
     color: var(--color-text-muted);
 `;
 

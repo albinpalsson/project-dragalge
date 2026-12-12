@@ -229,10 +229,44 @@ function emitCss(
 
 function buildBlockUnitCss(className: string, block: BlockSegment): string {
     const selector = `.${className}`;
-    const expandedSelector = block.selector.includes('&')
-        ? block.selector.replaceAll('&', selector)
-        : `${selector} ${block.selector}`;
+    const expandedSelector = splitSelectorList(block.selector)
+        .map((part) =>
+            part.includes('&')
+                ? part.replaceAll('&', selector)
+                : `${selector} ${part}`,
+        )
+        .join(', ');
     return `${expandedSelector} { ${normalizeWhitespace(block.body)} }`;
+}
+
+function splitSelectorList(selector: string): string[] {
+    const parts: string[] = [];
+    let depth = 0;
+    let quote: string | undefined;
+    let start = 0;
+
+    for (let i = 0; i < selector.length; i++) {
+        const char = selector[i];
+        if (quote !== undefined) {
+            if (char === '\\') {
+                i++;
+            } else if (char === quote) {
+                quote = undefined;
+            }
+        } else if (char === '"' || char === "'") {
+            quote = char;
+        } else if (char === '(' || char === '[') {
+            depth++;
+        } else if (char === ')' || char === ']') {
+            depth--;
+        } else if (char === ',' && depth === 0) {
+            parts.push(selector.slice(start, i).trim());
+            start = i + 1;
+        }
+    }
+
+    parts.push(selector.slice(start).trim());
+    return parts.filter((part) => part.length > 0);
 }
 
 function buildMediaUnitCss(className: string, media: MediaSegment): string {
