@@ -229,7 +229,8 @@ function emitCss(
 
 function buildBlockUnitCss(className: string, block: BlockSegment): string {
     const selector = `.${className}`;
-    const expandedSelector = splitSelectorList(block.selector)
+    const uncommented = block.selector.replace(/\/\*[\s\S]*?\*\//g, ' ').trim();
+    const expandedSelector = splitSelectorList(uncommented)
         .map((part) =>
             part.includes('&')
                 ? part.replaceAll('&', selector)

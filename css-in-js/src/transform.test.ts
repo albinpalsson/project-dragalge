@@ -215,6 +215,20 @@ test('transform keeps commas inside parentheses, brackets and strings together',
     );
 });
 
+test('transform ignores comments in front of a selector list', async () => {
+    const modulePath = path.resolve('virtual-css/comment.js');
+    const { metadata } = await runModuleTransform(
+        "const cls = css`/* don't & stop, here */ th, td { padding: 4px; }`;",
+        modulePath,
+    );
+    const emitted = await completeCss({ [modulePath]: metadata });
+
+    assert.match(
+        emitted,
+        /^\.(c[a-z0-9_-]{6}) th, \.\1 td \{ padding: 4px; \}$/m,
+    );
+});
+
 test('transform rejects dynamic template values', async () => {
     const transform = cssInJsTransform();
     const input = programFrom(
