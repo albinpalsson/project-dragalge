@@ -16,12 +16,11 @@ import {
 import { GameSettingsModal } from './GameSettingsModal';
 import { getAdvancedRuleBans, splitBanList } from '../../utils/advanced-rules';
 import {
-    BAN_REASON,
     buildSpeciesBans,
     type GetBanReason,
     toSpeciesName,
 } from '../../utils/ban-list';
-import { getMonoRunEligibleNames } from '../../utils/mono-run';
+import { getMonoRunBans } from '../../utils/mono-run';
 
 interface GameProps {
     gameName: string;
@@ -114,11 +113,11 @@ function useGameBanReason(game: Game): GameBanReasonResult {
 
     // Walks the whole catalog, so it is kept apart from the encounter-driven
     // memo below.
-    const monoRunEligibleNames = useMemo(() => {
+    const monoRunBans = useMemo(() => {
         if (!evolutionGraph || !typeCatalog) {
             return undefined;
         }
-        return getMonoRunEligibleNames(
+        return getMonoRunBans(
             game.settings,
             typeCatalog,
             evolutionGraph,
@@ -193,13 +192,7 @@ function useGameBanReason(game: Game): GameBanReasonResult {
             if (ruleBan) {
                 return ruleBan;
             }
-            if (
-                monoRunEligibleNames &&
-                !monoRunEligibleNames.has(pokemonName)
-            ) {
-                return BAN_REASON.MonoRun;
-            }
-            return undefined;
+            return monoRunBans?.get(pokemonName);
         };
     }, [
         encounterRolls,
@@ -207,7 +200,7 @@ function useGameBanReason(game: Game): GameBanReasonResult {
         evolutionGraph,
         typeCatalog,
         advancedRuleBans,
-        monoRunEligibleNames,
+        monoRunBans,
         game.settings,
     ]);
 

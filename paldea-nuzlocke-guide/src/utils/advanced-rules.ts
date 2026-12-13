@@ -62,7 +62,7 @@ export function parseBstRuleValue(text: string): number | undefined {
 
 // Items, stones, trades and friendship are steps a player can skip, so a cap
 // rule only looks past plain level-up evolutions.
-function isLevelUpEvolution(method: string): boolean {
+export function isLevelUpEvolution(method: string): boolean {
     return /^level \d+/i.test(method);
 }
 

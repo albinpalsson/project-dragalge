@@ -142,3 +142,20 @@ test('Mono settings update encounter pools while starters honor manual bans', as
     await expect(cardFor(page, 'Release starter')).toHaveCount(0);
     await page.getByRole('button', { name: 'Close dialog' }).click();
 });
+
+test('Pokémon that level up out of the mono type are excluded', async ({
+    page,
+}) => {
+    await createMonoGame(page, 'mono-normal-run', 'normal');
+    await expandCollapsedSummary(page, 'Poco Path');
+    const card = cardFor(page, 'Poco Path').first();
+    await card.getByRole('button', { name: 'Show encounters' }).click();
+
+    // Fletchling becomes Fire/Flying Fletchinder at level 17.
+    const fletchlingRow = card.locator('tr', { hasText: 'Fletchling' }).first();
+    await expect(fletchlingRow).toContainText('Evolves out of mono type');
+    await expect(fletchlingRow.getByRole('button')).toBeDisabled();
+    const lechonkRow = card.locator('tr', { hasText: 'Lechonk' }).first();
+    await expect(lechonkRow).not.toContainText('mono');
+    await expect(lechonkRow.getByRole('button')).toBeEnabled();
+});
