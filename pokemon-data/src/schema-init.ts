@@ -9,7 +9,10 @@ import {
     fetchPokemonData,
     type PokemonData,
 } from './fetch/fetch-pokemon-data.ts';
-import { consolidateEvolutionEdges } from './fetch/bulbapedia-parser.ts';
+import {
+    consolidateEvolutionEdges,
+    type EvolutionEdge,
+} from './fetch/bulbapedia-parser.ts';
 import {
     fetchTrainerParty,
     type TrainerPartyEntry,
@@ -224,6 +227,21 @@ export function buildSubAreaRows(locations: readonly LocationSeed[]): {
     return { subAreaRows, subAreaIds };
 }
 
+// Scarlet and Violet have no Alolan, Galarian or Hisuian forms, so evolutions
+// into or out of them are left out. The forms, and Pokémon that only evolve
+// from them, are then never fetched.
+const OTHER_REGION_FORM = /\((?:Alolan|Galarian|Hisuian) Form\)$/;
+const OTHER_REGION_METHOD = /\bin (?:Alola|Hisui)\b/i;
+const OUTSIDE_OTHER_REGION = /\s+outside of (?:Alola|Hisui)\b/gi;
+
+function isOtherRegionEdge(edge: EvolutionEdge): boolean {
+    return (
+        OTHER_REGION_FORM.test(toCanonicalPokemonName(edge.from)) ||
+        OTHER_REGION_FORM.test(toCanonicalPokemonName(edge.to)) ||
+        OTHER_REGION_METHOD.test(edge.method)
+    );
+}
+
 export function buildEvolutionRows(
     pokemonRows: readonly (PokemonData & { id: number })[],
     pokemonIds: Map<string, number>,
@@ -247,10 +265,11 @@ export function buildEvolutionRows(
     const evolutionEdges = consolidateEvolutionEdges(
         pokemonRows
             .flatMap((row) => row.evolution_edges)
+            .filter((edge) => !isOtherRegionEdge(edge))
             .map((edge) => ({
-                ...edge,
                 from: toCanonicalPokemonName(edge.from),
                 to: toCanonicalPokemonName(edge.to),
+                method: edge.method.replace(OUTSIDE_OTHER_REGION, ''),
             })),
     );
     for (const edge of evolutionEdges) {
@@ -309,6 +328,9 @@ export async function fetchAllPokemonRows(
             result.push(pokemon);
 
             for (const edge of pokemon.evolution_edges) {
+                if (isOtherRegionEdge(edge)) {
+                    continue;
+                }
                 for (const rawName of [edge.from, edge.to]) {
                     const relatedName = toCanonicalPokemonName(rawName);
                     if (pokemonIds.has(relatedName)) {
