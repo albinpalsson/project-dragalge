@@ -16,13 +16,10 @@ import {
     PLANNER_LOCATION_NAMES,
 } from './calculate-mono-plan';
 import { rateRun } from './difficulty-rating';
+import { withoutDlcEvolutions, withoutDlcPokemon } from './dlc-pokemon';
 import { MonoPlanOverview } from './MonoPlanOverview';
 import { MonoPlanSteps } from './MonoPlanSteps';
 import { PlannerDisclaimer } from './PlannerDisclaimer';
-import {
-    withoutOtherRegionEvolutions,
-    withoutOtherRegionForms,
-} from './other-regions';
 import type { MonoPlan, MonoPlanData } from './plan-types';
 import {
     loadPlannerSettings,
@@ -242,11 +239,9 @@ function usePlannerData(): { value?: MonoPlanData; error?: Error } {
                               details.encounters,
                           ]),
                       ),
-                      catalog: withoutOtherRegionForms(catalog.data),
+                      catalog: withoutDlcPokemon(catalog.data),
                       typeChart: typeChart.data,
-                      evolutionGraph: withoutOtherRegionEvolutions(
-                          evolutionGraph.data,
-                      ),
+                      evolutionGraph: withoutDlcEvolutions(evolutionGraph.data),
                       bossRosters: new Map(
                           rosters.data.map((roster) => [
                               roster.battleName,

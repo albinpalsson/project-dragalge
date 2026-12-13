@@ -29,9 +29,9 @@ scoring. Assumptions that are not game data live in `boss-config.ts`,
 `evolution-assumptions.ts` and `milestone-config.ts`. Prefer simple rules over
 edge-case handling.
 
-Alolan and Hisuian forms stay in the shared Pokémon DB because saved games may
-reference them. The planner removes them from its own data in
-`other-regions.ts` before calculating.
+DLC-only evolutions stay in the shared Pokémon DB, but the planner models the
+base game and removes them from its own data in `dlc-pokemon.ts` before
+calculating.
 
 ## Tests
 
