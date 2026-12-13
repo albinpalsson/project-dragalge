@@ -128,6 +128,48 @@ test('missed encounters stay out of Box and can be rerolled after reload', async
     ).toBeEnabled();
 });
 
+test('re-roll is only offered when another Pokemon is available', async ({
+    page,
+}) => {
+    await page.goto('/');
+    // A Grass mono run leaves Hoppip as the only option on Poco Path.
+    await createGame(page, 'single-option-run', {
+        preset: 'Clean',
+        custom: async () => {
+            await page.getByRole('checkbox', { name: 'Dupes clause' }).check();
+            await page.getByLabel('Mono type run').check();
+            await page
+                .getByRole('combobox', { name: 'Mono type', exact: true })
+                .selectOption('grass');
+        },
+    });
+    await expandCollapsedSummary(page, 'Poco Path');
+    const card = cardFor(page, 'Poco Path').first();
+    const reroll = card.getByRole('button', { name: 'Re-roll' });
+
+    await card.getByRole('button', { name: 'Encounter', exact: true }).click();
+    await expect(
+        card.getByRole('button', { name: 'Caught', exact: true }),
+    ).toBeVisible();
+    await expect(reroll).toHaveCount(0);
+
+    // The catch makes Hoppip a dupe, leaving nothing to roll.
+    await resolveEncounter(page, 'Poco Path', 'Caught');
+    await expect(reroll).toHaveCount(0);
+
+    // Electric has only Pawmi, which differs from the current roll.
+    await page.getByRole('button', { name: 'Game settings' }).click();
+    await page
+        .getByRole('combobox', { name: 'Mono type', exact: true })
+        .selectOption('electric');
+    await page.getByRole('button', { name: 'Close dialog' }).click();
+    await reroll.click();
+    await expect(
+        card.getByRole('img', { name: 'Pawmi', exact: true }).first(),
+    ).toBeVisible();
+    await expect(reroll).toHaveCount(0);
+});
+
 test('caught encounters update dupes and preserve manual, dupes, and mono reason precedence', async ({
     page,
 }) => {

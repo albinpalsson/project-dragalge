@@ -1,4 +1,5 @@
 import type { LocationEncounterView } from '../db/pokemon-data/queries';
+import { getEncounterGroupKey } from '../pokemon-species';
 import {
     getEncounterOdds,
     randomizeEncounter,
@@ -9,7 +10,7 @@ import { RandomizeButton } from './RandomizeButton';
 interface EncounterRandomizerProps {
     encounters: LocationEncounterView[];
     randomizerMode: RandomizerMode;
-    hasExistingRoll: boolean;
+    rolledName: string | undefined;
     disabled: boolean;
     onPick: (pokemonName: string) => void;
 }
@@ -17,7 +18,7 @@ interface EncounterRandomizerProps {
 export function EncounterRandomizer({
     encounters,
     randomizerMode,
-    hasExistingRoll,
+    rolledName,
     disabled,
     onPick,
 }: EncounterRandomizerProps) {
@@ -29,16 +30,23 @@ export function EncounterRandomizer({
         onPick(pokemonName);
     };
 
-    const isSingleOption =
-        getEncounterOdds(encounters, randomizerMode).length === 1;
-    if (isSingleOption && hasExistingRoll) {
+    const hasExistingRoll = rolledName !== undefined;
+    const odds = getEncounterOdds(encounters, randomizerMode);
+    const isSingleOption = odds.length === 1;
+    if (
+        hasExistingRoll &&
+        odds.every(
+            (option) =>
+                option.pokemonName === getEncounterGroupKey(rolledName),
+        )
+    ) {
         return null;
     }
 
-    const label = isSingleOption
-        ? 'Encounter'
-        : hasExistingRoll
-          ? 'Re-roll'
+    const label = hasExistingRoll
+        ? 'Re-roll'
+        : isSingleOption
+          ? 'Encounter'
           : 'Randomize';
 
     return (
@@ -46,7 +54,7 @@ export function EncounterRandomizer({
             label={label}
             variant={hasExistingRoll ? 'secondary' : 'warm'}
             onRandomize={randomize}
-            disabled={disabled || encounters.length === 0}
+            disabled={disabled}
             ariaLabel={label}
             title={label}
             instant={isSingleOption}

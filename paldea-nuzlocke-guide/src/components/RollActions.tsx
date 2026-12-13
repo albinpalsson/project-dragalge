@@ -55,7 +55,7 @@ export function RollActions({ locationName, encounters }: RollActionsProps) {
                 <EncounterRandomizer
                     encounters={encounters}
                     randomizerMode={game.randomizerMode}
-                    hasExistingRoll={rolled}
+                    rolledName={rolled ? encounterRoll.name : undefined}
                     disabled={encounterActions.isBusy}
                     onPick={(pokemonName) =>
                         encounterActions.rollEncounter(
