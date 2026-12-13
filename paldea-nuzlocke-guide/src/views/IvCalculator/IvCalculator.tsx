@@ -119,7 +119,6 @@ export function IvCalculator() {
 
 const page = css`
     width: 100%;
-    max-width: 60rem;
 
     h2 {
         margin: 0 0 var(--space-4);
@@ -138,6 +137,7 @@ const pickers = css`
     display: flex;
     align-items: flex-start;
     gap: var(--space-3);
+    max-width: 60rem;
     margin-top: var(--space-5);
 `;
 

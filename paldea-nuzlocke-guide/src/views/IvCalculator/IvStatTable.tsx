@@ -90,7 +90,7 @@ export function IvStatTable({
                                 <td>
                                     {key !== 'hp' && (
                                         <select
-                                            className={field}
+                                            className={`${field} ${natureField}`}
                                             aria-label={`${label} nature`}
                                             value={row.nature}
                                             onChange={(event) =>
@@ -169,7 +169,7 @@ function formatRange(ivs: number[]): string {
 
 const table = css`
     width: 100%;
-    table-layout: fixed;
+    max-width: 80rem;
     border-collapse: collapse;
     /* Makes the browser draw the number spinners and menus for the theme. */
     color-scheme: dark;
@@ -180,8 +180,13 @@ const table = css`
 
     th,
     td {
-        padding: var(--space-1);
+        padding: var(--space-2)
+            clamp(var(--space-1), 4vw - 1.2rem, var(--space-3));
         text-align: left;
+    }
+
+    tbody th {
+        white-space: nowrap;
     }
 
     thead th {
@@ -190,12 +195,9 @@ const table = css`
         font-weight: 500;
     }
 
-    thead th:first-child {
-        width: 18%;
-    }
-
+    /* Fits "No match", so typing does not shift the columns. */
     thead th:last-child {
-        width: 24%;
+        width: 7rem;
     }
 
     tbody tr:nth-child(even) {
@@ -204,9 +206,8 @@ const table = css`
 `;
 
 const field = css`
-    width: 100%;
-    min-width: 0;
-    padding: var(--space-2) var(--space-1);
+    width: clamp(5.25ch, 14vw, 12ch);
+    padding: var(--space-2) clamp(var(--space-1), 3vw - 1rem, var(--space-2));
     font-size: var(--font-size-base);
     color: var(--color-text);
     background: var(--color-bg);
@@ -218,8 +219,14 @@ const field = css`
     }
 `;
 
+/* Holds one sign, so it can give room to the numbers on phones. */
+const natureField = css`
+    width: clamp(4.5ch, 10vw, 12ch);
+`;
+
 const result = css`
     font-weight: var(--font-weight-bold);
+    white-space: nowrap;
 `;
 
 const warning = css`
