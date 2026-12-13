@@ -78,6 +78,7 @@ export function calculateMonoPlan(
             },
             data.catalog,
             data.evolutionGraph,
+            inputs.variant,
         ) ?? new Set<string>();
     const context: PlanContext = {
         inputs,

@@ -1,4 +1,4 @@
-import type { GameSettings } from '../db/game-db/queries';
+import type { GameSettings, GameVariant } from '../db/game-db/queries';
 import type { EvolutionGraph } from '../db/pokemon-data/evolution-graph';
 import type { PokemonTypeCatalog } from '../db/pokemon-data/queries';
 
@@ -7,10 +7,18 @@ type MonoRunSettings = Pick<
     'monoRunEnabled' | 'monoRunType' | 'monoRunFutureEvolutions'
 >;
 
+// Charcadet's armors are version exclusives, so each version only has one of
+// its evolutions.
+const VERSION_EXCLUSIVE_EVOLUTIONS: Readonly<Record<string, GameVariant>> = {
+    Armarouge: 's',
+    Ceruledge: 'v',
+};
+
 export function getMonoRunEligibleNames(
     settings: MonoRunSettings,
     catalog: PokemonTypeCatalog,
     graph: Pick<EvolutionGraph, 'getNode'>,
+    variant: string,
 ): ReadonlySet<string> | undefined {
     if (!settings.monoRunEnabled) {
         return undefined;
@@ -37,7 +45,12 @@ export function getMonoRunEligibleNames(
         while (pending.length > 0) {
             const current = pending.pop() as string;
             for (const edge of graph.getNode(current)?.nextEvolutions ?? []) {
-                if (visited.has(edge.pokemonName)) {
+                const exclusiveTo =
+                    VERSION_EXCLUSIVE_EVOLUTIONS[edge.pokemonName];
+                if (
+                    visited.has(edge.pokemonName) ||
+                    (exclusiveTo !== undefined && exclusiveTo !== variant)
+                ) {
                     continue;
                 }
                 if (hasType(edge.pokemonName)) {

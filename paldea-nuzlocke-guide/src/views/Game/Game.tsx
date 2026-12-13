@@ -122,8 +122,9 @@ function useGameBanReason(game: Game): GameBanReasonResult {
             game.settings,
             typeCatalog,
             evolutionGraph,
+            game.variant,
         );
-    }, [game.settings, typeCatalog, evolutionGraph]);
+    }, [game.settings, game.variant, typeCatalog, evolutionGraph]);
 
     const banList = useMemo(
         () =>
