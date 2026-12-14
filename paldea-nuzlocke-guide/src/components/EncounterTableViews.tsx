@@ -241,7 +241,9 @@ const pickedRow = css`
 `;
 
 const excludedRow = css`
-    opacity: 0.6;
+    & > td:not(:last-child) {
+        opacity: 0.6;
+    }
 `;
 
 const pickColumn = css`
@@ -260,15 +262,6 @@ const pickButton = css`
     && {
         padding: var(--space-1) var(--space-2);
         font-size: var(--font-size-sm);
-    }
-
-    span {
-        filter: grayscale(1);
-    }
-
-    &:hover:not(:disabled) span,
-    &:focus-visible span {
-        filter: none;
     }
 `;
 
