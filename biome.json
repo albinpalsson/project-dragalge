@@ -6,7 +6,12 @@
         "useIgnoreFile": true
     },
     "files": {
-        "includes": ["**", "!!**/dist", "!!**/.cache"]
+        "includes": [
+            "**",
+            "!!**/dist",
+            "!!**/.cache",
+            "!!pokemon-data/artifacts"
+        ]
     },
     "formatter": {
         "enabled": true,
