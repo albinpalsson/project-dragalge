@@ -264,7 +264,6 @@ test('caught encounters update dupes and preserve manual, dupes, and mono reason
     await expect(
         page.getByRole('combobox', { name: 'Mono type', exact: true }),
     ).toHaveValue('normal');
-    await expect(page.getByText('Saving...', { exact: true })).toHaveCount(0);
     await expect(hoppipRow).toContainText('Dupes clause');
     const banInput = page.getByRole('combobox', {
         name: 'Add a Pok\u00e9mon ban',
@@ -714,4 +713,47 @@ test('other-version Pokemon are listed and pickable but never rolled', async ({
 
     await card.getByText('Odds', { exact: true }).click();
     await expect(row).toHaveText(/Violet only.*—/);
+});
+
+test('the game version can be switched after the game is created', async ({
+    page,
+}) => {
+    await page.goto('/');
+    await createGame(page, 'switch-version-run', {
+        preset: 'Clean',
+        variant: 's',
+    });
+    await expandCollapsedSummary(page, 'South Province (A2)');
+
+    const card = cardFor(page, 'South Province (A2)').first();
+    await card.getByRole('button', { name: 'Show encounters' }).click();
+    // Misdreavus is only found here in Violet.
+    const row = card.locator('tbody tr', { hasText: 'Misdreavus' }).first();
+    await expect(row).toContainText('Violet only');
+
+    await page.getByRole('button', { name: 'Game settings' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Game settings' });
+    await dialog
+        .getByRole('button', { name: 'Scarlet. Click to switch to Violet' })
+        .click();
+    const toggle = dialog.getByRole('button', {
+        name: 'Violet. Click to switch to Scarlet',
+    });
+    // The full name stays up for a while after the pointer has left.
+    await page.mouse.move(0, 0);
+    await expect(toggle).toHaveText('Violet', { useInnerText: true });
+    await expect(toggle).toHaveText('V', { useInnerText: true });
+    await toggle.hover();
+    await expect(toggle).toHaveText('Violet', { useInnerText: true });
+    await dialog.getByRole('button', { name: 'Close dialog' }).click();
+    await expect(row).not.toContainText('Violet only');
+
+    await waitForPersistence(page);
+    await page.reload();
+    await page.getByRole('button', { name: 'Game settings' }).click();
+    await expect(
+        page.getByRole('button', {
+            name: 'Violet. Click to switch to Scarlet',
+        }),
+    ).toBeVisible();
 });

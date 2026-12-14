@@ -399,6 +399,19 @@ export async function setGameStatus(
     await updateGameStatus(db, gameRunId, status);
 }
 
+export async function setGameVariant(
+    gameName: string,
+    variant: GameVariant,
+): Promise<void> {
+    const db = await getGameDb();
+    const gameRunId = await resolveGameRunId(db, gameName);
+    await db
+        .updateTable('game_runs')
+        .set({ variant })
+        .where('id', '=', gameRunId)
+        .execute();
+}
+
 export interface UpdateGameRunSettingsInput {
     gameName: string;
     settings: GameSettings;

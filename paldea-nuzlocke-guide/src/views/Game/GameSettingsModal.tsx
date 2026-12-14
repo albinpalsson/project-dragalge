@@ -2,6 +2,8 @@ import { css } from '@project-dragalge/css-in-js';
 import { useEffect, useMemo, useState } from 'react';
 import { IconButton } from '../../components/IconButton';
 import { Modal } from '../../components/Modal';
+import type { GameVariant } from '../../db/game-db/queries';
+import { setStoredGameVariant } from '../../game-variant-storage';
 import { useBanListPresetOptions } from '../../hooks/useBanListPresetOptions';
 import { usePokemonListQuery } from '../../hooks/usePokemonListQuery';
 import {
@@ -11,8 +13,10 @@ import {
 } from '../../utils/game-setting-presets';
 import { GameSettingsPanel } from '../Home/GameSettingsPanel';
 import { useGame } from './GameContext';
+import { GameVariantToggle } from './GameVariantToggle';
 import {
     useBanListEntriesQuery,
+    useSetGameVariantMutation,
     useUpdateGameRunSettingsMutation,
 } from './queries';
 
@@ -23,6 +27,7 @@ export function GameSettingsModal() {
     const pokemonQuery = usePokemonListQuery();
     const presets = useBanListPresetOptions();
     const updateSettingsMutation = useUpdateGameRunSettingsMutation();
+    const setVariantMutation = useSetGameVariantMutation();
 
     const initialValue = useMemo<FullGameSettingsValue>(
         () => ({
@@ -55,6 +60,11 @@ export function GameSettingsModal() {
         });
     };
 
+    const handleVariantChange = (variant: GameVariant) => {
+        setStoredGameVariant(variant);
+        void setVariantMutation.mutateAsync({ gameName: game.name, variant });
+    };
+
     return (
         <>
             <IconButton label="Game settings" onClick={() => setIsOpen(true)}>
@@ -62,7 +72,16 @@ export function GameSettingsModal() {
             </IconButton>
 
             {isOpen && (
-                <Modal title="Game settings" onClose={() => setIsOpen(false)}>
+                <Modal
+                    title="Game settings"
+                    titleAccessory={
+                        <GameVariantToggle
+                            variant={game.run.variant}
+                            onChange={handleVariantChange}
+                        />
+                    }
+                    onClose={() => setIsOpen(false)}
+                >
                     {banListEntriesQuery.isPending || pokemonQuery.isPending ? (
                         <p className={status}>Loading settings...</p>
                     ) : (
@@ -74,9 +93,6 @@ export function GameSettingsModal() {
                             )}
                             presets={presets}
                         />
-                    )}
-                    {updateSettingsMutation.isPending && (
-                        <p className={status}>Saving...</p>
                     )}
                 </Modal>
             )}

@@ -4,6 +4,7 @@ import {
     type BossBattleProgressRow,
     clearBossBattleResult,
     clearEncounterRoll,
+    type GameVariant,
     getGameRun,
     listBanListEntries,
     listBossBattleProgress,
@@ -11,6 +12,7 @@ import {
     setBossBattleResult,
     setEncounterPokemon,
     setEncounterRollStatus,
+    setGameVariant,
     setPartySlot,
     skipEncounter,
     type UpdateGameRunSettingsInput,
@@ -197,6 +199,26 @@ export function useUpdateGameRunSettingsMutation() {
             invalidateQueries(client, {
                 queryKey: GAME_CARDS_QUERY_KEY,
             });
+            invalidateQueries(client, {
+                queryKey: GAME_RUN_SNAPSHOTS_QUERY_KEY,
+            });
+        },
+    });
+}
+
+export function useSetGameVariantMutation() {
+    const client = useClient();
+    return useMutation({
+        mutationFn: async (input: {
+            gameName: string;
+            variant: GameVariant;
+        }) => {
+            await setGameVariant(input.gameName, input.variant);
+            invalidateQueries(client, { queryKey: GAMES_QUERY_KEY });
+            invalidateQueries(client, {
+                queryKey: gameRunQueryKey(input.gameName),
+            });
+            invalidateQueries(client, { queryKey: GAME_CARDS_QUERY_KEY });
             invalidateQueries(client, {
                 queryKey: GAME_RUN_SNAPSHOTS_QUERY_KEY,
             });

@@ -3,6 +3,8 @@ import { type ReactNode, useEffect, useId } from 'react';
 
 interface ModalProps {
     title?: string;
+    // Shown right after the title, outside the dialog's accessible name.
+    titleAccessory?: ReactNode;
     onClose?: () => void;
     children: ReactNode;
     className?: string;
@@ -16,12 +18,14 @@ let previousBodyOverflow = '';
 
 export function Modal({
     title,
+    titleAccessory,
     onClose,
     children,
     className,
     dismissMode = 'any',
 }: ModalProps) {
     const titleId = useId();
+    const heading = title && <h2 id={titleId}>{title}</h2>;
     const modalId = useId();
     useEffect(() => {
         if (openModalIds.length === 0) {
@@ -81,7 +85,14 @@ export function Modal({
                 aria-labelledby={title ? titleId : undefined}
             >
                 <div className={header}>
-                    {title && <h2 id={titleId}>{title}</h2>}
+                    {titleAccessory ? (
+                        <div className={titleGroup}>
+                            {heading}
+                            {titleAccessory}
+                        </div>
+                    ) : (
+                        heading
+                    )}
                     {dismissMode !== 'none' && onClose && (
                         <button
                             type="button"
@@ -144,6 +155,12 @@ const header = css`
   h2 {
         margin: 0;
   }
+`;
+
+const titleGroup = css`
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
 `;
 
 const closeButton = css`
