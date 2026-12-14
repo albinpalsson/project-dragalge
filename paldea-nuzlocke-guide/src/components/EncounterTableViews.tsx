@@ -74,7 +74,8 @@ export function EncounterSpawnTable({
                                 <td>{encounter.terrain}</td>
                                 <PickCell
                                     name={name}
-                                    disabled={disabled || !!banReason}
+                                    isPicked={isPicked}
+                                    disabled={disabled}
                                     onPick={onPick}
                                 />
                             </EncounterRow>
@@ -121,7 +122,8 @@ export function EncounterOddsTable({
                             <td>{banReason ? '—' : formatChance(chance)}</td>
                             <PickCell
                                 name={name}
-                                disabled={disabled || !!banReason}
+                                isPicked={isPicked}
+                                disabled={disabled}
                                 onPick={onPick}
                             />
                         </EncounterRow>
@@ -176,20 +178,21 @@ function PokemonCell({ name, banReason }: PokemonCellProps) {
 
 interface PickCellProps {
     name: string;
+    isPicked: boolean;
     disabled: boolean;
     onPick: (pokemonName: string) => void;
 }
 
-function PickCell({ name, disabled, onPick }: PickCellProps) {
+function PickCell({ name, isPicked, disabled, onPick }: PickCellProps) {
     return (
         <td className={pickColumn}>
             <Button
                 variant="secondary"
                 className={pickButton}
                 onClick={() => onPick(name)}
-                disabled={disabled}
+                disabled={disabled || isPicked}
                 ariaLabel={`Pick ${name}`}
-                title={`Pick ${name}`}
+                title={isPicked ? 'Already picked' : `Pick ${name}`}
             >
                 <span aria-hidden="true">🎣</span>
             </Button>

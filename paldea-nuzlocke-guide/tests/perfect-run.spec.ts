@@ -202,7 +202,7 @@ test('Challenging preset plays through the available progression', async ({
     await expect(cardFor(page, 'Arven').first()).toBeVisible();
     await completeEncounter(page, 'South Province (A1)');
     await completeBossBattle(page, 'Nemona (2nd rival battle)');
-    await test.step('ban a Pokemon and verify its encounter is disabled', async () => {
+    await test.step('ban a Pokemon and verify its encounter is marked banned', async () => {
         await page.getByRole('button', { name: 'Game settings' }).click();
         const banInput = page.getByRole('combobox', {
             name: 'Add a Pokémon ban',
@@ -219,9 +219,6 @@ test('Challenging preset plays through the available progression', async ({
         await pocoPath.getByRole('button', { name: 'Show encounters' }).click();
         const hoppipRow = pocoPath.locator('tr', { hasText: 'Hoppip' }).first();
         await expect(hoppipRow).toContainText('Banned by game settings');
-        await expect(
-            hoppipRow.getByRole('button', { name: 'Pick Hoppip' }),
-        ).toBeDisabled();
     });
     await completeEncounter(page, 'Pokemon League');
     await completeEncounter(page, 'South Province (A2)');
@@ -529,12 +526,19 @@ async function missEligibleEncounter(page: Page, location: string) {
         );
         await page.keyboard.press('Escape');
 
-        const pickButtons = await card
-            .getByRole('button', { name: /^Pick / })
-            .all();
+        // Banned rows can be picked too, so skip the ones that show a ban
+        // reason under the name.
+        const rows = await card.locator('tbody tr').all();
         let missed: string | undefined;
-        for (const button of pickButtons) {
-            if (!(await button.isEnabled())) {
+        for (const row of rows) {
+            const button = row.getByRole('button', { name: /^Pick / });
+            const isBanned =
+                (await row.locator('td').first().locator('span').count()) > 1;
+            if (
+                isBanned ||
+                (await button.count()) === 0 ||
+                !(await button.isEnabled())
+            ) {
                 continue;
             }
             const label = await button.getAttribute('aria-label');

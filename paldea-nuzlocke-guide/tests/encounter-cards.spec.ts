@@ -128,7 +128,7 @@ test('missed encounters stay out of Box and can be rerolled after reload', async
     ).toBeEnabled();
 });
 
-test('re-roll is only offered when another Pokemon is available', async ({
+test('re-roll and manual picks follow the eligible options', async ({
     page,
 }) => {
     await page.goto('/');
@@ -153,9 +153,42 @@ test('re-roll is only offered when another Pokemon is available', async ({
     ).toBeVisible();
     await expect(reroll).toHaveCount(0);
 
+    await card.getByRole('button', { name: 'Show encounters' }).click();
+    const hoppipRow = card.locator('tr', { hasText: 'Hoppip' }).first();
+    const pickHoppip = hoppipRow.getByRole('button', {
+        name: 'Pick Hoppip',
+        exact: true,
+    });
+    const lechonkRow = card.locator('tr', { hasText: 'Lechonk' }).first();
+    const pickLechonk = lechonkRow.getByRole('button', {
+        name: 'Pick Lechonk',
+        exact: true,
+    });
+    const lechonkIcon = card.getByRole('img', { name: 'Lechonk', exact: true });
+    await expect(pickHoppip).toBeDisabled();
+    await expect(lechonkRow).toContainText('Not allowed in mono run');
+
+    // A banned Pokémon can be picked as an exception. Re-rolling then gives
+    // the only eligible one back.
+    await pickLechonk.click();
+    await expect(lechonkIcon.first()).toBeVisible();
+    await expect(pickLechonk).toBeDisabled();
+    await expect(pickHoppip).toBeEnabled();
+    await reroll.click();
+    await expect(lechonkIcon).toHaveCount(0);
+    await expect(pickHoppip).toBeDisabled();
+    await expect(reroll).toHaveCount(0);
+
     // The catch makes Hoppip a dupe, leaving nothing to roll.
     await resolveEncounter(page, 'Poco Path', 'Caught');
     await expect(reroll).toHaveCount(0);
+    // Picking the caught Hoppip again would reset it, so it stays disabled.
+    await expect(hoppipRow).toContainText('Dupes clause');
+    await expect(pickHoppip).toBeDisabled();
+    await expect(pickLechonk).toBeEnabled();
+    await card.getByText('Odds', { exact: true }).click();
+    await expect(hoppipRow).toHaveText(/Dupes clause.*—/);
+    await expect(pickHoppip).toBeDisabled();
 
     // Electric has only Pawmi, which differs from the current roll.
     await page.getByRole('button', { name: 'Game settings' }).click();
@@ -184,31 +217,29 @@ test('caught encounters update dupes and preserve manual, dupes, and mono reason
     const pocoPathCard = cardFor(page, 'Poco Path').first();
     await pocoPathCard.click();
     await pocoPathCard.getByRole('button', { name: 'Show encounters' }).click();
-    const pocoHoppip = pocoPathCard.getByRole('button', {
+    const pocoHoppipRow = pocoPathCard
+        .locator('tr', { hasText: 'Hoppip' })
+        .first();
+    const pocoHoppip = pocoHoppipRow.getByRole('button', {
         name: 'Pick Hoppip',
         exact: true,
     });
-    await expect(pocoHoppip).toBeEnabled();
+    await expect(pocoHoppipRow).not.toContainText('Banned by game settings');
     await page.getByRole('button', { name: 'Game settings' }).click();
     const addBan = page.getByRole('combobox', {
         name: 'Add a Pok\u00e9mon ban',
     });
     await addBan.fill('Skiploom');
     await addBan.press('Enter');
-    await expect(pocoHoppip).toBeDisabled();
-    await expect(
-        pocoPathCard.locator('tr', { hasText: 'Hoppip' }),
-    ).toContainText('Banned by game settings');
+    await expect(pocoHoppipRow).toContainText('Banned by game settings');
+    // A banned Pok\u00e9mon can still be picked as an exception.
+    await expect(pocoHoppip).toBeEnabled();
     await page
         .getByRole('button', { name: 'Remove Skiploom from ban list' })
         .click();
-    await expect(pocoHoppip).toBeEnabled();
+    await expect(pocoHoppipRow).not.toContainText('Banned by game settings');
     await page.getByRole('button', { name: 'Close dialog' }).click();
-    await pocoPathCard
-        .locator('tr', { hasText: 'Hoppip' })
-        .first()
-        .getByRole('button', { name: 'Pick Hoppip' })
-        .click();
+    await pocoHoppip.click();
     await resolveEncounter(page, 'Poco Path', 'Caught');
 
     const southProvinceCard = cardFor(page, 'South Province (A1)').first();
@@ -223,7 +254,7 @@ test('caught encounters update dupes and preserve manual, dupes, and mono reason
     await expect(hoppipRow).toContainText('Dupes clause');
     await expect(
         hoppipRow.getByRole('button', { name: 'Pick Hoppip' }),
-    ).toBeDisabled();
+    ).toBeEnabled();
 
     await page.getByRole('button', { name: 'Game settings' }).click();
     await page.getByLabel('Mono type run').check();
@@ -662,7 +693,7 @@ test('available Paldea trade offers replace and restore the current encounter Po
     ).toBeVisible();
 });
 
-test('other-version Pokemon are listed but cannot be picked or rolled', async ({
+test('other-version Pokemon are listed and pickable but never rolled', async ({
     page,
 }) => {
     await page.goto('/');
@@ -679,7 +710,7 @@ test('other-version Pokemon are listed but cannot be picked or rolled', async ({
     await expect(row).toContainText('Violet only');
     await expect(
         row.getByRole('button', { name: 'Pick Misdreavus' }),
-    ).toBeDisabled();
+    ).toBeEnabled();
 
     await card.getByText('Odds', { exact: true }).click();
     await expect(row).toHaveText(/Violet only.*—/);

@@ -68,17 +68,16 @@ test('a BST cap follows level-up evolutions and turns on Release starter', async
     // walking with Let's Go, which the cap does not count.
     const fletchling = await pocoPathRow(page, 'Fletchling');
     await expect(fletchling).toContainText('BST over 450');
-    await expect(fletchling.getByRole('button')).toBeDisabled();
     const pawmi = await pocoPathRow(page, 'Pawmi');
-    await expect(pawmi.getByRole('button')).toBeEnabled();
+    await expect(pawmi).not.toContainText('BST over 450');
     const scatterbug = await pocoPathRow(page, 'Scatterbug');
-    await expect(scatterbug.getByRole('button')).toBeEnabled();
+    await expect(scatterbug).not.toContainText('BST over 450');
 
     await waitForPersistence(page);
     await page.reload();
-    await expect(
-        (await pocoPathRow(page, 'Fletchling')).getByRole('button'),
-    ).toBeDisabled();
+    await expect(await pocoPathRow(page, 'Fletchling')).toContainText(
+        'BST over 450',
+    );
 
     await page.getByRole('button', { name: 'Game settings' }).click();
     await expect(
@@ -88,9 +87,9 @@ test('a BST cap follows level-up evolutions and turns on Release starter', async
     await page.getByLabel('Apply bans to evolution lines').uncheck();
     await expect(page.getByLabel('Release starter')).not.toBeChecked();
     await page.getByRole('button', { name: 'Close dialog' }).click();
-    await expect(
-        (await pocoPathRow(page, 'Fletchling')).getByRole('button'),
-    ).toBeEnabled();
+    await expect(await pocoPathRow(page, 'Fletchling')).not.toContainText(
+        'BST over 450',
+    );
 });
 
 test('a BST floor bans weak Pokémon unless they evolve into strong enough ones', async ({
@@ -119,10 +118,9 @@ test('a BST floor bans weak Pokémon unless they evolve into strong enough ones'
 
     const scatterbug = await pocoPathRow(page, 'Scatterbug');
     await expect(scatterbug).toContainText('BST under 250');
-    await expect(scatterbug.getByRole('button')).toBeDisabled();
-    await expect(
-        (await pocoPathRow(page, 'Hoppip')).getByRole('button'),
-    ).toBeEnabled();
+    await expect(await pocoPathRow(page, 'Hoppip')).not.toContainText(
+        'BST under 250',
+    );
 
     await page.getByRole('button', { name: 'Game settings' }).click();
     // Scatterbug levels up into Vivillon (411).
@@ -136,9 +134,9 @@ test('a BST floor bans weak Pokémon unless they evolve into strong enough ones'
             .getByLabel('Apply bans to evolution lines'),
     ).toBeChecked();
     await page.getByRole('button', { name: 'Close dialog' }).click();
-    await expect(
-        (await pocoPathRow(page, 'Scatterbug')).getByRole('button'),
-    ).toBeEnabled();
+    await expect(await pocoPathRow(page, 'Scatterbug')).not.toContainText(
+        'BST under 250',
+    );
 
     await page.getByRole('button', { name: 'Game settings' }).click();
     await page

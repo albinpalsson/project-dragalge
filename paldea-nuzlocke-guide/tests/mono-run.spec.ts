@@ -32,7 +32,9 @@ function starterOptions(page: Page) {
     return cardFor(page, 'Starter').first().getByRole('listitem');
 }
 
-test('empty encounter pool can be confirmed to continue', async ({ page }) => {
+test('empty encounter pool can be confirmed or picked from anyway', async ({
+    page,
+}) => {
     await createMonoGame(page, 'mono-dragon-run', 'dragon');
 
     await expandCollapsedSummary(page, 'Poco Path');
@@ -59,6 +61,28 @@ test('empty encounter pool can be confirmed to continue', async ({ page }) => {
     await expect(card).toContainText('?');
     await expect(card).not.toContainText('Skipped');
     await expect(card).not.toContainText('No encounter available');
+
+    // Nothing is eligible, but a banned Pokémon can still be picked.
+    await expandCollapsedSummary(page, 'Poco Path');
+    await card.getByRole('button', { name: 'Show encounters' }).click();
+    const hoppipRow = card.locator('tr', { hasText: 'Hoppip' }).first();
+    const pickHoppip = hoppipRow.getByRole('button', {
+        name: 'Pick Hoppip',
+        exact: true,
+    });
+    await expect(hoppipRow).toContainText('Not allowed in mono run');
+    await pickHoppip.click();
+    await expect(pickHoppip).toBeDisabled();
+    await expect(card.getByRole('button', { name: 'Confirm' })).toHaveCount(0);
+    await expect(
+        card.getByRole('button', { name: 'Caught', exact: true }),
+    ).toBeVisible();
+    await expect(
+        card.getByRole('button', { name: 'Missed', exact: true }),
+    ).toBeVisible();
+    await expect(
+        card.getByRole('button', { name: /^(Randomize|Encounter|Re-roll)$/ }),
+    ).toHaveCount(0);
 });
 
 test('Mono settings update encounter pools while starters honor manual bans', async ({
@@ -76,17 +100,15 @@ test('Mono settings update encounter pools while starters honor manual bans', as
     const lechonkRow = card.locator('tr', { hasText: 'Lechonk' }).first();
 
     await expect(hoppipRow).toContainText('Not allowed in mono run');
-    await expect(hoppipRow.getByRole('button')).toBeDisabled();
     await expect(card.getByRole('button', { name: 'Confirm' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Game settings' }).click();
     await page
         .getByRole('combobox', { name: 'Mono type', exact: true })
         .selectOption('grass');
-    await expect(hoppipRow.getByRole('button')).toBeEnabled();
-    await page.getByRole('button', { name: 'Close dialog' }).click();
     await expect(hoppipRow).not.toContainText('Not allowed in mono run');
-    await expect(lechonkRow.getByRole('button')).toBeDisabled();
+    await page.getByRole('button', { name: 'Close dialog' }).click();
+    await expect(lechonkRow).toContainText('Not allowed in mono run');
     await expect(
         card.getByRole('button', { name: /^(Randomize|Encounter)$/ }),
     ).toBeEnabled();
@@ -94,9 +116,8 @@ test('Mono settings update encounter pools while starters honor manual bans', as
 
     await page.getByRole('button', { name: 'Game settings' }).click();
     await page.getByLabel('Mono type run').uncheck();
-    await expect(lechonkRow.getByRole('button')).toBeEnabled();
-    await page.getByRole('button', { name: 'Close dialog' }).click();
     await expect(lechonkRow).not.toContainText('Not allowed in mono run');
+    await page.getByRole('button', { name: 'Close dialog' }).click();
     await page.getByRole('button', { name: 'Game settings' }).click();
     await page.getByLabel('Mono type run', { exact: true }).check();
     await page
@@ -154,8 +175,6 @@ test('Pokémon that level up out of the mono type are excluded', async ({
     // Fletchling becomes Fire/Flying Fletchinder at level 17.
     const fletchlingRow = card.locator('tr', { hasText: 'Fletchling' }).first();
     await expect(fletchlingRow).toContainText('Evolves out of mono type');
-    await expect(fletchlingRow.getByRole('button')).toBeDisabled();
     const lechonkRow = card.locator('tr', { hasText: 'Lechonk' }).first();
     await expect(lechonkRow).not.toContainText('mono');
-    await expect(lechonkRow.getByRole('button')).toBeEnabled();
 });
