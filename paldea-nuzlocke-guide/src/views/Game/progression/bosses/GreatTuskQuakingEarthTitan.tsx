@@ -1,18 +1,18 @@
 import type { CSSProperties } from 'react';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
+import { ProgressionDescription } from '../../../../components/ProgressionDescription';
 import {
     useBossActions,
     useBossResult,
 } from '../../../../hooks/useBossActions';
 import { getPokemonTypeColor } from '../../../../utils/pokemon-type-colors';
-import { useBossBattleRosterQuery } from '../../queries';
 import { useGame } from '../../../Game/GameContext';
+import { useBossBattleRosterQuery } from '../../queries';
 import { BossCollapsedSummary } from './BossCollapsedSummary';
 import { BossResultControls } from './BossResultControls';
 import { BossHeader, BossRoster } from './BossRoster';
 import { TITAN_BOSS_ICON } from './boss-category-icons';
 import { progressionCardPattern } from './progression-card-pattern';
-import { ProgressionDescription } from '../../../../components/ProgressionDescription';
 
 const LOCATION_NAME = 'Asado Desert';
 const BATTLE_NAME = 'Great Tusk/Iron Treads (Quaking Earth Titan)';

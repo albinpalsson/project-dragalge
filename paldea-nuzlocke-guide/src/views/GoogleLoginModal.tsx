@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
 import { css, cx } from '@project-dragalge/css-in-js';
+import { useEffect, useState } from 'react';
 import { GoogleGIcon, InfoIcon } from '../components/icons';
 import { Modal } from '../components/Modal';
 import { textLink } from '../components/text-link';
@@ -61,7 +61,9 @@ export function GoogleLoginModal({ onCancel }: GoogleLoginModalProps) {
     return (
         <Modal
             title={
-                choosing ? 'Keep your runs in Google Drive' : 'Continue with Google'
+                choosing
+                    ? 'Keep your runs in Google Drive'
+                    : 'Continue with Google'
             }
             dismissMode={choosing ? 'any' : 'none'}
             onClose={onCancel}
@@ -147,8 +149,8 @@ export function GoogleLoginModal({ onCancel }: GoogleLoginModalProps) {
                 )}
                 {choosing && (
                     <p className={privacyNote}>
-                        The app can never see your other files, and your runs
-                        go straight from your browser to Google.{' '}
+                        The app can never see your other files, and your runs go
+                        straight from your browser to Google.{' '}
                         <a className={textLink} href="/privacy.html">
                             Privacy policy
                         </a>

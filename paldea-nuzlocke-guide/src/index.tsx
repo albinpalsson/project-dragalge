@@ -1,11 +1,11 @@
-import { createRoot } from 'react-dom/client';
 import { createQueryClient } from '@project-dragalge/server-query';
+import { createRoot } from 'react-dom/client';
 import './index.css';
+import { initAnalytics } from './analytics/analytics';
 import { UnexpectedErrorBoundary } from './components/UnexpectedErrorBoundary';
-import { App } from './views/App';
 import { QueryClientProvider } from './server-query';
 import { initTheme } from './theme';
-import { initAnalytics } from './analytics/analytics';
+import { App } from './views/App';
 
 initTheme();
 initAnalytics();

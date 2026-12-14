@@ -1,7 +1,7 @@
+import type { EncounterStatus } from '../db/game-db/queries';
 import { getEncounterGroupKey } from '../pokemon-species';
 import { useGame } from '../views/Game/GameContext';
 import { useLocationEncountersQuery } from '../views/Game/queries';
-import type { EncounterStatus } from '../db/game-db/queries';
 
 export interface EncounterRollDetails {
     status: EncounterStatus;

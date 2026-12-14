@@ -55,7 +55,7 @@ const GAME_STATUS_CODES: Record<GameStatus, GameStatusCode> = {
     lost: 'l',
 };
 
-export const encodeRandomizerMode =(value: RandomizerMode) =>
+export const encodeRandomizerMode = (value: RandomizerMode) =>
     encode(value, RANDOMIZER_MODE_CODES);
 export const decodeRandomizerMode = (code: RandomizerModeCode) =>
     decode(code, RANDOMIZER_MODE_CODES);

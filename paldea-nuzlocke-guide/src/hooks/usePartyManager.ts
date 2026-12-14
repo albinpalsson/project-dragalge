@@ -38,7 +38,11 @@ export function usePartyManager() {
         }
 
         if (row.party_slot !== NO_PARTY_SLOT) {
-            await mutations.setPartySlot(game.name, locationName, NO_PARTY_SLOT);
+            await mutations.setPartySlot(
+                game.name,
+                locationName,
+                NO_PARTY_SLOT,
+            );
         }
         if (row.status === 'eliminated') {
             await mutations.setStatus(game.name, locationName, 'caught');
@@ -62,7 +66,11 @@ export function usePartyManager() {
         freeSlot: nextFreePartySlot(game.encounters),
         addToParty: moveToParty,
         removeFromParty(locationName: string) {
-            return mutations.setPartySlot(game.name, locationName, NO_PARTY_SLOT);
+            return mutations.setPartySlot(
+                game.name,
+                locationName,
+                NO_PARTY_SLOT,
+            );
         },
         eliminate(locationName: string) {
             return mutations.setStatus(game.name, locationName, 'eliminated');

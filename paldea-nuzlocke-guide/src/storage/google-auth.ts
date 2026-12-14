@@ -79,7 +79,10 @@ function readStoredToken(): StoredToken | undefined {
 
 function signedInNow(): boolean {
     const stored = readStoredToken();
-    return stored !== undefined && stored.expiresAt - SIGN_OUT_MARGIN_MS > Date.now();
+    return (
+        stored !== undefined &&
+        stored.expiresAt - SIGN_OUT_MARGIN_MS > Date.now()
+    );
 }
 
 // Whether the user counts as signed in. Turns false shortly before the access
@@ -200,7 +203,10 @@ export function preloadGoogleSignIn(): Promise<GoogleOauth2> {
 export async function signInToGoogle({
     email,
     chooseAccount = false,
-}: { email?: string; chooseAccount?: boolean } = {}): Promise<void> {
+}: {
+    email?: string;
+    chooseAccount?: boolean;
+} = {}): Promise<void> {
     const oauth2 = await preloadGoogleSignIn();
     tokenClient ??= oauth2.initTokenClient({
         client_id: GOOGLE_CLIENT_ID,

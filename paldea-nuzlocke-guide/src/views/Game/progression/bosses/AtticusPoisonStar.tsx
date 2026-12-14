@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
+import { ProgressionDescription } from '../../../../components/ProgressionDescription';
 import {
     useBossActions,
     useBossResult,
@@ -16,7 +17,6 @@ import {
     STARMOBILE_BATTLE_NOTE,
     STARMOBILE_OVERRIDES,
 } from './starmobile-overrides';
-import { ProgressionDescription } from '../../../../components/ProgressionDescription';
 
 const LOCATION_NAME = 'Tagtree Thicket';
 const DISPLAY_BATTLE_NAME = 'Atticus (Team Star)';

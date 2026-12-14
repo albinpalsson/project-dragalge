@@ -8,8 +8,8 @@ import {
     generateMainCode,
 } from './generate-runtime.ts';
 import {
-    buildDependencyTree,
     type BuildDependencyTreeResult,
+    buildDependencyTree,
     type Chunk,
     type DependencyEntry,
 } from './graph/index.ts';
@@ -225,8 +225,7 @@ export async function runBundler(
         cssOutputPaths,
         mode: resolvedConfig.mode,
     });
-    const compressionDurationMs =
-        performance.now() - compressionStartTime;
+    const compressionDurationMs = performance.now() - compressionStartTime;
 
     const outputFiles = await collectOutputFiles({
         outputPath,

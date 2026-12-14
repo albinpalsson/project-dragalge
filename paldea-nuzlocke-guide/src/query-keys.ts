@@ -6,10 +6,7 @@ export const TYPE_CHART_QUERY_KEY = ['type-chart'];
 export const EVOLUTION_GRAPH_QUERY_KEY = ['evolution-graph'];
 export const POKEMON_TYPE_CATALOG_QUERY_KEY = ['pokemon-type-catalog'];
 
-export const gameRunQueryKey = (gameName: string) => [
-    'game-run',
-    gameName,
-];
+export const gameRunQueryKey = (gameName: string) => ['game-run', gameName];
 
 export const encounterRollsQueryKey = (gameName: string) => [
     'encounter-rolls',

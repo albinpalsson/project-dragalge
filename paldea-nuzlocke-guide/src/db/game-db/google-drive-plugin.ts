@@ -1,5 +1,4 @@
 import type { StoragePlugin } from '@project-dragalge/db';
-import { gzipDecode, gzipEncode } from '../../utils/compression';
 import {
     createDriveFile,
     downloadDriveFile,
@@ -8,6 +7,7 @@ import {
     uploadDriveFile,
 } from '../../storage/drive-api';
 import { whenSignedIn } from '../../storage/google-auth';
+import { gzipDecode, gzipEncode } from '../../utils/compression';
 import { GameDbOwnershipError } from './local-storage-plugin';
 
 // An upload takes a second or two, so saving waits for the edits to pause

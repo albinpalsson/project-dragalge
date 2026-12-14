@@ -46,8 +46,10 @@ export class QueryClient {
     getQuerySnapshot<TData, TError extends Error = Error>(
         key: string,
     ): QueryState<TData, TError> {
-        return (this.queryStates.get(key) ??
-            INITIAL_QUERY_STATE) as QueryState<TData, TError>;
+        return (this.queryStates.get(key) ?? INITIAL_QUERY_STATE) as QueryState<
+            TData,
+            TError
+        >;
     }
 
     getMutationSnapshot<TData, TError extends Error = Error>(

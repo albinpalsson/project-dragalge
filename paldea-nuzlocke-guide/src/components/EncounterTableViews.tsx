@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
 import { css, cx } from '@project-dragalge/css-in-js';
+import type { ReactNode } from 'react';
 import type { BanReason } from '../utils/ban-list';
 import {
     formatChance,

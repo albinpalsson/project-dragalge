@@ -206,7 +206,8 @@ describe('unit: SQL operations', () => {
         engine.execute('INSERT INTO a (id, ref) VALUES (?, ?)', [1, 2]);
         engine.execute('INSERT INTO b (id) VALUES (?)', [2]);
 
-        const join = 'SELECT * FROM a INNER JOIN b ON a.ref = b.id WHERE id = ?';
+        const join =
+            'SELECT * FROM a INNER JOIN b ON a.ref = b.id WHERE id = ?';
 
         assert.deepEqual(engine.execute(join, [2]), [{ id: 2, ref: 2 }]);
         assert.deepEqual(engine.execute(join, [1]), []);

@@ -222,7 +222,9 @@ test('fetches chunks of bundler:prefetch imports when the main script starts', a
                 code: await readFile(chunkPath, 'utf8'),
             })),
         );
-        const prefetched = chunks.find((chunk) => chunk.code.includes('prefetched-ok'));
+        const prefetched = chunks.find((chunk) =>
+            chunk.code.includes('prefetched-ok'),
+        );
         const later = chunks.find((chunk) => chunk.code.includes('later-ok'));
         assert.ok(prefetched && later);
 
@@ -230,7 +232,10 @@ test('fetches chunks of bundler:prefetch imports when the main script starts', a
         browser.run(await readFile(result.outputPath, 'utf8'));
         assert.deepEqual(browser.prefetches, [prefetched.name]);
         await waitFor(() =>
-            assert.deepEqual([...browser.logs].sort(), ['later-ok', 'prefetched-ok']),
+            assert.deepEqual([...browser.logs].sort(), [
+                'later-ok',
+                'prefetched-ok',
+            ]),
         );
     });
 });
@@ -277,14 +282,10 @@ class MockBrowser {
     run(code: string): void {
         vm.runInContext(code, this.context);
     }
-
 }
 
 /** Retries `assertion` until it stops throwing; rethrows its last error on timeout. */
-async function waitFor(
-    assertion: () => void,
-    timeoutMs = 5000,
-): Promise<void> {
+async function waitFor(assertion: () => void, timeoutMs = 5000): Promise<void> {
     const deadline = Date.now() + timeoutMs;
     while (true) {
         try {

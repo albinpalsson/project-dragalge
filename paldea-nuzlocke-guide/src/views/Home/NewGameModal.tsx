@@ -1,5 +1,5 @@
-import { lazy, Suspense, useState } from 'react';
 import { css } from '@project-dragalge/css-in-js';
+import { lazy, Suspense, useState } from 'react';
 import { Button } from '../../components/Button';
 
 const NewGameDialog = lazy(() =>

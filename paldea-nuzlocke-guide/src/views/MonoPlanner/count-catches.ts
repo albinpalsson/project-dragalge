@@ -22,11 +22,12 @@ export function countCatches(
     // their species group, or Deerling's four seasonal lines would count as
     // four families.
     const familyOf = (name: string): string =>
-        getEvolutionFamily(name)
-            .map(getEncounterGroupKey)
-            .sort()[0] ?? getEncounterGroupKey(name);
+        getEvolutionFamily(name).map(getEncounterGroupKey).sort()[0] ??
+        getEncounterGroupKey(name);
     const options = slots.map((slot) => [
-        ...new Set(slot.pool.map((species) => familyOf(species.memberNames[0]))),
+        ...new Set(
+            slot.pool.map((species) => familyOf(species.memberNames[0])),
+        ),
     ]);
 
     const slotByFamily = new Map<string, number>();

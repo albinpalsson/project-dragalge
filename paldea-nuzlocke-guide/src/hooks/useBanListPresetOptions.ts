@@ -1,8 +1,5 @@
 import { useMemo } from 'react';
-import {
-    DEFAULT_BAN_PRESET,
-    PSEUDO_LEGENDARY_PRESET,
-} from '../utils/ban-list';
+import { DEFAULT_BAN_PRESET, PSEUDO_LEGENDARY_PRESET } from '../utils/ban-list';
 import { useCompletedGameChampionPresets } from '../views/Home/queries';
 
 export interface BanListPresetOption {

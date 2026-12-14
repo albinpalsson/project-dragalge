@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
 import { css } from '@project-dragalge/css-in-js';
+import { useMemo } from 'react';
 import { Badge } from '../../../../components/Badge';
 import { Button } from '../../../../components/Button';
 import { CollapseButton } from '../../../../components/CollapseButton';
@@ -14,11 +14,11 @@ import { useEncounterActions } from '../../../../hooks/useEncounterActions';
 import { usePokemonListQuery } from '../../../../hooks/usePokemonListQuery';
 import { getEncounterGroupKey } from '../../../../pokemon-species';
 import {
-    TERA_RAID_CAUGHT_LEVELS,
     formatTeraRaidDisplayName,
     formatTeraRaidLocationName,
     nextTeraRaidSequence,
     parseTeraRaidLocationName,
+    TERA_RAID_CAUGHT_LEVELS,
 } from '../../../../utils/tera-raid-location';
 import { useGame } from '../../GameContext';
 
@@ -111,8 +111,8 @@ export function TeraRaid({ stars, isNext, zoomedIcon = true }: TeraRaidProps) {
                         </div>
                     </header>
                     <ProgressionDescription>
-                        Suggested: Search out a Tera Raid den and battle it.
-                        The first {stars}-star raid you find is your randomized
+                        Suggested: Search out a Tera Raid den and battle it. The
+                        first {stars}-star raid you find is your randomized
                         encounter. Failure to catch equates to a missed
                         encounter.
                     </ProgressionDescription>

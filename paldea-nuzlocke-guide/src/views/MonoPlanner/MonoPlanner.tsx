@@ -135,11 +135,10 @@ export function MonoPlanner() {
             <p className={muted}>
                 A heads-up for planning a mono-type run: how hard each boss
                 could be, and which Pokémon you might use along the way. It
-                doesn&apos;t solve the run; finding the answers is your task
-                and is part of the fun. Ratings use type defenses, STAB/Tera
-                bonuses and base stats, with plain level-up evolutions up to
-                each boss&apos;s level cap. Abilities and Tera Raids are not
-                counted.
+                doesn&apos;t solve the run; finding the answers is your task and
+                is part of the fun. Ratings use type defenses, STAB/Tera bonuses
+                and base stats, with plain level-up evolutions up to each
+                boss&apos;s level cap. Abilities and Tera Raids are not counted.
             </p>
 
             <div className={controls}>

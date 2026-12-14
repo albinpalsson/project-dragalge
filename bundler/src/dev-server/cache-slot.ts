@@ -1,10 +1,4 @@
-import {
-    existsSync,
-    mkdirSync,
-    rmSync,
-    statSync,
-    utimesSync,
-} from 'node:fs';
+import { existsSync, mkdirSync, rmSync, statSync, utimesSync } from 'node:fs';
 import path from 'node:path';
 
 // Bounds the number of dev-server cache directories that can accumulate on disk

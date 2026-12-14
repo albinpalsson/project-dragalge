@@ -1,5 +1,5 @@
-import type { Database } from '@project-dragalge/query-builder';
 import type { PokemonDataDb } from '@project-dragalge/pokemon-data';
+import type { Database } from '@project-dragalge/query-builder';
 import { getEncounterGroupKey } from '../../pokemon-species';
 import { getPokemonDb } from './client';
 

@@ -1,6 +1,6 @@
 import { css } from '@project-dragalge/css-in-js';
-import { MAX_PARTY_SIZE } from '../../../db/game-db/schema';
 import type { EncounterRollRow } from '../../../db/game-db/queries';
+import { MAX_PARTY_SIZE } from '../../../db/game-db/schema';
 import type { BoxSectionKind } from './box-model';
 import { PokemonBoxIcon, type PokemonBoxIconDragProps } from './PokemonBoxIcon';
 
@@ -63,7 +63,9 @@ export function BoxSection({
                         onClick={collapse.onToggle}
                     >
                         {title} ({rows.length}){' '}
-                        <span aria-hidden="true">{isCollapsed ? '▸' : '▾'}</span>
+                        <span aria-hidden="true">
+                            {isCollapsed ? '▸' : '▾'}
+                        </span>
                     </button>
                 ) : (
                     `${title} (${rows.length})`

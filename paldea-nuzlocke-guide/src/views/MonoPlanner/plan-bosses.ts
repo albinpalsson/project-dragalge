@@ -2,8 +2,8 @@ import type {
     BossBattleRoster,
     BossPokemonView,
 } from '../../db/pokemon-data/queries';
-import { getEncounterGroupKey } from '../../pokemon-species';
 import { getNemonaBattleName } from '../../db/pokemon-data/starter-battles';
+import { getEncounterGroupKey } from '../../pokemon-species';
 import { defensiveEffectiveness } from '../../utils/type-effectiveness';
 import { PROGRESSION_ITEMS } from '../Game/progression/progression-items';
 import type { BossConfig } from './boss-config';
@@ -483,7 +483,10 @@ export function getUsableForms(
             const assumed = ASSUMED_EVOLUTIONS[current.name]?.find(
                 (candidate) => candidate.to === edge.pokemonName,
             );
-            if (assumed?.variant && assumed.variant !== context.inputs.variant) {
+            if (
+                assumed?.variant &&
+                assumed.variant !== context.inputs.variant
+            ) {
                 continue;
             }
             const next = {

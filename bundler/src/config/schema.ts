@@ -21,11 +21,7 @@ export const bundlerConfigSchema = object({
     outputDir: optional(string()),
     mode: optional(union([literal('production'), literal('dev')] as const)),
     target: optional(
-        union([
-            literal('es6'),
-            literal('es2020'),
-            literal('es2022'),
-        ] as const),
+        union([literal('es6'), literal('es2020'), literal('es2022')] as const),
     ),
     env: optional(record(optional(string()))),
     cacheDir: optional(string()),

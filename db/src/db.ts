@@ -13,9 +13,9 @@ import type {
     ColumnDefinition,
     ColumnInput,
     StoragePlugin,
+    TableInfo,
     TableSchema,
     TableStorage,
-    TableInfo,
 } from './types.ts';
 import { HEADER_BYTES } from './types.ts';
 

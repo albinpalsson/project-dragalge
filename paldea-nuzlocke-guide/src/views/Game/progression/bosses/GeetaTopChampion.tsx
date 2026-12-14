@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react';
-import { FINAL_BATTLE_NAME } from '../../../../db/game-db/queries';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
-import { ChampionCompleteInterstitial } from './ChampionCompleteInterstitial';
+import { FINAL_BATTLE_NAME } from '../../../../db/game-db/queries';
 import {
     useBossActions,
     useBossResult,
@@ -11,6 +10,7 @@ import { BossCollapsedSummary } from './BossCollapsedSummary';
 import { BossResultControls } from './BossResultControls';
 import { BossHeader, BossRoster } from './BossRoster';
 import { ELITE_FOUR_BOSS_ICON } from './boss-category-icons';
+import { ChampionCompleteInterstitial } from './ChampionCompleteInterstitial';
 import { progressionCardPattern } from './progression-card-pattern';
 
 const LOCATION_NAME = 'Pokemon League';

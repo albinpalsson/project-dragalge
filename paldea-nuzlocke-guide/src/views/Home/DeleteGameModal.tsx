@@ -8,10 +8,7 @@ interface DeleteGameModalProps {
     onClose: () => void;
 }
 
-export function DeleteGameModal({
-    gameName,
-    onClose,
-}: DeleteGameModalProps) {
+export function DeleteGameModal({ gameName, onClose }: DeleteGameModalProps) {
     const deleteGame = useDeleteGame();
 
     const confirmDelete = async () => {

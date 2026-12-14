@@ -1,9 +1,9 @@
+import { track } from '../analytics/analytics';
 import { nextFreePartySlot } from '../db/game-db/party-slots';
 import { NO_PARTY_SLOT } from '../db/game-db/schema';
 import { pickEncounterSpecies } from '../pokemon-species';
 import { useGame } from '../views/Game/GameContext';
 import { useEncounterMutations } from './useEncounterMutations';
-import { track } from '../analytics/analytics';
 
 function trackProgression(locationName: string, outcome: string): void {
     track({ name: 'progression_milestone', milestone: locationName, outcome });

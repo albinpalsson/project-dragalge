@@ -35,7 +35,11 @@ export function splitIntoChunks(
     function staticClosure(starts: Iterable<string>): Set<string> {
         const seen = new Set<string>();
         const pending = [...starts];
-        for (let path = pending.pop(); path !== undefined; path = pending.pop()) {
+        for (
+            let path = pending.pop();
+            path !== undefined;
+            path = pending.pop()
+        ) {
             if (seen.has(path)) {
                 continue;
             }

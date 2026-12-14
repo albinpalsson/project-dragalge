@@ -2,8 +2,8 @@ import type { LocationEncounterView } from '../db/pokemon-data/queries';
 import { getEncounterGroupKey } from '../pokemon-species';
 import {
     getEncounterOdds,
-    randomizeEncounter,
     type RandomizerMode,
+    randomizeEncounter,
 } from '../randomizer';
 import { RandomizeButton } from './RandomizeButton';
 
@@ -36,8 +36,7 @@ export function EncounterRandomizer({
     if (
         hasExistingRoll &&
         odds.every(
-            (option) =>
-                option.pokemonName === getEncounterGroupKey(rolledName),
+            (option) => option.pokemonName === getEncounterGroupKey(rolledName),
         )
     ) {
         return null;

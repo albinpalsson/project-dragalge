@@ -1,7 +1,10 @@
-import type { Browser, Page, Response as BrowserResponse } from 'playwright-core';
+import type {
+    Browser,
+    Response as BrowserResponse,
+    Page,
+} from 'playwright-core';
 
-const USER_AGENT =
-    'paldea-nuzlocke-guide-scraper/1.0 (hobby project)';
+const USER_AGENT = 'paldea-nuzlocke-guide-scraper/1.0 (hobby project)';
 const CHALLENGE_TIMEOUT_MS = 60_000;
 const CHALLENGE_POLL_MS = 500;
 const BROWSER_IDLE_CLOSE_MS = 3_000;
@@ -48,9 +51,14 @@ async function fetchWithNode(url: string): Promise<Uint8Array> {
     try {
         response = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
     } catch (cause) {
-        throw new FetchError(`network error fetching ${url}`, url, 'node-fetch', {
-            cause,
-        });
+        throw new FetchError(
+            `network error fetching ${url}`,
+            url,
+            'node-fetch',
+            {
+                cause,
+            },
+        );
     }
     if (!response.ok) {
         throw new FetchError(
@@ -73,7 +81,9 @@ async function launchBrowser(): Promise<BrowserSession> {
         });
         return { browser, page: await browser.newPage() };
     } catch (cause) {
-        throw new FetchError('could not launch Chrome', '', 'browser', { cause });
+        throw new FetchError('could not launch Chrome', '', 'browser', {
+            cause,
+        });
     }
 }
 
@@ -120,7 +130,11 @@ function isChallenge(response: BrowserResponse): boolean {
 async function navigate(page: Page, url: string): Promise<BrowserResponse> {
     const response = await page.goto(url);
     if (!response) {
-        throw new FetchError(`no response navigating to ${url}`, url, 'browser');
+        throw new FetchError(
+            `no response navigating to ${url}`,
+            url,
+            'browser',
+        );
     }
     return response;
 }

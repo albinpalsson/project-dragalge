@@ -1,7 +1,7 @@
 import { css } from '@project-dragalge/css-in-js';
 import { Button } from '../../../components/Button';
-import { ProgressionDescription } from '../../../components/ProgressionDescription';
 import { ProgressionCard } from '../../../components/ProgressionCard';
+import { ProgressionDescription } from '../../../components/ProgressionDescription';
 import { StatusChip } from '../../../components/StatusChip';
 import { STARTER_LOCATION_NAME } from '../../../db/game-db/queries';
 import { useEncounterActions } from '../../../hooks/useEncounterActions';

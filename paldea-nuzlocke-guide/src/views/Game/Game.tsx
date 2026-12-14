@@ -1,19 +1,10 @@
 import { css } from '@project-dragalge/css-in-js';
 import { useMemo } from 'react';
 import { HeaderSlot } from '../../components/HeaderSlot';
-import { Box } from './Box/Box';
-import { GameProvider, useGame } from './GameContext';
 import { useEvolutionGraphQuery } from '../../hooks/useEvolutionGraphQuery';
 import { usePersistentStorageRequest } from '../../hooks/usePersistentStorageRequest';
 import { usePokemonListQuery } from '../../hooks/usePokemonListQuery';
 import { usePokemonTypeCatalogQuery } from '../../hooks/usePokemonTypeCatalogQuery';
-import { ProgressionTimeline } from './progression/ProgressionTimeline';
-import {
-    useBanListEntriesQuery,
-    useEncounterRollsQuery,
-    useGameRunQuery,
-} from './queries';
-import { GameSettingsModal } from './GameSettingsModal';
 import { getAdvancedRuleBans, splitBanList } from '../../utils/advanced-rules';
 import {
     buildSpeciesBans,
@@ -21,6 +12,15 @@ import {
     toSpeciesName,
 } from '../../utils/ban-list';
 import { getMonoRunBans } from '../../utils/mono-run';
+import { Box } from './Box/Box';
+import { GameProvider, useGame } from './GameContext';
+import { GameSettingsModal } from './GameSettingsModal';
+import { ProgressionTimeline } from './progression/ProgressionTimeline';
+import {
+    useBanListEntriesQuery,
+    useEncounterRollsQuery,
+    useGameRunQuery,
+} from './queries';
 
 interface GameProps {
     gameName: string;
@@ -64,10 +64,7 @@ function LoadedGame({ game }: { game: Game }) {
         return <p>Error loading ban list: {banReasonResult.error.message}</p>;
     }
 
-    if (
-        encounterRollsQuery.isPending ||
-        banReasonResult.status === 'pending'
-    ) {
+    if (encounterRollsQuery.isPending || banReasonResult.status === 'pending') {
         return <p>Loading game...</p>;
     }
 

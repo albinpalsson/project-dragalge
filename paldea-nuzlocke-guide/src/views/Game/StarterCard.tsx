@@ -7,11 +7,10 @@ import { ProgressionCard } from '../../components/ProgressionCard';
 import { collapseOnHeaderClick } from '../../components/ProgressionCardHeader';
 import { RandomizeButton } from '../../components/RandomizeButton';
 import { StatusChip } from '../../components/StatusChip';
-import { getPokemonTypeColor } from '../../utils/pokemon-type-colors';
-
 import { STARTER_LOCATION_NAME } from '../../db/game-db/queries';
 import { useEncounterActions } from '../../hooks/useEncounterActions';
 import { useStarter } from '../../hooks/useStarter';
+import { getPokemonTypeColor } from '../../utils/pokemon-type-colors';
 import { STARTER_CHOICES } from '../../utils/starter-choices';
 import { useGame } from './GameContext';
 import { useClearEncounterRollMutation } from './queries';
@@ -93,7 +92,9 @@ export function StarterCard({ isNext }: StarterCardProps) {
                     <div
                         className={cx(headingRow, starter && clickableRow)}
                         onClick={
-                            starter ? collapseOnHeaderClick(collapse) : undefined
+                            starter
+                                ? collapseOnHeaderClick(collapse)
+                                : undefined
                         }
                     >
                         <h3 className={heading}>Starter - Cabo poco</h3>

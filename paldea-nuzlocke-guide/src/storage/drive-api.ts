@@ -1,7 +1,7 @@
 import {
     clearGoogleToken,
-    getGoogleToken,
     GoogleAuthError,
+    getGoogleToken,
     whenSignedIn,
 } from './google-auth';
 
@@ -61,7 +61,10 @@ async function driveFetch(
                 signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
             });
         } catch (error) {
-            if (error instanceof DOMException && error.name === 'TimeoutError') {
+            if (
+                error instanceof DOMException &&
+                error.name === 'TimeoutError'
+            ) {
                 throw new DriveRequestError(0);
             }
             response = undefined;
@@ -121,7 +124,9 @@ export async function findDriveFile(
         pageSize: '1',
         fields: `files(${FILE_FIELDS})`,
     });
-    const page = (await (await driveFetch(`${FILES_URL}?${params}`)).json()) as {
+    const page = (await (
+        await driveFetch(`${FILES_URL}?${params}`)
+    ).json()) as {
         files?: RawDriveFile[];
     };
     return page.files?.[0] ? toDriveFile(page.files[0]) : undefined;

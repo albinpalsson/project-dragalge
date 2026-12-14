@@ -303,17 +303,16 @@ function BossEntry({ step }: { step: BossStep }) {
                 <div className={details}>
                     <div>
                         You will have <strong>{step.locationsWalked}</strong>{' '}
-                        Pokémon at this point:{' '}
-                        {step.guaranteedSlots} guaranteed and{' '}
-                        {step.locationsWalked - step.guaranteedSlots} from
+                        Pokémon at this point: {step.guaranteedSlots} guaranteed
+                        and {step.locationsWalked - step.guaranteedSlots} from
                         optional encounters, each one rolling a single species
                         from its pool.{' '}
                         {step.locationsWalked - step.guaranteedSlots <
                             step.optionalSlots && (
                             <>
-                                The {step.optionalSlots} optional locations
-                                give fewer because their pools overlap and the
-                                dupes clause allows one per evolution line.{' '}
+                                The {step.optionalSlots} optional locations give
+                                fewer because their pools overlap and the dupes
+                                clause allows one per evolution line.{' '}
                             </>
                         )}
                         <span className={muted}>

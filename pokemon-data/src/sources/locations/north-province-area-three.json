@@ -9,13 +9,8 @@
             "encounters": [
                 {
                     "pokemon": "Chansey",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -30,13 +25,8 @@
                 },
                 {
                     "pokemon": "Jumpluff",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -53,13 +43,8 @@
                 },
                 {
                     "pokemon": "Espeon",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -74,13 +59,8 @@
                 },
                 {
                     "pokemon": "Pawmo",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -102,13 +82,8 @@
             "encounters": [
                 {
                     "pokemon": "Glalie",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 43,
                         "max": 45
@@ -123,13 +98,8 @@
                 },
                 {
                     "pokemon": "Bronzong",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 43,
                         "max": 45
@@ -144,13 +114,8 @@
                 },
                 {
                     "pokemon": "Glaceon",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 45
@@ -165,13 +130,8 @@
                 },
                 {
                     "pokemon": "Froslass",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 43,
                         "max": 45
@@ -186,13 +146,8 @@
                 },
                 {
                     "pokemon": "Beartic",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 45
@@ -209,13 +164,8 @@
                 },
                 {
                     "pokemon": "Frosmoth",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 43,
                         "max": 45
@@ -230,13 +180,8 @@
                 },
                 {
                     "pokemon": "Houndstone",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 45
@@ -253,13 +198,8 @@
                 },
                 {
                     "pokemon": "Cetitan",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 45,
                         "max": 45
@@ -281,14 +221,8 @@
             "encounters": [
                 {
                     "pokemon": "Golduck",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "water_surface"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land", "water_surface"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -303,14 +237,8 @@
                 },
                 {
                     "pokemon": "Vaporeon",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "water_surface"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land", "water_surface"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -325,14 +253,8 @@
                 },
                 {
                     "pokemon": "Floatzel",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "water_surface"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land", "water_surface"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -349,13 +271,8 @@
                 },
                 {
                     "pokemon": "Barraskewda",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 43,
                         "max": 45
@@ -372,12 +289,8 @@
                 },
                 {
                     "pokemon": "Drakloak",
-                    "games": [
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 50,
                         "max": 50
@@ -394,13 +307,8 @@
                 },
                 {
                     "pokemon": "Bellibolt",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -417,13 +325,8 @@
                 },
                 {
                     "pokemon": "Flamigo",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 48
@@ -443,13 +346,8 @@
             "encounters": [
                 {
                     "pokemon": "Cloyster",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -464,14 +362,8 @@
                 },
                 {
                     "pokemon": "Gyarados",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "water_surface",
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["water_surface", "underwater"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -486,14 +378,8 @@
                 },
                 {
                     "pokemon": "Floatzel",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "water_surface"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land", "water_surface"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -510,13 +396,8 @@
                 },
                 {
                     "pokemon": "Alomomola",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -531,12 +412,8 @@
                 },
                 {
                     "pokemon": "Skrelp",
-                    "games": [
-                        "S"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -551,12 +428,8 @@
                 },
                 {
                     "pokemon": "Dragalge",
-                    "games": [
-                        "S"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 48,
                         "max": 50
@@ -573,12 +446,8 @@
                 },
                 {
                     "pokemon": "Clawitzer",
-                    "games": [
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -593,13 +462,8 @@
                 },
                 {
                     "pokemon": "Barraskewda",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 43,
                         "max": 45
@@ -616,13 +480,8 @@
                 },
                 {
                     "pokemon": "Eiscue",
-                    "games": [
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "water_surface"
-                    ],
+                    "games": ["V"],
+                    "terrain": ["land", "water_surface"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -637,15 +496,8 @@
                 },
                 {
                     "pokemon": "Kilowattrel",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "overland",
-                        "sky"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land", "overland", "sky"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -667,13 +519,8 @@
             "encounters": [
                 {
                     "pokemon": "Hariyama",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 43
@@ -690,13 +537,8 @@
                 },
                 {
                     "pokemon": "Honchkrow",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 47
@@ -713,13 +555,8 @@
                 },
                 {
                     "pokemon": "Gogoat",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 47
@@ -736,13 +573,8 @@
                 },
                 {
                     "pokemon": "Hawlucha",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 45,
                         "max": 47
@@ -757,13 +589,8 @@
                 },
                 {
                     "pokemon": "Copperajah",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 47
@@ -780,13 +607,8 @@
                 },
                 {
                     "pokemon": "Lokix",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 47
@@ -801,13 +623,8 @@
                 },
                 {
                     "pokemon": "Naclstack",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 47
@@ -829,13 +646,8 @@
             "encounters": [
                 {
                     "pokemon": "Dugtrio",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -850,13 +662,8 @@
                 },
                 {
                     "pokemon": "Umbreon",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -871,13 +678,8 @@
                 },
                 {
                     "pokemon": "Hariyama",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 43
@@ -894,13 +696,8 @@
                 },
                 {
                     "pokemon": "Sableye",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -915,13 +712,8 @@
                 },
                 {
                     "pokemon": "Gabite",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -938,12 +730,8 @@
                 },
                 {
                     "pokemon": "Deino",
-                    "games": [
-                        "S"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -958,12 +746,8 @@
                 },
                 {
                     "pokemon": "Zweilous",
-                    "games": [
-                        "S"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 50,
                         "max": 50
@@ -978,13 +762,8 @@
                 },
                 {
                     "pokemon": "Salazzle",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1001,13 +780,8 @@
                 },
                 {
                     "pokemon": "Glimmet",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1027,14 +801,8 @@
             "encounters": [
                 {
                     "pokemon": "Floatzel",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "water_surface"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land", "water_surface"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1051,13 +819,8 @@
                 },
                 {
                     "pokemon": "Pincurchin",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1072,13 +835,8 @@
                 },
                 {
                     "pokemon": "Eiscue",
-                    "games": [
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "water_surface"
-                    ],
+                    "games": ["V"],
+                    "terrain": ["land", "water_surface"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1093,13 +851,8 @@
                 },
                 {
                     "pokemon": "Wugtrio",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1114,15 +867,8 @@
                 },
                 {
                     "pokemon": "Kilowattrel",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "overland",
-                        "sky"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land", "overland", "sky"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1139,13 +885,8 @@
                 },
                 {
                     "pokemon": "Naclstack",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1167,13 +908,8 @@
             "encounters": [
                 {
                     "pokemon": "Chansey",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1188,13 +924,8 @@
                 },
                 {
                     "pokemon": "Jumpluff",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1211,13 +942,8 @@
                 },
                 {
                     "pokemon": "Sunflora",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 47
@@ -1232,13 +958,8 @@
                 },
                 {
                     "pokemon": "Blissey",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 45,
                         "max": 50
@@ -1253,13 +974,8 @@
                 },
                 {
                     "pokemon": "Vespiquen",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1276,13 +992,8 @@
                 },
                 {
                     "pokemon": "Lilligant",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1299,13 +1010,8 @@
                 },
                 {
                     "pokemon": "Vivillon (Fancy Pattern)",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1321,13 +1027,8 @@
                 },
                 {
                     "pokemon": "Floette (Red Flower)",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1344,13 +1045,8 @@
                 },
                 {
                     "pokemon": "Floette (Yellow Flower)",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1367,13 +1063,8 @@
                 },
                 {
                     "pokemon": "Floette (Orange Flower)",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1390,13 +1081,8 @@
                 },
                 {
                     "pokemon": "Floette (Blue Flower)",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1413,13 +1099,8 @@
                 },
                 {
                     "pokemon": "Floette (White Flower)",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1436,13 +1117,8 @@
                 },
                 {
                     "pokemon": "Florges (Red Flower)",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 46,
                         "max": 50
@@ -1459,13 +1135,8 @@
                 },
                 {
                     "pokemon": "Florges (Yellow Flower)",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 46,
                         "max": 50
@@ -1482,13 +1153,8 @@
                 },
                 {
                     "pokemon": "Florges (Orange Flower)",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 46,
                         "max": 50
@@ -1505,13 +1171,8 @@
                 },
                 {
                     "pokemon": "Florges (Blue Flower)",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 46,
                         "max": 50
@@ -1528,13 +1189,8 @@
                 },
                 {
                     "pokemon": "Florges (White Flower)",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 46,
                         "max": 50
@@ -1551,13 +1207,8 @@
                 },
                 {
                     "pokemon": "Dedenne",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50
@@ -1572,13 +1223,8 @@
                 },
                 {
                     "pokemon": "Lurantis",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 43,
                         "max": 50

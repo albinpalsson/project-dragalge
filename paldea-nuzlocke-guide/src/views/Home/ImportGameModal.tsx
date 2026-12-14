@@ -1,5 +1,12 @@
-import { useState } from 'react';
 import { css } from '@project-dragalge/css-in-js';
+import { useState } from 'react';
+import {
+    getAnalyticsConsent,
+    setAnalyticsConsent,
+    track,
+} from '../../analytics/analytics';
+import { ConsentStep } from '../../analytics/ConsentStep';
+import type { AnalyticsConsent } from '../../analytics/consent';
 import { Button } from '../../components/Button';
 import { Modal } from '../../components/Modal';
 import { TextField } from '../../components/TextField';
@@ -7,13 +14,6 @@ import type { ParsedImport } from '../../db/game-db/export-import';
 import { GAME_NAME_MAX_BYTES } from '../../db/game-db/queries';
 import { useImportDataFromHash } from '../../hooks/useImportDataFromHash';
 import { useImportGame, useParsedGameImport } from './queries';
-import {
-    getAnalyticsConsent,
-    setAnalyticsConsent,
-    track,
-} from '../../analytics/analytics';
-import type { AnalyticsConsent } from '../../analytics/consent';
-import { ConsentStep } from '../../analytics/ConsentStep';
 
 export function ImportGameModal() {
     const { importData, dismissImport } = useImportDataFromHash();

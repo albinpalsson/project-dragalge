@@ -1,8 +1,5 @@
-import {
-    MAX_PARTY_SIZE,
-    NO_PARTY_SLOT,
-} from '../../../db/game-db/schema';
 import type { EncounterRollRow } from '../../../db/game-db/queries';
+import { MAX_PARTY_SIZE, NO_PARTY_SLOT } from '../../../db/game-db/schema';
 
 export type BoxSectionKind = 'party' | 'box' | 'death';
 

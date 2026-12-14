@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from 'react';
+import { type PointerEvent, useRef, useState } from 'react';
 import type { EncounterRollRow } from '../../../db/game-db/queries';
 import { hapticTick } from '../../../utils/haptics';
 import type { BoxSectionKind } from './box-model';
@@ -131,11 +131,9 @@ export function useBoxDrag({ onDropPokemon }: BoxDragInput) {
                         clearPressing();
                         drag.isArmed = true;
                         target.setPointerCapture(drag.pointerId);
-                        window.addEventListener(
-                            'touchmove',
-                            blockTouchScroll,
-                            { passive: false },
-                        );
+                        window.addEventListener('touchmove', blockTouchScroll, {
+                            passive: false,
+                        });
                         hapticTick();
                         setDraggingLocation(drag.locationName);
                         setPreview({

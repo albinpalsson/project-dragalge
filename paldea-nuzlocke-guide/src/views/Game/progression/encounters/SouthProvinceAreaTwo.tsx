@@ -5,8 +5,8 @@ import { EncounterTable } from '../../../../components/EncounterTable';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
 import { RollActions } from '../../../../components/RollActions';
 import { RollResult } from '../../../../components/RollResult';
-import { useEncounterRoll } from '../../../../hooks/useEncounterRoll';
 import { useEncounterActions } from '../../../../hooks/useEncounterActions';
+import { useEncounterRoll } from '../../../../hooks/useEncounterRoll';
 import { useLocationEncounterCandidates } from '../../queries';
 
 const LOCATION_NAME = 'South Province (Area Two)';

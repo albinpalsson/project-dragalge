@@ -1,9 +1,9 @@
-import { useQuery } from '../../../server-query';
 import {
     getPokemon,
     getPokemonEvolutionDetails,
 } from '../../../db/pokemon-data/queries';
 import { pokemonEvolutionQueryKey, pokemonQueryKey } from '../../../query-keys';
+import { useQuery } from '../../../server-query';
 
 export function usePokemonQuery(pokemonName: string) {
     return useQuery({

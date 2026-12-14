@@ -74,7 +74,10 @@ export class FakeDrive {
 
         if (url.pathname === '/drive/v3/about') {
             await this.json(route, {
-                user: { displayName: account.name, emailAddress: account.email },
+                user: {
+                    displayName: account.name,
+                    emailAddress: account.email,
+                },
             });
         } else if (upload && method === 'PATCH') {
             const existing = owned(upload[1]);

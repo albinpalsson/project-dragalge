@@ -1,15 +1,15 @@
 import type { CSSProperties } from 'react';
-import { BossCollapsedSummary } from './BossCollapsedSummary';
-import { BossHeader, BossRoster } from './BossRoster';
-import { BossResultControls } from './BossResultControls';
-import { ProgressionDescription } from '../../../../components/ProgressionDescription';
-import { getPokemonTypeColor } from '../../../../utils/pokemon-type-colors';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
+import { ProgressionDescription } from '../../../../components/ProgressionDescription';
 import {
     useBossActions,
     useBossResult,
 } from '../../../../hooks/useBossActions';
+import { getPokemonTypeColor } from '../../../../utils/pokemon-type-colors';
 import { useBossBattleRosterQuery } from '../../queries';
+import { BossCollapsedSummary } from './BossCollapsedSummary';
+import { BossResultControls } from './BossResultControls';
+import { BossHeader, BossRoster } from './BossRoster';
 import { GYM_BOSS_ICON } from './boss-category-icons';
 import { progressionCardPattern } from './progression-card-pattern';
 

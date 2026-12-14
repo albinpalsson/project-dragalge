@@ -1,6 +1,6 @@
 import { css } from '@project-dragalge/css-in-js';
-import { useId } from 'react';
 import type { ReactNode } from 'react';
+import { useId } from 'react';
 import { CollapsedSummaryRow } from './CollapsedSummaryRow';
 import { InfoIcon } from './icons';
 import { ProgressionCard } from './ProgressionCard';

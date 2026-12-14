@@ -31,7 +31,9 @@ export function ProgressionTimeline() {
     }
 
     return (
-        <LoadedProgressionTimeline bossProgress={bossBattleProgressQuery.data} />
+        <LoadedProgressionTimeline
+            bossProgress={bossBattleProgressQuery.data}
+        />
     );
 }
 
@@ -102,7 +104,9 @@ function LoadedProgressionTimeline({
                         <li
                             key={item.key}
                             className={cardItem}
-                            hidden={!showPrevious && index < previousItems.length}
+                            hidden={
+                                !showPrevious && index < previousItems.length
+                            }
                         >
                             {progression.nextKey === item.key && (
                                 <p className={nextStepLabel}>→ Next step</p>

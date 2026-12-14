@@ -1,31 +1,31 @@
+import { css, cx } from '@project-dragalge/css-in-js';
 import {
     lazy,
+    type ReactNode,
     Suspense,
     useEffect,
     useRef,
     useState,
-    type ReactNode,
 } from 'react';
-import { css, cx } from '@project-dragalge/css-in-js';
+import { track } from '../analytics/analytics';
+import { APP_VERSION } from '../analytics/config';
 import { Drawer } from '../components/Drawer';
 import { HeaderSlotContext } from '../components/HeaderSlotContext';
 import { IconLink } from '../components/IconLink';
 import { GithubIcon, MailIcon } from '../components/icons';
-import { GITHUB_REPO_URL, buildMailto } from '../contact';
-import { AppHeader } from './AppHeader';
-import { Friendship } from './Friendship';
-import { Home } from './Home/Home';
-import { RandomizerModes } from './RandomizerModes';
-import { GoogleLoginModal } from './GoogleLoginModal';
-import { ReleaseNewsModal } from './ReleaseNewsModal';
-import { ThemeToggle } from './ThemeToggle';
+import { buildMailto, GITHUB_REPO_URL } from '../contact';
 import { getStorageMode } from '../db/game-db/storage-mode';
 import { useGoogleSession } from '../hooks/useGoogleSession';
 import { useImportDataFromHash } from '../hooks/useImportDataFromHash';
-import { useViewNavigation } from '../hooks/useViewNavigation';
 import { useReleaseNews } from '../hooks/useReleaseNews';
-import { track } from '../analytics/analytics';
-import { APP_VERSION } from '../analytics/config';
+import { useViewNavigation } from '../hooks/useViewNavigation';
+import { AppHeader } from './AppHeader';
+import { Friendship } from './Friendship';
+import { GoogleLoginModal } from './GoogleLoginModal';
+import { Home } from './Home/Home';
+import { RandomizerModes } from './RandomizerModes';
+import { ReleaseNewsModal } from './ReleaseNewsModal';
+import { ThemeToggle } from './ThemeToggle';
 
 // Home stays static: it is the landing view. Game and MonoPlanner are their
 // own chunks; About, Licenses and IvCalculator share one chunk through a
@@ -228,9 +228,7 @@ export function App() {
                             />
                         )}
                         {activeView.view === 'friendship' && <Friendship />}
-                        {activeView.view === 'ivCalculator' && (
-                            <IvCalculator />
-                        )}
+                        {activeView.view === 'ivCalculator' && <IvCalculator />}
                         {activeView.view === 'randomizerModes' && (
                             <RandomizerModes />
                         )}

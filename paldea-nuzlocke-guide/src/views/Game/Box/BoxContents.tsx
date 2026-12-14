@@ -1,15 +1,15 @@
-import { useState } from 'react';
 import { css } from '@project-dragalge/css-in-js';
-import { pokemonIconSrc, toIconSlug } from '../../../pokemon-icon';
-import { usePartyManager } from '../../../hooks/usePartyManager';
+import { useState } from 'react';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
+import { usePartyManager } from '../../../hooks/usePartyManager';
+import { pokemonIconSrc, toIconSlug } from '../../../pokemon-icon';
 import { useGame } from '../GameContext';
+import { BoxSection } from './BoxSection';
 import {
+    type BoxSectionKind,
     canDropPokemon,
     deriveBoxSections,
-    type BoxSectionKind,
 } from './box-model';
-import { BoxSection } from './BoxSection';
 import { PokemonDetailPane } from './PokemonDetailPane';
 import { useBoxDrag } from './useBoxDrag';
 

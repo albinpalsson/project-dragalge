@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
 import { css } from '@project-dragalge/css-in-js';
+import type { ReactNode } from 'react';
 
 interface IconLinkProps {
     label: string;

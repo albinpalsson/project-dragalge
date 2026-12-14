@@ -1,17 +1,19 @@
 import { css } from '@project-dragalge/css-in-js';
-import { Badge } from './Badge';
-import { ProgressionCardHeader } from './ProgressionCardHeader';
-import type { LocationEncounterDetails } from '../db/pokemon-data/queries';
-import type { LocationEncounterView } from '../db/pokemon-data/queries';
+import { useMemo } from 'react';
+import type {
+    LocationEncounterDetails,
+    LocationEncounterView,
+} from '../db/pokemon-data/queries';
 import {
-    isEncounterRollResolved,
     type EncounterRoll,
+    isEncounterRollResolved,
 } from '../hooks/useEncounterRoll';
 import {
     formatEncounterGroupLevelRange,
     formatLocationName,
 } from '../utils/encounter-formatters';
-import { useMemo } from 'react';
+import { Badge } from './Badge';
+import { ProgressionCardHeader } from './ProgressionCardHeader';
 
 interface EncounterHeaderProps {
     location: LocationEncounterDetails['location'];

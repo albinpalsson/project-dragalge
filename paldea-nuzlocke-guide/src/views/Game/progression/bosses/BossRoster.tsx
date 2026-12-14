@@ -5,12 +5,12 @@ import type { PokemonIconSize } from '../../../../components/PokemonIcon';
 import { ProgressionCardHeader } from '../../../../components/ProgressionCardHeader';
 import { StatusChip } from '../../../../components/StatusChip';
 import { TypeBadge } from '../../../../components/TypeBadge';
-import { BossPokemonCard } from './BossPokemonCard';
 import type {
     BossBattleRoster,
     BossPokemonView,
 } from '../../../../db/pokemon-data/queries';
 import { formatLocationName } from '../../../../utils/encounter-formatters';
+import { BossPokemonCard } from './BossPokemonCard';
 
 export interface BossRosterPokemon extends BossPokemonView {
     displayName?: string;

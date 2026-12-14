@@ -2,12 +2,12 @@ import { DB } from '@project-dragalge/db';
 import { createDb, type Database } from '@project-dragalge/query-builder';
 import { GoogleDriveStoragePlugin } from './google-drive-plugin';
 import { LocalStoragePlugin } from './local-storage-plugin';
-import { getStorageMode } from './storage-mode';
 import {
     GAME_DB_SCHEMA_SQL,
     GAME_DB_SCHEMA_VERSION,
     type GameRunsDb,
 } from './schema';
+import { getStorageMode } from './storage-mode';
 
 let gameDbPromise: Promise<Database<GameRunsDb>> | undefined;
 

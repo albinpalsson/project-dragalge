@@ -1,7 +1,4 @@
-import {
-    setStorageMode,
-    type StorageMode,
-} from '../db/game-db/storage-mode';
+import { type StorageMode, setStorageMode } from '../db/game-db/storage-mode';
 import { setStoredGameName } from '../game-view-storage';
 
 // Makes `mode` the place games are kept and restarts the app on Home. The

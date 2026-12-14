@@ -348,9 +348,7 @@ test('the Odds view lists roll chances and is remembered across cards', async ({
 
     const pocoPathCard = cardFor(page, 'Poco Path').first();
     await pocoPathCard.click();
-    await pocoPathCard
-        .getByRole('button', { name: 'Show encounters' })
-        .click();
+    await pocoPathCard.getByRole('button', { name: 'Show encounters' }).click();
     await pocoPathCard.getByText('Odds', { exact: true }).click();
     await expect(pocoPathCard.locator('thead th')).toHaveText([
         'Pokemon',

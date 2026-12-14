@@ -1,15 +1,15 @@
 import { css, cx } from '@project-dragalge/css-in-js';
-import { FadeInImage } from '../../components/FadeInImage';
-import { textLink } from '../../components/text-link';
 import bellibolt from '../../../public/assets/bellibolt.avif';
 import maushold from '../../../public/assets/maushold.avif';
 import tinkatuff from '../../../public/assets/tinkatuff.avif';
+import { FadeInImage } from '../../components/FadeInImage';
+import { textLink } from '../../components/text-link';
+import { getStorageMode } from '../../db/game-db/storage-mode';
 import { GameCard } from './GameCard';
 import { ImportGameModal } from './ImportGameModal';
 import { NewGameModal } from './NewGameModal';
 import { useGameCards } from './queries';
 import { StorageSelect } from './StorageSelect';
-import { getStorageMode } from '../../db/game-db/storage-mode';
 
 interface HomeProps {
     onOpenGame: (gameName: string) => void;
@@ -94,8 +94,8 @@ function WelcomeSection({ onOpenAbout }: { onOpenAbout: () => void }) {
     return (
         <section className={welcome} aria-labelledby="welcome-title">
             <p>
-                Guide your Scarlet/Violet Nuzlocke with a suggested
-                route for encounters and boss battles, tracker, and an encounter
+                Guide your Scarlet/Violet Nuzlocke with a suggested route for
+                encounters and boss battles, tracker, and an encounter
                 randomizer to help keep your catches unpredictable.
             </p>
             <p>
@@ -121,7 +121,11 @@ interface GhostCardItemProps {
     hasNoGames: boolean;
 }
 
-function GhostCardItem({ hideOnSmall, isFirst, hasNoGames }: GhostCardItemProps) {
+function GhostCardItem({
+    hideOnSmall,
+    isFirst,
+    hasNoGames,
+}: GhostCardItemProps) {
     return (
         <li
             className={cx(gameListItem, hideOnSmall && hideOnSmallGhost)}

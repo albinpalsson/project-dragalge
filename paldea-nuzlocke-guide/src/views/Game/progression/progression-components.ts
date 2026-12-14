@@ -28,6 +28,7 @@ import { PoppyEliteFour } from './bosses/PoppyEliteFour';
 import { RikaEliteFour } from './bosses/RikaEliteFour';
 import { RymeGhostGym } from './bosses/RymeGhostGym';
 import { TulipPsychicGym } from './bosses/TulipPsychicGym';
+import { ChanseyLevelingTip } from './ChanseyLevelingTip';
 import { AlfornadaCavern } from './encounters/AlfornadaCavern';
 import { AsadoDesert } from './encounters/AsadoDesert';
 import { CasseroyaLake } from './encounters/CasseroyaLake';
@@ -61,9 +62,9 @@ import { WestPaldeanSea } from './encounters/WestPaldeanSea';
 import { WestProvinceAreaOne } from './encounters/WestProvinceAreaOne';
 import { WestProvinceAreaThree } from './encounters/WestProvinceAreaThree';
 import { WestProvinceAreaTwo } from './encounters/WestProvinceAreaTwo';
-import { ReleaseStarter } from './ReleaseStarter';
-import { ChanseyLevelingTip } from './ChanseyLevelingTip';
 import { HyperTrainingTip } from './HyperTrainingTip';
+import type { ProgressionItemProps } from './progression-items';
+import { ReleaseStarter } from './ReleaseStarter';
 import { FourthBadgeShoppingTip, MintsTip } from './ShoppingTips';
 import {
     AsadoDesertTrainerTip,
@@ -78,7 +79,6 @@ import { NereaStrongTrainer } from './trainers/NereaStrongTrainer';
 import { SeverinoStrongTrainer } from './trainers/SeverinoStrongTrainer';
 import { SofiaStrongTrainer } from './trainers/SofiaStrongTrainer';
 import { XavierStrongTrainer } from './trainers/XavierStrongTrainer';
-import type { ProgressionItemProps } from './progression-items';
 
 // Kept apart from the progression data so that code which only needs the order
 // and rules (Home cards, the tracker) does not pull in every card component.

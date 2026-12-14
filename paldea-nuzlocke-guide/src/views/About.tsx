@@ -1,6 +1,6 @@
 import { css } from '@project-dragalge/css-in-js';
 import { textLink } from '../components/text-link';
-import { FEEDBACK_EMAIL, GITHUB_ISSUES_URL, buildMailto } from '../contact';
+import { buildMailto, FEEDBACK_EMAIL, GITHUB_ISSUES_URL } from '../contact';
 
 interface AboutProps {
     onOpenLicenses: () => void;
@@ -66,12 +66,11 @@ export function About({
                         >
                             see how the modes work
                         </button>
-                        ). It also gives hints about
-                        where and when the encounter can be found. There are
-                        manual adjustments too, such as excluding ocean
-                        encounters by default in early areas where you would not
-                        yet be able to swim. You can change these filters
-                        manually.
+                        ). It also gives hints about where and when the
+                        encounter can be found. There are manual adjustments
+                        too, such as excluding ocean encounters by default in
+                        early areas where you would not yet be able to swim. You
+                        can change these filters manually.
                     </p>
 
                     <h3>Routing An Open World</h3>
@@ -118,8 +117,8 @@ export function About({
                         browser tab open on my phone. That is why it includes
                         additional details, such as Pokemon base stats,
                         evolutions, defensive weaknesses, helpful tips
-                        throughout the game, information about strong
-                        trainers, friendship mechanics and in-game trades.
+                        throughout the game, information about strong trainers,
+                        friendship mechanics and in-game trades.
                     </p>
 
                     <h4>My Recommended Rules</h4>
@@ -140,8 +139,8 @@ export function About({
                             before you have defeated Brassius and it is time to
                             randomize your encounter for that location.
                         </li>
-                                                <li>
-                            Avoid{' '} 
+                        <li>
+                            Avoid{' '}
                             <button
                                 className={textLink}
                                 type="button"

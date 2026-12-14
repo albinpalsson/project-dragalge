@@ -1,14 +1,14 @@
 import { css } from '@project-dragalge/css-in-js';
 import type { EncounterRoll } from '../hooks/useEncounterRoll';
-import { FriendshipHintButton } from './FriendshipHintButton';
-import { PokemonIcon } from './PokemonIcon';
-import { StatusChip } from './StatusChip';
 import {
     formatLevelRange,
     formatRareWeight,
     formatSubAreaTerrain,
     formatTime,
 } from '../utils/encounter-formatters';
+import { FriendshipHintButton } from './FriendshipHintButton';
+import { PokemonIcon } from './PokemonIcon';
+import { StatusChip } from './StatusChip';
 
 interface RollResultProps {
     encounterRoll: EncounterRoll | undefined;

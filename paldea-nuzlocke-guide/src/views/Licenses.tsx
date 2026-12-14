@@ -91,7 +91,11 @@ export function Licenses() {
                     </a>
                     .
                 </p>
-                <a className={textLink} href="/notices/bulbapedia-data.txt" download>
+                <a
+                    className={textLink}
+                    href="/notices/bulbapedia-data.txt"
+                    download
+                >
                     Full Bulbapedia data notice
                 </a>
             </section>
@@ -136,7 +140,11 @@ export function Licenses() {
                         Sprite asset attribution
                     </a>
                 </p>
-                <a className={textLink} href="/notices/pokemondb-sprites.txt" download>
+                <a
+                    className={textLink}
+                    href="/notices/pokemondb-sprites.txt"
+                    download
+                >
                     Full sprite notice
                 </a>
             </section>
@@ -147,7 +155,11 @@ export function Licenses() {
                     This app includes TanStack Redact, distributed under the MIT
                     License.
                 </p>
-                <a className={textLink} href="/notices/third-party.txt" download>
+                <a
+                    className={textLink}
+                    href="/notices/third-party.txt"
+                    download
+                >
                     Third-party software licenses
                 </a>
             </section>
@@ -156,10 +168,10 @@ export function Licenses() {
                 <h3 id="privacy-title">Storage and privacy</h3>
                 <p>
                     Game runs and preferences are stored in this browser on this
-                    device. There is no account, and nothing is backed up
-                    unless you choose to. Clearing this browser&apos;s site
-                    data can remove saved runs. Exporting or sharing a run is
-                    an action you choose.
+                    device. There is no account, and nothing is backed up unless
+                    you choose to. Clearing this browser&apos;s site data can
+                    remove saved runs. Exporting or sharing a run is an action
+                    you choose.
                 </p>
                 <p>
                     Where Home offers a choice of where runs are stored, you can
@@ -172,10 +184,10 @@ export function Licenses() {
                     remembered in this browser so you can continue with one
                     click. Runs kept in Google Drive and runs kept in this
                     browser are separate: nothing is copied between them unless
-                    you export and import a run yourself. Switching back to
-                    this browser leaves the runs in Google Drive where they
-                    are, and you can delete them from your Google account&apos;s
-                    app data settings.
+                    you export and import a run yourself. Switching back to this
+                    browser leaves the runs in Google Drive where they are, and
+                    you can delete them from your Google account&apos;s app data
+                    settings.
                 </p>
                 <p>
                     If you opt in, the app sends usage analytics to Google

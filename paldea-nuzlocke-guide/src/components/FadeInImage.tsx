@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import type { ImgHTMLAttributes } from 'react';
 import { css, cx } from '@project-dragalge/css-in-js';
+import type { ImgHTMLAttributes } from 'react';
+import { useState } from 'react';
 
 type FadeInImageProps = Omit<
     ImgHTMLAttributes<HTMLImageElement>,
@@ -43,7 +43,11 @@ export function FadeInImage({
     return (
         <img
             {...props}
-            className={cx(lazy && fadeIn, lazy && !isLoaded && pending, className)}
+            className={cx(
+                lazy && fadeIn,
+                lazy && !isLoaded && pending,
+                className,
+            )}
             src={src}
             alt={alt}
             loading={lazy ? 'lazy' : undefined}

@@ -1,11 +1,11 @@
-import { useState } from 'react';
 import { css } from '@project-dragalge/css-in-js';
-import { Modal } from '../../../components/Modal';
+import { useState } from 'react';
 import { BoxIcon } from '../../../components/icons';
+import { Modal } from '../../../components/Modal';
 import { MAX_PARTY_SIZE } from '../../../db/game-db/schema';
 import { useGame } from '../GameContext';
-import { deriveBoxSections } from './box-model';
 import { BoxContents } from './BoxContents';
+import { deriveBoxSections } from './box-model';
 
 export function Box() {
     const game = useGame();

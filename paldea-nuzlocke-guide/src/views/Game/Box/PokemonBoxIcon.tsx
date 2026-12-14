@@ -1,5 +1,5 @@
-import type { PointerEventHandler } from 'react';
 import { css, cx } from '@project-dragalge/css-in-js';
+import type { PointerEventHandler } from 'react';
 import { FadeInImage } from '../../../components/FadeInImage';
 import { pokemonIconSrc, toIconSlug } from '../../../pokemon-icon';
 

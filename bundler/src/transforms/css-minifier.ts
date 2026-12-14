@@ -13,7 +13,11 @@ export function minifyCss(css: string): string {
     return css
         .replace(
             cssTokenRegex,
-            (match, kept: string | undefined, punctuation: string | undefined) => {
+            (
+                match,
+                kept: string | undefined,
+                punctuation: string | undefined,
+            ) => {
                 if (kept !== undefined) {
                     return kept;
                 }

@@ -8,8 +8,8 @@ import {
 import { getPokemonTypeColor } from '../../../../utils/pokemon-type-colors';
 import { useBossBattleRosterQuery } from '../../queries';
 import { BossCollapsedSummary } from './BossCollapsedSummary';
-import { BossHeader, BossRoster } from './BossRoster';
 import { BossResultControls } from './BossResultControls';
+import { BossHeader, BossRoster } from './BossRoster';
 import { TITAN_BOSS_ICON } from './boss-category-icons';
 import { progressionCardPattern } from './progression-card-pattern';
 

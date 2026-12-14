@@ -46,7 +46,10 @@ function readSpecifierArgument(
     let index = start;
     while (isSpecifierTrivia(code[index])) {
         const trivia = code[index];
-        if (trivia.type === 'comment' && prefetchPragmaRegex.test(trivia.text)) {
+        if (
+            trivia.type === 'comment' &&
+            prefetchPragmaRegex.test(trivia.text)
+        ) {
             prefetch = true;
         }
         index++;

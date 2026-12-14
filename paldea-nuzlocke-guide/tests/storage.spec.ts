@@ -1,4 +1,5 @@
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { type Browser, expect, type Page, test } from '@playwright/test';
+import { ACCOUNTS, FakeDrive, installFakeGoogle } from './fake-google';
 import {
     cardFor,
     createGame,
@@ -7,7 +8,6 @@ import {
     selectStarter,
     waitForPersistence,
 } from './helpers';
-import { ACCOUNTS, FakeDrive, installFakeGoogle } from './fake-google';
 
 const DRIVE_FILE = /^game-db-v\d+\.bin$/;
 const [ACCOUNT_A] = ACCOUNTS;
@@ -32,7 +32,9 @@ async function openDevice(
 const storageSelect = (page: Page) => page.getByLabel('Stored in');
 
 async function expectHomeLoaded(page: Page) {
-    await expect(page.getByRole('button', { name: 'Start New Game' })).toBeVisible();
+    await expect(
+        page.getByRole('button', { name: 'Start New Game' }),
+    ).toBeVisible();
     await expect(page.getByText(/^Loading/)).toHaveCount(0);
 }
 
@@ -230,7 +232,9 @@ test('asks to continue when Google access runs out, without reloading', async ({
 
     // Same page, same game, and saving works again.
     expect(
-        await page.evaluate(() => (window as unknown as { marker?: number }).marker),
+        await page.evaluate(
+            () => (window as unknown as { marker?: number }).marker,
+        ),
     ).toBe(1);
     await selectStarter(page, 'Quaxly');
     await saveToDrive(page, drive);
@@ -278,7 +282,9 @@ test('a new session continues as the remembered account without reloading', asyn
     const second = await page.context().newPage();
     await second.goto('/');
     await expect(continueAsA(second)).toBeVisible();
-    await expect(second.getByText('Loading games from Google Drive...')).toBeVisible();
+    await expect(
+        second.getByText('Loading games from Google Drive...'),
+    ).toBeVisible();
     await second.evaluate(() => {
         (window as unknown as { marker: number }).marker = 1;
     });
@@ -309,7 +315,9 @@ test('a different account has its own games', async ({ browser, baseURL }) => {
         .click();
     await loaded;
     await expectHomeLoaded(second);
-    expect(await lastTokenRequest(second)).toEqual({ prompt: 'select_account' });
+    expect(await lastTokenRequest(second)).toEqual({
+        prompt: 'select_account',
+    });
     await expect(gameName(second, 'account-a-run')).toHaveCount(0);
 });
 
@@ -371,9 +379,9 @@ test('a save Google Drive cannot receive says so, without a crash report', async
         await expect(dialog).toBeVisible({ timeout: 100 });
     }).toPass();
     await expect(dialog).toContainText('was not saved');
-    await expect(dialog.getByRole('link', { name: 'Email report' })).toHaveCount(
-        0,
-    );
+    await expect(
+        dialog.getByRole('link', { name: 'Email report' }),
+    ).toHaveCount(0);
 });
 
 test('a short network blip is retried without bothering the user', async ({

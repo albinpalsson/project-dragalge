@@ -1,39 +1,39 @@
-import { useMemo, useState, type ComponentProps } from 'react';
 import { css } from '@project-dragalge/css-in-js';
-import { BadgeButton } from '../../components/Badge';
-import { Button } from '../../components/Button';
-import { Modal } from '../../components/Modal';
-import { Select } from '../../components/Select';
-import { TextField } from '../../components/TextField';
-import { useBanListPresetOptions } from '../../hooks/useBanListPresetOptions';
-import { usePokemonListQuery } from '../../hooks/usePokemonListQuery';
-import {
-    generateDefaultGameName,
-    GAME_NAME_MAX_BYTES,
-    type GameVariant,
-} from '../../db/game-db/queries';
-import {
-    applyMonoRunRules,
-    cloneSettings,
-    getSettingsPreset,
-    SETTINGS_PRESETS,
-    type FullGameSettingsValue,
-    type SettingsPresetKey,
-} from '../../utils/game-setting-presets';
-import { GameSettingsPanel } from './GameSettingsPanel';
-import { useCreateGame, useGameRunSnapshotsQuery } from './queries';
-import { getStorageMode } from '../../db/game-db/storage-mode';
+import { type ComponentProps, useMemo, useState } from 'react';
 import {
     getAnalyticsConsent,
     setAnalyticsConsent,
     track,
 } from '../../analytics/analytics';
-import type { AnalyticsConsent } from '../../analytics/consent';
 import { ConsentStep } from '../../analytics/ConsentStep';
+import type { AnalyticsConsent } from '../../analytics/consent';
+import { BadgeButton } from '../../components/Badge';
+import { Button } from '../../components/Button';
+import { Modal } from '../../components/Modal';
+import { Select } from '../../components/Select';
+import { TextField } from '../../components/TextField';
+import {
+    GAME_NAME_MAX_BYTES,
+    type GameVariant,
+    generateDefaultGameName,
+} from '../../db/game-db/queries';
+import { getStorageMode } from '../../db/game-db/storage-mode';
 import {
     getStoredGameVariant,
     setStoredGameVariant,
 } from '../../game-variant-storage';
+import { useBanListPresetOptions } from '../../hooks/useBanListPresetOptions';
+import { usePokemonListQuery } from '../../hooks/usePokemonListQuery';
+import {
+    applyMonoRunRules,
+    cloneSettings,
+    type FullGameSettingsValue,
+    getSettingsPreset,
+    SETTINGS_PRESETS,
+    type SettingsPresetKey,
+} from '../../utils/game-setting-presets';
+import { GameSettingsPanel } from './GameSettingsPanel';
+import { useCreateGame, useGameRunSnapshotsQuery } from './queries';
 
 interface NewGameDialogProps {
     onClose: () => void;

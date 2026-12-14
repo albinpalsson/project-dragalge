@@ -5,15 +5,15 @@ export function FriendshipGuide() {
             <p>
                 Some Pokemon only evolve with high friendship, and friendship
                 also gives hidden battle bonuses that can make a Nuzlocke
-                easier. This guide explains how to raise it, lower it, and
-                check where a Pokemon stands.
+                easier. This guide explains how to raise it, lower it, and check
+                where a Pokemon stands.
             </p>
 
             <h3>How friendship works</h3>
             <p>
                 Friendship is a value from 0 to 255. Normal play only raises it
-                up to 160; past that, only picnic activity raises it.
-                Friendship evolutions need high friendship, which is 160.
+                up to 160; past that, only picnic activity raises it. Friendship
+                evolutions need high friendship, which is 160.
             </p>
             <p>
                 From 180 friendship, Pokemon get battle bonuses: a chance to
@@ -31,13 +31,12 @@ export function FriendshipGuide() {
             <p>
                 <strong>Tip: avoid friendship battle bonuses.</strong> If you
                 want to be sure your Pokemon gets no friendship battle bonuses,
-                feed it 8 bitter medicines, such as Energy Root and Energy Powder.
-                This lowers its friendship to 175 or less, below the 180 bonus
-                threshold, regardless of the starting point. Each medicine
+                feed it 8 bitter medicines, such as Energy Root and Energy
+                Powder. This lowers its friendship to 175 or less, below the 180
+                bonus threshold, regardless of the starting point. Each medicine
                 lowers friendship by 10 above 160, and feeding them during
-                battles against low-level encounters is an easy way to use
-                them. Energy powder is sold at Chansey Supply
-                shops across Paldea.
+                battles against low-level encounters is an easy way to use them.
+                Energy powder is sold at Chansey Supply shops across Paldea.
             </p>
 
             <h3>Checking a Pokemon's friendship</h3>
@@ -48,8 +47,8 @@ export function FriendshipGuide() {
             </p>
             <ul>
                 <li>
-                    "You're getting along well…" means friendship is between
-                    130 and 179. No battle bonuses yet.
+                    "You're getting along well…" means friendship is between 130
+                    and 179. No battle bonuses yet.
                 </li>
                 <li>
                     "You're good friends, all right!", "Wow, you're pretty great

@@ -237,7 +237,9 @@ test('Home game card status can be set explicitly', async ({ page }) => {
     await expect(card).not.toContainText('Run Lost');
 
     let dialog = await openGameStatusDialog(page, 'status-run');
-    await expect(dialog.getByRole('radio', { name: 'In progress' })).toBeChecked();
+    await expect(
+        dialog.getByRole('radio', { name: 'In progress' }),
+    ).toBeChecked();
     await expect(dialog.getByRole('button', { name: 'Save' })).toBeDisabled();
     await dialog.getByRole('radio', { name: 'Won' }).check();
     await dialog.getByRole('button', { name: 'Save' }).click();
@@ -253,9 +255,9 @@ test('Home game card status can be set explicitly', async ({ page }) => {
 
     await waitForPersistence(page);
     await page.reload();
-    await expect(page.getByRole('button', { name: /status-run/ })).toContainText(
-        'Run Lost',
-    );
+    await expect(
+        page.getByRole('button', { name: /status-run/ }),
+    ).toContainText('Run Lost');
 
     dialog = await openGameStatusDialog(page, 'status-run');
     await dialog.getByRole('radio', { name: 'In progress' }).check();

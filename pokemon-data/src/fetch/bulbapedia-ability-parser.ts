@@ -203,10 +203,10 @@ function collectGenerationSubsections(
     const headingRegex = /^====\s*([^=\n]+?)\s*====\s*$/gm;
     const headings: { title: string; start: number; end: number }[] = [];
     while (true) {
-        const match =headingRegex.exec(inBattleContent);
+        const match = headingRegex.exec(inBattleContent);
         if (match === null) {
             break;
-        } 
+        }
         const start = match.index;
         const lineEnd = inBattleContent.indexOf('\n', start);
         headings.push({

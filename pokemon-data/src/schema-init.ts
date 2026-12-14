@@ -1,7 +1,11 @@
 import { rm } from 'node:fs/promises';
 import type { DB } from '@project-dragalge/db';
 import type { Database, DbClient } from '@project-dragalge/query-builder';
-import { toCanonicalPokemonName } from './pokemon-names.ts';
+import { assert } from './assert.ts';
+import {
+    consolidateEvolutionEdges,
+    type EvolutionEdge,
+} from './fetch/bulbapedia-parser.ts';
 import { fetchAbilityData } from './fetch/fetch-ability-data.ts';
 import { fetchItemData } from './fetch/fetch-item-data.ts';
 import { fetchMoveData } from './fetch/fetch-move-data.ts';
@@ -10,13 +14,10 @@ import {
     type PokemonData,
 } from './fetch/fetch-pokemon-data.ts';
 import {
-    consolidateEvolutionEdges,
-    type EvolutionEdge,
-} from './fetch/bulbapedia-parser.ts';
-import {
     fetchTrainerParty,
     type TrainerPartyEntry,
 } from './fetch/fetch-trainer-party.ts';
+import { toCanonicalPokemonName } from './pokemon-names.ts';
 import type {
     AbilityRow,
     BossBattlePokemonMoveRow,
@@ -26,10 +27,9 @@ import type {
     PokemonDataDb,
     TypeEffectivenessRow,
 } from './schema.ts';
-import { TYPE_EFFECTIVENESS_MATRIX } from './type-effectiveness.ts';
 import type { BossFightSeed } from './sources/fetch-boss-fight-seeds.ts';
 import type { LocationSeed } from './sources/fetch-location-seeds.ts';
-import { assert } from './assert.ts';
+import { TYPE_EFFECTIVENESS_MATRIX } from './type-effectiveness.ts';
 
 const ABILITY_DESCRIPTION_MAX_LENGTH = 170;
 

@@ -9,7 +9,9 @@ import {
 } from '../release-news';
 
 export function useReleaseNews() {
-    const [checkpoint, setCheckpoint] = useState<ReleaseNewsCheckpoint | null>(null);
+    const [checkpoint, setCheckpoint] = useState<ReleaseNewsCheckpoint | null>(
+        null,
+    );
     const currentCheckpoint = useRef(checkpoint);
 
     const updateCheckpoint = useCallback((next: ReleaseNewsCheckpoint) => {
@@ -52,7 +54,9 @@ export function useReleaseNews() {
                 throw new Error('Release news has not been initialized.');
             }
             if (!RELEASE_NEWS.some((news) => news.number === newsNumber)) {
-                throw new RangeError('Cannot acknowledge unknown release news.');
+                throw new RangeError(
+                    'Cannot acknowledge unknown release news.',
+                );
             }
 
             // Call only after the person dismisses the news popup,

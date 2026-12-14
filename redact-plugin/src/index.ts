@@ -82,7 +82,9 @@ export function redactPlugin(
             }
 
             const insideRedact = redactPathRegex.test(path);
-            const directory = path.replaceAll('\\', '/').replace(/\/[^/]*$/, '');
+            const directory = path
+                .replaceAll('\\', '/')
+                .replace(/\/[^/]*$/, '');
             const isDevOnly = (specifier: string) =>
                 mode === 'production' &&
                 specifier.startsWith('.') &&

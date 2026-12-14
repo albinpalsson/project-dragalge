@@ -67,11 +67,7 @@ describe('select', () => {
 
     it('where in rejects an empty value list', () => {
         assert.throws(
-            () =>
-                db
-                    .selectFrom('pokemon')
-                    .selectAll()
-                    .where('name', 'in', []),
+            () => db.selectFrom('pokemon').selectAll().where('name', 'in', []),
             /IN requires at least one value/,
         );
     });

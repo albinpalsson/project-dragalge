@@ -1,10 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-import {
-    cardFor,
-    createGame,
-    navigateTo,
-    waitForPersistence,
-} from './helpers';
+import { expect, type Page, test } from '@playwright/test';
+import { cardFor, createGame, navigateTo, waitForPersistence } from './helpers';
 
 type StubMode = 'denied' | 'persisted' | 'rejects' | 'missing';
 

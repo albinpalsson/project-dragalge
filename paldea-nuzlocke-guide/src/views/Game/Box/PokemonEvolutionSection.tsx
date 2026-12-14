@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { css } from '@project-dragalge/css-in-js';
+import { useState } from 'react';
 import { Button } from '../../../components/Button';
 import {
     FriendshipGuideButton,
@@ -76,7 +76,7 @@ const METHOD_NOTES: readonly (readonly [RegExp, string])[] = [
     ],
     [
         /^rotom catalog$/i,
-        'The Rotom Catalog can be bought at the Porto Marinada Market once you finish the Cascarrafa Gym\'s test.',
+        "The Rotom Catalog can be bought at the Porto Marinada Market once you finish the Cascarrafa Gym's test.",
     ],
 ];
 

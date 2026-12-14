@@ -1,6 +1,7 @@
 // Game ids are storage details. Only the game-db layer (queries.ts and
 // export-import.ts) may import this module; views and hooks address games by name.
 import type { Database } from '@project-dragalge/query-builder';
+import { toDefaultForm } from '../../pokemon-species';
 import {
     decodeBossBattleResult,
     decodeEncounterStatus,
@@ -18,7 +19,6 @@ import type {
     GameRun,
 } from './queries';
 import type { GameRunsDb } from './schema';
-import { toDefaultForm } from '../../pokemon-species';
 
 export const GAME_NAME_MAX_BYTES = 128;
 

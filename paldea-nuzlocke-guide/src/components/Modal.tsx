@@ -1,5 +1,5 @@
-import { useEffect, useId, type ReactNode } from 'react';
 import { css, cx } from '@project-dragalge/css-in-js';
+import { type ReactNode, useEffect, useId } from 'react';
 
 interface ModalProps {
     title?: string;

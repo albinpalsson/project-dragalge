@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import {
-    defensiveEffectiveness,
     type DefensiveEffectivenessEntry,
+    defensiveEffectiveness,
 } from '../../utils/type-effectiveness';
 import { useTypeChartQuery } from './queries';
 

@@ -1,12 +1,12 @@
 import {
+    GA4_MEASUREMENT_ID,
     isAnalyticsConfigured,
     isDevelopment,
-    GA4_MEASUREMENT_ID,
 } from './config';
 import {
+    type AnalyticsConsent,
     getStoredAnalyticsConsent,
     storeAnalyticsConsent,
-    type AnalyticsConsent,
 } from './consent';
 import { sendDebugEvent } from './debug-sink';
 import type { AnalyticsEvent } from './events';

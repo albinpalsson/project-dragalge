@@ -1,6 +1,6 @@
+import type { TrainerPartyEntry } from '../fetch/fetch-trainer-party.ts';
 import bossFightsData from './bossFights.json' with { type: 'json' };
 import trainersData from './trainers.json' with { type: 'json' };
-import type { TrainerPartyEntry } from '../fetch/fetch-trainer-party.ts';
 
 export interface BulbapediaBossFightSeed {
     id: string;

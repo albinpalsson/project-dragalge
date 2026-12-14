@@ -9,13 +9,8 @@
             "encounters": [
                 {
                     "pokemon": "Shellder",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 38,
                         "max": 40
@@ -30,13 +25,8 @@
                 },
                 {
                     "pokemon": "Cloyster",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 38,
                         "max": 50
@@ -51,14 +41,8 @@
                 },
                 {
                     "pokemon": "Magikarp",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "water_surface",
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["water_surface", "underwater"],
                     "levels": {
                         "min": 38,
                         "max": 39
@@ -73,14 +57,8 @@
                 },
                 {
                     "pokemon": "Gyarados",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "water_surface",
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["water_surface", "underwater"],
                     "levels": {
                         "min": 38,
                         "max": 50
@@ -95,13 +73,8 @@
                 },
                 {
                     "pokemon": "Qwilfish",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 38,
                         "max": 40
@@ -116,15 +89,8 @@
                 },
                 {
                     "pokemon": "Pelipper",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "overland",
-                        "sky"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land", "overland", "sky"],
                     "levels": {
                         "min": 38,
                         "max": 44
@@ -139,14 +105,8 @@
                 },
                 {
                     "pokemon": "Floatzel",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "water_surface"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land", "water_surface"],
                     "levels": {
                         "min": 38,
                         "max": 50
@@ -163,13 +123,8 @@
                 },
                 {
                     "pokemon": "Lumineon",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 38,
                         "max": 50
@@ -186,13 +141,8 @@
                 },
                 {
                     "pokemon": "Alomomola",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 38,
                         "max": 50
@@ -207,13 +157,8 @@
                 },
                 {
                     "pokemon": "Tynamo",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 38,
                         "max": 43
@@ -230,13 +175,8 @@
                 },
                 {
                     "pokemon": "Eelektrik",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 39,
                         "max": 50
@@ -253,12 +193,8 @@
                 },
                 {
                     "pokemon": "Skrelp",
-                    "games": [
-                        "S"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 38,
                         "max": 50
@@ -273,12 +209,8 @@
                 },
                 {
                     "pokemon": "Dragalge",
-                    "games": [
-                        "S"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 48,
                         "max": 50
@@ -295,12 +227,8 @@
                 },
                 {
                     "pokemon": "Clauncher",
-                    "games": [
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 38,
                         "max": 41
@@ -315,12 +243,8 @@
                 },
                 {
                     "pokemon": "Clawitzer",
-                    "games": [
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 38,
                         "max": 50
@@ -335,14 +259,8 @@
                 },
                 {
                     "pokemon": "Bergmite",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "water_surface"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land", "water_surface"],
                     "levels": {
                         "min": 38,
                         "max": 50
@@ -359,14 +277,8 @@
                 },
                 {
                     "pokemon": "Avalugg",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "water_surface"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land", "water_surface"],
                     "levels": {
                         "min": 38,
                         "max": 50
@@ -383,13 +295,8 @@
                 },
                 {
                     "pokemon": "Barraskewda",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "underwater"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["underwater"],
                     "levels": {
                         "min": 38,
                         "max": 45
@@ -406,13 +313,8 @@
                 },
                 {
                     "pokemon": "Eiscue",
-                    "games": [
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "water_surface"
-                    ],
+                    "games": ["V"],
+                    "terrain": ["land", "water_surface"],
                     "levels": {
                         "min": 38,
                         "max": 50
@@ -427,13 +329,8 @@
                 },
                 {
                     "pokemon": "Finizen",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "water_surface"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["water_surface"],
                     "levels": {
                         "min": 38,
                         "max": 42
@@ -450,15 +347,8 @@
                 },
                 {
                     "pokemon": "Kilowattrel",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land",
-                        "overland",
-                        "sky"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land", "overland", "sky"],
                     "levels": {
                         "min": 38,
                         "max": 50

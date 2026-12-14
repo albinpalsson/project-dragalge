@@ -68,9 +68,7 @@ export async function fetchMoveData(moveName: string): Promise<MoveData> {
     return data;
 }
 
-async function fetchParsedMoveData(
-    moveName: string,
-): Promise<ParsedMoveData> {
+async function fetchParsedMoveData(moveName: string): Promise<ParsedMoveData> {
     // Try the standard "(move)" disambig page first
     const moveUrl = buildMoveWikitextUrl(moveName);
     const { wikitext, missing } = parseWikitextResponse(

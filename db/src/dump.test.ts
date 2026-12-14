@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { DB } from './db.ts';
-import { dumpDb, dumpTable, describeDb } from './dump.ts';
+import { describeDb, dumpDb, dumpTable } from './dump.ts';
 
 describe('dump', () => {
     describe('describeDb', () => {

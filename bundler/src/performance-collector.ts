@@ -129,8 +129,7 @@ export class BundlerPerformanceCollector {
         compressionDurationMs: number;
         outputFiles?: PerformanceOutputFile[];
     }): void {
-        const totalDurationMs =
-            input.totalDurationMs;
+        const totalDurationMs = input.totalDurationMs;
         const outputFiles = input.outputFiles ?? [];
 
         const assetSizes: Record<'js' | 'css', PerformanceAssetSizeSummary> = {
@@ -234,7 +233,9 @@ export class BundlerPerformanceCollector {
                 7,
             );
             const size = `${formatKiB(group.sizeFrom)} -> ${formatKiB(group.sizeTo)}`;
-            this.output.write(`${name} ${modules} ${time} ${cached}  ${size}\n`);
+            this.output.write(
+                `${name} ${modules} ${time} ${cached}  ${size}\n`,
+            );
         }
 
         this.output.write('Asset sizes: output (compressed)\n');

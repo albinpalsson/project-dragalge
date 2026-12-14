@@ -1,6 +1,9 @@
+import type {
+    LocationRow,
+    PokemonDataDb,
+} from '@project-dragalge/pokemon-data';
 import { getPokemonDb } from './client';
 import { getEvolutionGraph } from './evolution-graph';
-import type { LocationRow, PokemonDataDb } from '@project-dragalge/pokemon-data';
 
 export interface PokemonNameDto {
     name: string;
@@ -345,7 +348,7 @@ export async function getPokemonEvolutionDetails(
     };
 }
 
-export async function getTypeChart():Promise<TypeChartEntry[]> {
+export async function getTypeChart(): Promise<TypeChartEntry[]> {
     const db = await getPokemonDb();
     const [types, effectiveness] = await Promise.all([
         db.selectFrom('pokemon_types').selectAll().execute(),

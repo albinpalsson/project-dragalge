@@ -1,8 +1,9 @@
 import { css } from '@project-dragalge/css-in-js';
+import { useMemo } from 'react';
 import type { LocationEncounterView } from '../db/pokemon-data/queries';
 import {
-    isEncounterRollResolved,
     type EncounterRoll,
+    isEncounterRollResolved,
 } from '../hooks/useEncounterRoll';
 import {
     formatEncounterGroupLevelRange,
@@ -12,7 +13,6 @@ import { Badge } from './Badge';
 import { CollapsedSummaryRow } from './CollapsedSummaryRow';
 import { PokemonIcon } from './PokemonIcon';
 import { StatusChip } from './StatusChip';
-import { useMemo } from 'react';
 
 interface EncounterCollapsedSummaryProps {
     locationName: string;

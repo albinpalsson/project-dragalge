@@ -3,12 +3,12 @@ import { EncounterCollapsedSummary } from '../../../../components/EncounterColla
 import { EncounterHeader } from '../../../../components/EncounterHeader';
 import { EncounterTable } from '../../../../components/EncounterTable';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
+import { ProgressionDescription } from '../../../../components/ProgressionDescription';
 import { RollActions } from '../../../../components/RollActions';
 import { RollResult } from '../../../../components/RollResult';
-import { useEncounterRoll } from '../../../../hooks/useEncounterRoll';
 import { useEncounterActions } from '../../../../hooks/useEncounterActions';
+import { useEncounterRoll } from '../../../../hooks/useEncounterRoll';
 import { useLocationEncounterCandidates } from '../../queries';
-import { ProgressionDescription } from '../../../../components/ProgressionDescription';
 
 const LOCATION_NAME = 'Pokemon League';
 

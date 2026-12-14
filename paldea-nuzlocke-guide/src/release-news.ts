@@ -1,6 +1,3 @@
-
-
-
 import { literal, number, object, parse } from '@project-dragalge/validator';
 import type { ActiveView } from './router';
 

@@ -1,11 +1,11 @@
 export { DB } from './db.ts';
-export { dumpDb, dumpTable, describeDb } from './dump.ts';
+export { describeDb, dumpDb, dumpTable } from './dump.ts';
 export type {
     ColumnDefinition,
     ColumnType,
-    StoragePlugin,
-    TableSchema,
-    TableInfo,
     DumpOptions,
     DumpSection,
+    StoragePlugin,
+    TableInfo,
+    TableSchema,
 } from './types.ts';

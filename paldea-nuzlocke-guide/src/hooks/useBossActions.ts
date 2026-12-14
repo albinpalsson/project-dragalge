@@ -1,10 +1,10 @@
+import { track } from '../analytics/analytics';
 import { useGame } from '../views/Game/GameContext';
 import {
     useBossBattleProgressQuery,
-    useSetBossBattleResultMutation,
     useClearBossBattleResultMutation,
+    useSetBossBattleResultMutation,
 } from '../views/Game/queries';
-import { track } from '../analytics/analytics';
 
 export interface UseBossActionsResult {
     resolveBattle: (

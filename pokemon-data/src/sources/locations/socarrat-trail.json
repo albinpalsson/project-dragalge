@@ -9,13 +9,8 @@
             "encounters": [
                 {
                     "pokemon": "Raichu",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -30,13 +25,8 @@
                 },
                 {
                     "pokemon": "Jolteon",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -51,13 +41,8 @@
                 },
                 {
                     "pokemon": "Sudowoodo",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -72,13 +57,8 @@
                 },
                 {
                     "pokemon": "Forretress",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "overland"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["overland"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -93,13 +73,8 @@
                 },
                 {
                     "pokemon": "Heracross",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -114,13 +89,8 @@
                 },
                 {
                     "pokemon": "Slaking",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -135,13 +105,8 @@
                 },
                 {
                     "pokemon": "Honchkrow",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -158,12 +123,8 @@
                 },
                 {
                     "pokemon": "Skuntank",
-                    "games": [
-                        "S"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 53
@@ -180,13 +141,8 @@
                 },
                 {
                     "pokemon": "Leafeon",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -201,13 +157,8 @@
                 },
                 {
                     "pokemon": "Zoroark",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -223,13 +174,8 @@
                 },
                 {
                     "pokemon": "Sawsbuck (Autumn Form)",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 55
@@ -246,13 +192,8 @@
                 },
                 {
                     "pokemon": "Amoonguss",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -269,13 +210,8 @@
                 },
                 {
                     "pokemon": "Lurantis",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -292,13 +228,8 @@
                 },
                 {
                     "pokemon": "Spidops",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 55
@@ -315,13 +246,8 @@
                 },
                 {
                     "pokemon": "Mabosstiff",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -338,13 +264,8 @@
                 },
                 {
                     "pokemon": "Brambleghast",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -359,13 +280,8 @@
                 },
                 {
                     "pokemon": "Toedscool",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56
@@ -380,13 +296,8 @@
                 },
                 {
                     "pokemon": "Toedscruel",
-                    "games": [
-                        "S",
-                        "V"
-                    ],
-                    "terrain": [
-                        "land"
-                    ],
+                    "games": ["S", "V"],
+                    "terrain": ["land"],
                     "levels": {
                         "min": 53,
                         "max": 56

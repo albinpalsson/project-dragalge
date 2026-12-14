@@ -8,10 +8,10 @@ import {
     type PokemonIconSize,
 } from '../../../../components/PokemonIcon';
 import { PokemonStatsPanel } from '../../../../components/PokemonStatsPanel';
-import { TypeBadge } from '../../../../components/TypeBadge';
 import { Tooltip } from '../../../../components/Tooltip';
-import type { BossRosterPokemon } from './BossRoster';
+import { TypeBadge } from '../../../../components/TypeBadge';
 import { TypeDefenses } from '../../Box/TypeDefenses';
+import type { BossRosterPokemon } from './BossRoster';
 
 interface BossPokemonCardProps {
     pokemon: BossRosterPokemon;

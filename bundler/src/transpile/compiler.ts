@@ -145,7 +145,10 @@ export class CompilerSession {
         this.inputPaths.add(configPath);
         const configuration = await this.createConfiguration(input, configPath);
         const configurationKey = JSON.stringify(configuration);
-        const program = await this.updateProgram(configuration, configurationKey);
+        const program = await this.updateProgram(
+            configuration,
+            configurationKey,
+        );
 
         const diagnostics = [
             ...(await program.getConfigFileParsingDiagnostics()),

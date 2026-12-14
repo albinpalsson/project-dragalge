@@ -6,13 +6,7 @@ import {
     gzipDecode,
     gzipEncode,
 } from '../../utils/compression';
-import { getGameExportData } from './queries';
-import type {
-    BanListEntryRow,
-    BossBattleProgressRow,
-    EncounterRollRow,
-    GameRun,
-} from './queries';
+import { getGameDb } from './client';
 import {
     allocateGameIdentity,
     insertBanListEntries,
@@ -25,7 +19,13 @@ import {
     selectGameRunRecords,
     toGameRun,
 } from './internal';
-import { getGameDb } from './client';
+import type {
+    BanListEntryRow,
+    BossBattleProgressRow,
+    EncounterRollRow,
+    GameRun,
+} from './queries';
+import { getGameExportData } from './queries';
 import {
     GAME_DB_SCHEMA_SQL,
     GAME_DB_SCHEMA_VERSION,
@@ -65,30 +65,39 @@ export async function buildExport(gameName: string): Promise<string> {
     return bytesToBase64(await gzipEncode(payload));
 }
 
-export async function parseImport(
-    exportedGame: string,
-): Promise<ParsedImport> {
+export async function parseImport(exportedGame: string): Promise<ParsedImport> {
     try {
         const compressed = base64ToBytes(exportedGame);
         const payload = await gzipDecode(compressed);
         if (payload[0] !== EXPORT_FORMAT_VERSION) {
-            return { status: 'error', message: 'This link uses an unsupported export format.' };
+            return {
+                status: 'error',
+                message: 'This link uses an unsupported export format.',
+            };
         }
         if (payload[1] !== GAME_DB_SCHEMA_VERSION) {
-            return { status: 'error', message: 'This link was created for an incompatible game database version.' };
+            return {
+                status: 'error',
+                message:
+                    'This link was created for an incompatible game database version.',
+            };
         }
 
         const db = await loadImportDatabase(payload.slice(2));
         const games = await selectGameRunRecords(db);
         if (games.length !== 1) {
-            return { status: 'error', message: 'This link does not contain exactly one game.' };
+            return {
+                status: 'error',
+                message: 'This link does not contain exactly one game.',
+            };
         }
         const record = games[0];
-        const [banListEntries, encounterRolls, bossProgress] = await Promise.all([
-            selectBanListEntries(db, record.id),
-            selectEncounterRolls(db, record.id),
-            selectBossBattleProgress(db, record.id),
-        ]);
+        const [banListEntries, encounterRolls, bossProgress] =
+            await Promise.all([
+                selectBanListEntries(db, record.id),
+                selectEncounterRolls(db, record.id),
+                selectBossBattleProgress(db, record.id),
+            ]);
         return {
             status: 'ok',
             game: toGameRun(record),
@@ -97,7 +106,10 @@ export async function parseImport(
             bossProgress,
         };
     } catch {
-        return { status: 'error', message: 'This link is invalid or corrupted.' };
+        return {
+            status: 'error',
+            message: 'This link is invalid or corrupted.',
+        };
     }
 }
 
@@ -164,4 +176,3 @@ class FixedStoragePlugin implements StoragePlugin {
 
     write(): void {}
 }
-

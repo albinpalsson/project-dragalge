@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { css } from '@project-dragalge/css-in-js';
+import { useState } from 'react';
 
 interface PokemonAutocompleteProps {
     label: string;
@@ -51,7 +51,9 @@ export function PokemonAutocomplete({
                             );
                         } else if (event.key === 'ArrowUp') {
                             event.preventDefault();
-                            setHighlightedIndex((index) => Math.max(index - 1, 0));
+                            setHighlightedIndex((index) =>
+                                Math.max(index - 1, 0),
+                            );
                         } else if (event.key === 'Enter') {
                             event.preventDefault();
                             add(matches[highlightedIndex]);
@@ -67,7 +69,11 @@ export function PokemonAutocomplete({
                         <li key={name}>
                             <button
                                 type="button"
-                                className={index === highlightedIndex ? activeSuggestion : suggestion}
+                                className={
+                                    index === highlightedIndex
+                                        ? activeSuggestion
+                                        : suggestion
+                                }
                                 role="option"
                                 aria-selected={index === highlightedIndex}
                                 onMouseDown={(event) => event.preventDefault()}

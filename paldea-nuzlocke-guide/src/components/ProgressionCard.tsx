@@ -1,6 +1,6 @@
 import { css, cx } from '@project-dragalge/css-in-js';
-import { useEffect, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { nextHighlight } from './progression-highlight';
 
 interface ProgressionCardRenderProps {

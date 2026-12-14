@@ -2,8 +2,8 @@ import { css } from '@project-dragalge/css-in-js';
 import { CollapsedSummaryRow } from '../../../../components/CollapsedSummaryRow';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
 import { ProgressionCardHeader } from '../../../../components/ProgressionCardHeader';
-import { useBossBattleRosterQuery } from '../../queries';
 import { ProgressionDescription } from '../../../../components/ProgressionDescription';
+import { useBossBattleRosterQuery } from '../../queries';
 import { BossRoster } from '../bosses/BossRoster';
 import { StrongTrainerIdentity } from './StrongTrainerIdentity';
 
@@ -57,8 +57,8 @@ export function ArvenFirstBattle() {
                     <ProgressionDescription>
                         Arven will battle you when you reach the lighthouse at
                         the end of Poco Path. This battle is typically an easy
-                        win using the starter Pokémon, but since this run is
-                        set to release it, extra caution is required.
+                        win using the starter Pokémon, but since this run is set
+                        to release it, extra caution is required.
                     </ProgressionDescription>
                     <BossRoster roster={roster} iconSize="lg" zoomedIcon />
                 </>

@@ -1,8 +1,8 @@
 import { css, cx } from '@project-dragalge/css-in-js';
+import type { ReleaseNewsDismissal } from '../analytics/events';
 import { Button } from '../components/Button';
 import { Modal } from '../components/Modal';
 import { textLink } from '../components/text-link';
-import type { ReleaseNewsDismissal } from '../analytics/events';
 import type { ReleaseNews } from '../release-news';
 import type { ActiveView } from '../router';
 
@@ -63,7 +63,10 @@ export function ReleaseNewsModal({
                         )}
                     </section>
                 ))}
-                <Button className={gotIt} onClick={() => dismiss('acknowledge')}>
+                <Button
+                    className={gotIt}
+                    onClick={() => dismiss('acknowledge')}
+                >
                     Got it
                 </Button>
             </div>

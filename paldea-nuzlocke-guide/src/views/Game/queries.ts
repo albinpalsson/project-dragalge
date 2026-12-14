@@ -1,45 +1,45 @@
 import { invalidateQueries } from '@project-dragalge/server-query';
 import {
-    useClient,
-    useMutation,
-    useQuery,
-    type UseQueryOptions,
-} from '../../server-query';
-import {
     addEncounterRoll,
     type BossBattleProgressRow,
-    skipEncounter,
-    type UpdateGameRunSettingsInput,
+    clearBossBattleResult,
     clearEncounterRoll,
     getGameRun,
     listBanListEntries,
-    listEncounterRolls,
-    setEncounterRollStatus,
-    setEncounterPokemon,
-    setPartySlot,
-    updateGameRunSettings,
     listBossBattleProgress,
+    listEncounterRolls,
     setBossBattleResult,
-    clearBossBattleResult,
+    setEncounterPokemon,
+    setEncounterRollStatus,
+    setPartySlot,
+    skipEncounter,
+    type UpdateGameRunSettingsInput,
+    updateGameRunSettings,
 } from '../../db/game-db/queries';
 import {
-    getLocationEncounterDetails,
     getBossBattleRoster,
+    getLocationEncounterDetails,
     getTypeChart,
     type LocationEncounterView,
 } from '../../db/pokemon-data/queries';
 import {
-    encounterRollsQueryKey,
     banListQueryKey,
-    GAMES_QUERY_KEY,
+    bossBattleProgressQueryKey,
+    bossBattleRosterQueryKey,
+    encounterRollsQueryKey,
     GAME_CARDS_QUERY_KEY,
     GAME_RUN_SNAPSHOTS_QUERY_KEY,
+    GAMES_QUERY_KEY,
     gameRunQueryKey,
     locationEncountersQueryKey,
-    bossBattleRosterQueryKey,
-    bossBattleProgressQueryKey,
     TYPE_CHART_QUERY_KEY,
 } from '../../query-keys';
+import {
+    type UseQueryOptions,
+    useClient,
+    useMutation,
+    useQuery,
+} from '../../server-query';
 import { BAN_REASON, type BanReason } from '../../utils/ban-list';
 import { isEncounterInVariant } from '../../utils/game-variant';
 import { useGame } from './GameContext';

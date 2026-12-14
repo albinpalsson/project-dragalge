@@ -32,7 +32,9 @@ function describeErrorChain(error: unknown): string[] {
         if (current instanceof Error) {
             lines.push(`Error: ${current.name}: ${current.message}`);
             if (current.stack) {
-                lines.push(`Stack: ${current.stack.slice(0, MAX_STACK_LENGTH)}`);
+                lines.push(
+                    `Stack: ${current.stack.slice(0, MAX_STACK_LENGTH)}`,
+                );
             }
             current = 'cause' in current ? current.cause : undefined;
         } else {

@@ -9,7 +9,9 @@ function getStoredTheme(): Theme | null {
 }
 
 export function getCurrentTheme(): Theme {
-    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    return document.documentElement.dataset.theme === 'light'
+        ? 'light'
+        : 'dark';
 }
 
 export function applyTheme(theme: Theme): void {

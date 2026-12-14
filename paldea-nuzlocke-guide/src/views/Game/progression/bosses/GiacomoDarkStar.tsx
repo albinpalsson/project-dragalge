@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
+import { ProgressionDescription } from '../../../../components/ProgressionDescription';
 import {
     useBossActions,
     useBossResult,
@@ -7,8 +8,8 @@ import {
 import { getPokemonTypeColor } from '../../../../utils/pokemon-type-colors';
 import { useBossBattleRosterQuery } from '../../queries';
 import { BossCollapsedSummary } from './BossCollapsedSummary';
-import { BossHeader, BossRoster } from './BossRoster';
 import { BossResultControls } from './BossResultControls';
+import { BossHeader, BossRoster } from './BossRoster';
 import { STARFALL_BOSS_ICON } from './boss-category-icons';
 import { progressionCardPattern } from './progression-card-pattern';
 import {
@@ -16,7 +17,6 @@ import {
     STARMOBILE_BATTLE_NOTE,
     STARMOBILE_OVERRIDES,
 } from './starmobile-overrides';
-import { ProgressionDescription } from '../../../../components/ProgressionDescription';
 
 const LOCATION_NAME = 'West Province (Area One)';
 const DISPLAY_BATTLE_NAME = 'Giacomo (Team Star)';

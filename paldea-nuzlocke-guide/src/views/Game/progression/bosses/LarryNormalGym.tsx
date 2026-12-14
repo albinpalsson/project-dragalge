@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { ProgressionCard } from '../../../../components/ProgressionCard';
+import { ProgressionDescription } from '../../../../components/ProgressionDescription';
 import {
     useBossActions,
     useBossResult,
@@ -11,7 +12,6 @@ import { BossResultControls } from './BossResultControls';
 import { BossHeader, BossRoster } from './BossRoster';
 import { GYM_BOSS_ICON } from './boss-category-icons';
 import { progressionCardPattern } from './progression-card-pattern';
-import { ProgressionDescription } from '../../../../components/ProgressionDescription';
 
 const LOCATION_NAME = 'Medali';
 const DISPLAY_BATTLE_NAME = 'Larry (Gym)';

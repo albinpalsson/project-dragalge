@@ -122,7 +122,8 @@ test('suspense keeps its runtime', () => {
 
 test('stubs the dev-only modules in production, only inside Redact', () => {
     const stub = requireOf('@project-dragalge/redact-plugin/dev-only-stub');
-    const reconcile = '/app/node_modules/@tanstack/redact/dist/dom/reconcile.js';
+    const reconcile =
+        '/app/node_modules/@tanstack/redact/dist/dom/reconcile.js';
     for (const specifier of [
         '../core/devtools.js',
         './devtools.js',
@@ -145,7 +146,8 @@ test('stubs the dev-only modules in production, only inside Redact', () => {
 });
 
 test('keeps the dev-only modules in dev builds', () => {
-    const reconcile = '/app/node_modules/@tanstack/redact/dist/dom/reconcile.js';
+    const reconcile =
+        '/app/node_modules/@tanstack/redact/dist/dom/reconcile.js';
     const devtools = requireOf('./devtools.js');
     assert.deepEqual(
         rewrite(devtools, reconcile, redactPlugin(), 'dev'),

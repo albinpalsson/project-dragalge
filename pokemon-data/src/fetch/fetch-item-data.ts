@@ -1,4 +1,4 @@
-import { parseItemData, type ItemData } from './bulbapedia-item-parser.ts';
+import { type ItemData, parseItemData } from './bulbapedia-item-parser.ts';
 import { buildPageWikitextUrl } from './bulbapedia-parser.ts';
 import { cachedFetcher } from './cached-fetcher.ts';
 

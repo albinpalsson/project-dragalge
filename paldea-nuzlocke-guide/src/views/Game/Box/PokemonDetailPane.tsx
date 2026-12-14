@@ -6,11 +6,11 @@ import {
 import { PokemonIcon } from '../../../components/PokemonIcon';
 import { PokemonStatsPanel } from '../../../components/PokemonStatsPanel';
 import { TypeBadge } from '../../../components/TypeBadge';
-import { NO_PARTY_SLOT } from '../../../db/game-db/schema';
 import type { EncounterRollRow } from '../../../db/game-db/queries';
+import { NO_PARTY_SLOT } from '../../../db/game-db/schema';
 import { usePartyManager } from '../../../hooks/usePartyManager';
-import { usePokemonEvolutionQuery, usePokemonQuery } from './queries';
 import { PokemonEvolutionSection } from './PokemonEvolutionSection';
+import { usePokemonEvolutionQuery, usePokemonQuery } from './queries';
 import { TypeDefenses } from './TypeDefenses';
 
 interface PokemonDetailPaneProps {
@@ -29,11 +29,7 @@ export function PokemonDetailPane({ row }: PokemonDetailPaneProps) {
     return (
         <section className={pane} aria-label={`${row.pokemon_name} details`}>
             <div className={headerRow}>
-                <PokemonIcon
-                    name={row.pokemon_name}
-                    alt=""
-                    size="md"
-                />
+                <PokemonIcon name={row.pokemon_name} alt="" size="md" />
                 <div className={identity}>
                     <h4 className={heading}>{row.pokemon_name}</h4>
                     {pokemonQuery.data && (

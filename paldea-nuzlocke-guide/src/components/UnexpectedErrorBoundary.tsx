@@ -1,5 +1,5 @@
-import { Component, type ReactNode, useMemo, useState } from 'react';
 import { css } from '@project-dragalge/css-in-js';
+import { Component, type ReactNode, useMemo, useState } from 'react';
 import { copyText } from '../clipboard';
 import { FEEDBACK_EMAIL } from '../contact';
 import { buildCrashReport } from '../crash-report';
@@ -60,7 +60,9 @@ export class UnexpectedErrorBoundary extends Component<Props, State> {
             return this.props.children;
         }
 
-        const { title, text, showCrashReport } = describeError(this.state.error);
+        const { title, text, showCrashReport } = describeError(
+            this.state.error,
+        );
         return (
             <Modal title={title} dismissMode="none">
                 <p className={message}>{text}</p>
