@@ -430,6 +430,12 @@ export const PROGRESSION_ITEMS: ProgressionItem[] = [
         getBattleName: () => 'Ortega (Fairy Star)',
     },
     {
+        key: 'chansey-leveling-tip',
+        kind: 'info',
+        isVisible: ({ settings }) => settings.showHelpfulTips,
+        countsTowardProgress: () => false,
+    },
+    {
         key: 'north-province-area-one',
         kind: 'encounter',
         locationName: 'North Province (Area One)',
@@ -448,12 +454,6 @@ export const PROGRESSION_ITEMS: ProgressionItem[] = [
         key: 'socarrat-trail',
         kind: 'encounter',
         locationName: 'Socarrat Trail',
-    },
-    {
-        key: 'chansey-leveling-tip',
-        kind: 'info',
-        isVisible: ({ settings }) => settings.showHelpfulTips,
-        countsTowardProgress: () => false,
     },
     {
         key: 'eri-fighting-star',
