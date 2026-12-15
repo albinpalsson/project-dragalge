@@ -16,7 +16,6 @@ export interface ProgressionItemProps {
 export interface ProgressionItemState {
     settings: GameSettings;
     encounters: EncounterRollRow[];
-    hasBstRule?: boolean;
 }
 
 interface ProgressionBaseItem {
@@ -419,8 +418,7 @@ export const PROGRESSION_ITEMS: ProgressionItem[] = [
     {
         key: 'hyper-training-tip',
         kind: 'info',
-        isVisible: ({ settings, hasBstRule }) =>
-            settings.showHelpfulTips && hasBstRule === true,
+        isVisible: ({ settings }) => settings.showHelpfulTips,
         countsTowardProgress: () => false,
     },
     {

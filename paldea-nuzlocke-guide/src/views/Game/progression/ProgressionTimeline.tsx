@@ -2,9 +2,8 @@ import { css } from '@project-dragalge/css-in-js';
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { BossBattleProgressRow } from '../../../db/game-db/queries';
 import { useStarter } from '../../../hooks/useStarter';
-import { splitBanList } from '../../../utils/advanced-rules';
 import { useGame } from '../GameContext';
-import { useBanListEntriesQuery, useBossBattleProgressQuery } from '../queries';
+import { useBossBattleProgressQuery } from '../queries';
 import { getProgressionComponent } from './progression-components';
 import {
     getVisibleProgressionItems,
@@ -46,14 +45,9 @@ function LoadedProgressionTimeline({
 }: LoadedProgressionTimelineProps) {
     const game = useGame();
     const starter = useStarter();
-    const banListEntries = useBanListEntriesQuery(game.name).data ?? [];
-    const { rules } = splitBanList(
-        banListEntries.map((entry) => entry.pokemon_name),
-    );
     const progressionState = {
         settings: game.settings,
         encounters: game.encounters,
-        hasBstRule: rules.length > 0,
     };
     const progression = calculateProgression(
         progressionState,
@@ -146,7 +140,10 @@ function useAnchoredReveal(isRevealed: boolean) {
     }, [isRevealed]);
 
     const anchorBeforeReveal = () => {
-        const el = listRef.current?.querySelector(':scope > :not([hidden])');
+        // An empty step has no box to measure, so anchor to a real card.
+        const el = listRef.current?.querySelector(
+            ':scope > :not([hidden]):not(:empty)',
+        );
         anchorRef.current = el
             ? { el, top: el.getBoundingClientRect().top }
             : undefined;
@@ -244,7 +241,9 @@ const cardItem = css`
     width: 100%;
     min-width: 0;
 
-    &[hidden] {
+    /* A step whose component renders nothing takes no space. */
+    &[hidden],
+    &:empty {
         display: none;
     }
 
