@@ -38,7 +38,7 @@ export function EncounterTable({
     const View = showRollOdds ? EncounterOddsTable : EncounterSpawnTable;
 
     return (
-        <div>
+        <div className={section}>
             <div className={cx(toggleRow, expanded && tab)}>
                 <Button
                     variant="secondary"
@@ -87,6 +87,10 @@ export function EncounterTable({
         </div>
     );
 }
+
+const section = css`
+  padding-top: var(--space-2);
+`;
 
 const toggleRow = css`
   display: flex;
