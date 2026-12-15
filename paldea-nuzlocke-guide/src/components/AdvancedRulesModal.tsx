@@ -78,7 +78,10 @@ export function AdvancedRulesModal({
                 legend="Ban Pokémon"
                 value={kind}
                 options={KIND_OPTIONS}
-                onChange={setKind}
+                onChange={(next) => {
+                    setKind(next);
+                    setText('');
+                }}
                 inline
             />
             <TextField
@@ -95,6 +98,7 @@ export function AdvancedRulesModal({
                 kind={kind}
                 value={value}
                 applyToLines={applyToLines}
+                onSelect={(next) => setText(String(next))}
             />
             <div className={actions}>
                 <Button variant="secondary" onClick={onClose}>

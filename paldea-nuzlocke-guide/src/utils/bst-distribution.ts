@@ -12,22 +12,29 @@ export interface BstBucket {
     floor: number;
 }
 
-// Precomputed from all 473 entries in the Pokémon data (forms and
-// evolve-only Pokémon included), for rough estimates only. The outer bounds
-// are the lowest and highest totals, used for interpolation.
+// Precomputed from all 448 entries in the Pokémon data (forms and
+// evolve-only Pokémon included), judged the same way as
+// getAdvancedRuleBans. The outer bounds are the lowest and highest totals,
+// used for interpolation.
+//
+// The inner buckets are 30 wide, where most rules are set, and end on round
+// totals, which some Pokémon have (9 at 480, 10 at 510). So a cap set from a
+// bar ("over 480") keeps exactly the bars up to it. A floor set from a bar
+// ("under 480") also keeps the Pokémon sitting on that total, which the bar
+// to its left shows only as a sliver.
 export const BST_DISTRIBUTION: {
     total: number;
     buckets: readonly BstBucket[];
 } = {
-    total: 473,
+    total: 448,
     buckets: [
-        { min: 180, max: 299, label: '<300', own: 77, cap: 18, floor: 1 },
-        { min: 300, max: 399, label: '300–399', own: 112, cap: 33, floor: 6 },
-        { min: 400, max: 449, label: '400–449', own: 48, cap: 51, floor: 46 },
-        { min: 450, max: 474, label: '450–474', own: 41, cap: 60, floor: 52 },
-        { min: 475, max: 499, label: '475–499', own: 81, cap: 123, floor: 133 },
-        { min: 500, max: 529, label: '500–529', own: 77, cap: 120, floor: 139 },
-        { min: 530, max: 670, label: '530+', own: 37, cap: 68, floor: 96 },
+        { min: 180, max: 390, label: '≤390', own: 182, cap: 49, floor: 8 },
+        { min: 391, max: 420, label: '391–420', own: 28, cap: 25, floor: 21 },
+        { min: 421, max: 450, label: '421–450', own: 20, cap: 26, floor: 26 },
+        { min: 451, max: 480, label: '451–480', own: 71, cap: 102, floor: 99 },
+        { min: 481, max: 510, label: '481–510', own: 81, cap: 140, floor: 151 },
+        { min: 511, max: 540, label: '511–540', own: 45, cap: 66, floor: 86 },
+        { min: 541, max: 670, label: '541+', own: 21, cap: 40, floor: 57 },
     ],
 };
 
@@ -38,6 +45,19 @@ export function getBstSeries(
     applyToLines: boolean,
 ): BstSeries {
     return applyToLines ? kind : 'own';
+}
+
+// The round rule value that keeps the bucket and bans the buckets beyond it.
+// A floor uses the total the bucket starts after (see BST_DISTRIBUTION), and
+// the lowest bucket its own minimum.
+export function getBucketLimit(
+    bucket: BstBucket,
+    kind: AdvancedRule['kind'],
+): number {
+    if (kind === 'cap') {
+        return bucket.max;
+    }
+    return bucket === BST_DISTRIBUTION.buckets[0] ? bucket.min : bucket.min - 1;
 }
 
 // Assumes a bucket's Pokémon are spread evenly across its range.

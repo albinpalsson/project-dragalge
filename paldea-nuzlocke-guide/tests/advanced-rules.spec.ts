@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import {
     cardFor,
     createGame,
@@ -90,6 +90,73 @@ test('a BST cap follows level-up evolutions and turns on Release starter', async
     await expect(await pocoPathRow(page, 'Fletchling')).not.toContainText(
         'BST over 450',
     );
+});
+
+async function boxOf(locator: Locator) {
+    const box = await locator.boundingBox();
+    if (!box) {
+        throw new Error('Element is not visible');
+    }
+    return box;
+}
+
+test('clicking a BST chart bar sets the round limit that keeps that bar', async ({
+    page,
+}) => {
+    await page.goto('/');
+    await createGame(page, 'bst-chart-run', { preset: 'Clean' });
+
+    await page.getByRole('button', { name: 'Game settings' }).click();
+    await page.getByRole('button', { name: 'Advanced rules' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Advanced rules' });
+    const field = dialog.getByRole('spinbutton', { name: 'Base stat total' });
+    const apply = dialog.getByRole('button', { name: 'Apply' });
+
+    // Only the visible bar reacts to the pointer, so the mouse aims near the
+    // bottom of each full-height column button.
+    const barBottom = async (name: string) => {
+        const box = await boxOf(dialog.getByRole('button', { name }));
+        return { x: box.x + box.width / 2, y: box.y + box.height - 4, box };
+    };
+
+    const keep480 = await barBottom('Keep BST 451–480 and lower');
+    await page.mouse.click(keep480.x, keep480.y);
+    await expect(field).toHaveValue('480');
+    await expect(
+        dialog.getByText(/Pokémon stay eligible\.$/).first(),
+    ).toBeVisible();
+
+    // A number kept across kinds would ban the opposite set.
+    await dialog.getByLabel('Weaker than').check();
+    await expect(field).toHaveValue('');
+    await expect(apply).toBeDisabled();
+
+    const preview = dialog.getByText(/^Ban BST under 390\. /);
+    const left = await barBottom('Keep BST 391–420 and higher');
+    await page.mouse.move(left.x, left.y);
+    await expect(preview).toBeVisible();
+    // The gap before the next bar keeps the preview, so it doesn't flicker.
+    const right = await barBottom('Keep BST 421–450 and higher');
+    const gapX = (left.box.x + left.box.width + right.box.x) / 2;
+    await page.mouse.move(gapX, left.y);
+    await expect(preview).toBeVisible();
+    await dialog.getByRole('heading', { name: 'Advanced rules' }).hover();
+    await expect(preview).toHaveCount(0);
+
+    // The empty space above a short bar does nothing.
+    const short = await barBottom('Keep BST 541+ and higher');
+    await page.mouse.move(short.x, short.box.y + 4);
+    await expect(dialog.getByText(/^Ban BST /)).toHaveCount(0);
+    await expect(field).toHaveValue('');
+
+    await page.mouse.click(left.x, left.y);
+    await expect(field).toHaveValue('390');
+    await apply.click();
+    await expect(
+        page.getByRole('button', {
+            name: 'Remove BST under 390 from ban list',
+        }),
+    ).toBeVisible();
 });
 
 test('a BST floor bans weak Pokémon unless they evolve into strong enough ones', async ({
