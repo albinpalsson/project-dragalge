@@ -49,16 +49,18 @@ import type {
  *   candidates.
  * - Each boss Pokémon counts as covered, up to its weight, once it has
  *   1 / SURVIVAL_CHANCE^k answers, k being the boss fights before this one:
- *   enough to expect one still alive. The score is the covered weight, and
- *   OK needs ceil(total weight / 2).
+ *   enough to expect one still alive. The score is the covered weight. OK
+ *   needs more than RATING_SHARES.ok of the total weight, Tricky more than
+ *   RATING_SHARES.tricky.
  * - A Pokémon that counts double (Tera ace, Starmobile, Titan) and that no
  *   available candidate holds against makes the fight Hard, or at best Tricky
  *   when some candidate trades with it.
  * - A guaranteed catch adds its answers in full. An optional slot rolls one
  *   species, so each species adds its answers times its chance. With the
- *   dupes clause each evolution family counts once: a family a guaranteed slot catches adds nothing in an optional slot,
- *   and one an earlier optional slot may have caught counts by the chance it
- *   is still free, the rest of its chance going to the pool's other species.
+ *   dupes clause each evolution family counts once: a family a guaranteed
+ *   slot catches adds nothing in an optional slot, and one an earlier
+ *   optional slot may have caught counts by the chance it is still free, the
+ *   rest of its chance going to the pool's other species.
  */
 
 /** Every location the planner needs encounter rows for. */

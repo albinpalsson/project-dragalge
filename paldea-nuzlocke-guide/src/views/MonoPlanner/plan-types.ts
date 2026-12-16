@@ -182,7 +182,9 @@ export interface BossStep {
     totalWeight: number;
     /** Weighted average base stat total of the boss team, 0 when unknown. */
     teamBaseStats: number;
+    /** OK needs a score above this. */
     required: number;
+    /** Tricky needs a score above this, Hard otherwise. */
     orangeAt: number;
     members: BossMemberTrace[];
     /**

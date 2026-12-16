@@ -25,7 +25,7 @@ test('plans a mono type run and remembers the settings', async ({ page }) => {
         has: page.getByText('Katy (Bug Gym)', { exact: true }),
     });
     await katy.getByText('How the score is calculated').click();
-    await expect(katy.getByText(/needs \d+ for OK/)).toBeVisible();
+    await expect(katy.getByText(/needs more than [\d.]+ for OK/)).toBeVisible();
 
     await page.reload();
     await expect(

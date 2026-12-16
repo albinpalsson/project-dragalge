@@ -237,10 +237,10 @@ function BossEntry({ step }: { step: BossStep }) {
                         </div>
                     )}
                     <div>
-                        Score <strong>{formatNumber(step.score)}</strong> (needs{' '}
-                        {step.required} for OK, {formatNumber(step.orangeAt)}{' '}
-                        for Tricky) | opponent weight {step.totalWeight} |
-                        answers:{' '}
+                        Score <strong>{formatNumber(step.score)}</strong> (needs
+                        more than {formatNumber(step.required)} for OK, more
+                        than {formatNumber(step.orangeAt)} for Tricky) |
+                        opponent weight {step.totalWeight} | answers:{' '}
                         {groups
                             .map(
                                 (group) =>

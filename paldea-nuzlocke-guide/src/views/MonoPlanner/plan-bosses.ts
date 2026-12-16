@@ -55,6 +55,11 @@ export const BASE_STAT_SCALE = {
  * still alive after k earlier boss fights, you need 1 / SURVIVAL_CHANCE^k.
  */
 export const SURVIVAL_CHANCE = 0.97;
+/**
+ * Share of the boss team's weight the score must be above for OK, and for
+ * Tricky (three-fourths of the OK share).
+ */
+export const RATING_SHARES = { ok: 2 / 3, tricky: 1 / 2 } as const;
 const EPSILON = 1e-9;
 const LEVEL_ORDER: readonly DifficultyLevel[] = ['ok', 'orange', 'red'];
 
@@ -90,8 +95,8 @@ export function scoreBoss(
         baseStats: getTeamBaseStats(members),
     };
     const levelCap = Math.max(0, ...members.map((member) => member.level));
-    const required = Math.ceil(totalWeight / 2);
-    const orangeAt = (required * 2) / 3;
+    const required = totalWeight * RATING_SHARES.ok;
+    const orangeAt = totalWeight * RATING_SHARES.tricky;
     const fight: FightLimits = {
         levelCap,
         bossIndex: PROGRESSION_INDEX.get(key) ?? Number.POSITIVE_INFINITY,
@@ -240,9 +245,9 @@ export function scoreBoss(
     const tradedOnly = keyMembers.filter(({ index }) => isTraded(index));
 
     let level: DifficultyLevel = 'ok';
-    if (score < orangeAt - EPSILON || unanswered.length > 0) {
+    if (score <= orangeAt + EPSILON || unanswered.length > 0) {
         level = 'red';
-    } else if (score < required - EPSILON || tradedOnly.length > 0) {
+    } else if (score <= required + EPSILON || tradedOnly.length > 0) {
         level = 'orange';
     }
     if (
