@@ -689,26 +689,18 @@ function evaluateCandidate(
         const matchups = members.map((member) =>
             getMatchup(context, form, member),
         );
-        let scored = 0;
-        let walled = 0;
-        for (const [index, member] of members.entries()) {
-            scored += member.weight * matchups[index].score;
-            if (matchups[index].walls) {
-                walled += member.weight;
-            }
-        }
-        const coverage = scored / totalWeight;
-        const wallCoverage = walled / totalWeight;
+        const scored = members.reduce(
+            (sum, member, index) => sum + member.weight * matchups[index].score,
+            0,
+        );
         const baseStats = context.data.baseStatTotals[form.name] ?? 0;
         const baseStatFactor = getBaseStatFactor(baseStats, team.baseStats);
         return {
             ...base,
             form,
-            coverage,
-            wallCoverage,
             baseStats,
             baseStatFactor,
-            answer: coverage * baseStatFactor,
+            answer: (scored / totalWeight) * baseStatFactor,
             matchups,
         };
     };
@@ -730,8 +722,6 @@ function evaluateCandidate(
             main: {
                 ...base,
                 unusableReason: reason,
-                coverage: 0,
-                wallCoverage: 0,
                 baseStats: 0,
                 baseStatFactor: 1,
                 answer: 0,
@@ -809,7 +799,6 @@ function getMatchup(
         member: member.pokemonName,
         holds,
         trades: !holds && hitsAsHard,
-        walls: worstMultiplier < 1 - EPSILON,
         worstMove,
         worstMultiplier,
         bestHitType,

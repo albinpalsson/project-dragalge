@@ -104,7 +104,6 @@ export interface BossMatchupTrace {
     holds: boolean;
     /** Hit super effectively, but hits back at least as hard. */
     trades: boolean;
-    walls: boolean;
     /** Its move that hits the candidate hardest, empty without attacks. */
     worstMove: string;
     /** That hit, compared with its best move hitting neutrally. */
@@ -135,15 +134,14 @@ export interface BossCandidate {
     /** The best form obtainable by the level cap, if any is mono-typed. */
     form?: CandidateForm;
     unusableReason?: string;
-    /** Weighted average of the matchup scores over the boss team. */
-    coverage: number;
-    /** Weighted share of the boss team it resists every threat from. */
-    wallCoverage: number;
     /** Base stat total of the fielded form, 0 when unknown. */
     baseStats: number;
     /** Up to 1, by base stats against the boss team's average. */
     baseStatFactor: number;
-    /** coverage x baseStatFactor, to rank and group candidates. */
+    /**
+     * Weighted average of its matchup scores over the boss team, times
+     * baseStatFactor, to rank and group candidates.
+     */
     answer: number;
     matchups: BossMatchupTrace[];
 }

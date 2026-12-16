@@ -167,14 +167,14 @@ function BossEntry({ step }: { step: BossStep }) {
     const goodAnswerAt = 0.5;
     const groups = [
         {
-            label: 'Good answer (holds and trades evenly against at least half the team)',
+            label: 'Good answer (answer score 0.5 or more over the team)',
             short: 'good',
             items: candidates.filter(
                 (candidate) => candidate.answer >= goodAnswerAt,
             ),
         },
         {
-            label: 'Partial answer (holds or trades against some of the team)',
+            label: 'Partial answer (answer score below 0.5)',
             short: 'partial',
             items: candidates.filter(
                 (candidate) =>
@@ -239,19 +239,19 @@ function BossEntry({ step }: { step: BossStep }) {
                         weight, with {formatNumber(step.answersNeeded)} answers
                         to it: {step.bossesBefore} boss fights come before this
                         one, and each Pokémon survives a boss fight{' '}
-                        {Math.round(SURVIVAL_CHANCE * 100)}% of the time, but
-                        never better than its best answer, so weak answers do
-                        not add up to a good one. An answer is a Pokémon's
-                        matchup score against it times its base stat factor. The
-                        matchup score is 0.5 for taking its hits (none hits
-                        harder than neutral) plus 0.5 for hitting back at least
-                        as hard. A guaranteed catch counts in full, an optional
-                        encounter by its chance. With the dupes clause, each
-                        evolution family counts once: a family a guaranteed slot
-                        catches adds nothing in an optional slot, and one an
-                        earlier slot may have caught counts by the chance it is
-                        still free, the rest of its chance going to the pool's
-                        other species.
+                        {Math.round(SURVIVAL_CHANCE * 100)}% of the time. It is
+                        never covered better than its best answer, so weak
+                        answers do not add up to a good one. An answer is a
+                        Pokémon's matchup score against it times its base stat
+                        factor. The matchup score is 0.5 for taking its hits
+                        (none hits harder than neutral) plus 0.5 for hitting
+                        back at least as hard. A guaranteed catch counts in
+                        full, an optional encounter by its chance. With the
+                        dupes clause, each evolution family counts once: a
+                        family a guaranteed slot catches adds nothing in an
+                        optional slot, and one an earlier slot may have caught
+                        counts by the chance it is still free, the rest of its
+                        chance going to the pool's other species.
                         <ul className={stageList}>
                             {step.opponents.map((opponent, index) => (
                                 <li key={`${opponent.name}:${index}`}>
@@ -469,14 +469,10 @@ function CandidateEntry({ candidate }: { candidate: BossCandidate }) {
                     <div>
                         {evolution &&
                             `Encountered as ${candidate.name}, fielded as ${form.name} (${evolution}). `}
-                        Coverage {formatNumber(candidate.coverage)}x, resists
-                        every threat from{' '}
-                        {Math.round(candidate.wallCoverage * 100)}% of the team
                         {candidate.baseStats > 0 &&
-                            `, base stats ${candidate.baseStats}`}
-                        {candidate.baseStatFactor < 1 &&
-                            ` (${formatNumber(candidate.baseStatFactor)}x)`}
-                        , answer score {formatNumber(candidate.answer)}.
+                            `Base stats ${candidate.baseStats} (${formatNumber(candidate.baseStatFactor)}x). `}
+                        Answer score {formatNumber(candidate.answer)} over the
+                        team.
                     </div>
                 )}
                 <div>At {candidate.locations.join(', ')}</div>
