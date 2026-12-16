@@ -39,8 +39,13 @@ verify emitted behavior, not only TypeScript compilation.
   bundled and fails at runtime, not at build time), per-chunk CSS (all CSS is
   one render-blocking file), ES-module chunks and load retries. Importing a
   module both statically and dynamically from the same module fails the build.
-  Lazy roots under
-  `minChunkBytes` are folded into the main file. Chunks are classic scripts
+  Modules outside main are grouped by the set of roots that reach them, then
+  chunks under `mergeChunkBytes` (at least `minChunkBytes`) are merged in chunk
+  order until each reaches it, so a root can load modules it does not use.
+  The group left over, if under `minChunkBytes`, moves into the file holding
+  its `import()` calls (main only if they are all in main, or the one lazy
+  chunk they are all in), so main grows by at most `minChunkBytes`. Modules are
+  never duplicated. Chunks are classic scripts
   that call `Object.assign(m, ...)` on the main script's top-level `m`, and the
   chunk loader needs a browser `document`. A chunk script that fails to load
   rejects the `import()` with an `Error` whose `name` is `ChunkLoadError` and

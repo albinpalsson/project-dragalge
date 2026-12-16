@@ -240,6 +240,125 @@ test('fetches chunks of bundler:prefetch imports when the main script starts', a
     });
 });
 
+test('merges small lazy chunks and moves a tiny leftover into main', async () => {
+    await withTmpDir(async (tmpDir) => {
+        const srcDir = path.join(tmpDir, 'src');
+        await mkdir(srcDir, { recursive: true });
+
+        // Two small pages and a large one, plus a tiny lazy module. `store`
+        // is shared by about and game.
+        const files: Record<string, string> = {
+            'index.ts': [
+                'async function main(): Promise<void> {',
+                "  const about = await import('./about');",
+                '  console.log(about.render());',
+                "  const licenses = await import(/* bundler:prefetch */ './licenses');",
+                '  console.log(licenses.render());',
+                "  const game = await import('./game');",
+                '  console.log(game.render());',
+                "  const tiny = await import('./tiny');",
+                '  console.log(tiny.value);',
+                '}',
+                'main();',
+            ].join('\n'),
+            'store.ts': [
+                'let visits = 0;',
+                'export function visit(page: string): string {',
+                '  visits += 1;',
+                "  return page + ':' + visits;",
+                '}',
+            ].join('\n'),
+            'about.ts': [
+                "import { visit } from './store';",
+                `export const notes = '${'a'.repeat(3000)}';`,
+                "export function render(): string { return visit('about'); }",
+            ].join('\n'),
+            'licenses.ts': [
+                `export const notes = '${'l'.repeat(3000)}';`,
+                "export function render(): string { return 'licenses-ok'; }",
+            ].join('\n'),
+            'game.ts': [
+                "import { visit } from './store';",
+                `export const notes = '${'g'.repeat(10000)}';`,
+                "export function render(): string { return visit('game'); }",
+            ].join('\n'),
+            'tiny.ts': "export const value = 'tiny-ok';\n",
+        };
+        for (const [name, code] of Object.entries(files)) {
+            await writeFile(path.join(srcDir, name), code, 'utf8');
+        }
+        await writeFile(
+            path.join(tmpDir, 'tsconfig.json'),
+            JSON.stringify({
+                compilerOptions: {
+                    target: 'ES2022',
+                    moduleResolution: 'Bundler',
+                    skipLibCheck: true,
+                },
+                include: ['src'],
+            }),
+            'utf8',
+        );
+
+        const build = () =>
+            runBundler({
+                cwd: tmpDir,
+                performance: new BundlerPerformanceCollector({ write() {} }),
+                configOverrides: {
+                    entry: 'src/index.ts',
+                    outputDir: 'dist',
+                    mode: 'production',
+                    minChunkBytes: 1000,
+                    mergeChunkBytes: 5000,
+                },
+            });
+        const result = await build();
+
+        // about + store + licenses reach 5000 together and game is large on
+        // its own. tiny is left over under 1000 and joins main, its importer.
+        assert.equal(result.chunkOutputPaths.length, 2);
+        const chunks = await Promise.all(
+            result.chunkOutputPaths.map(async (chunkPath) => ({
+                name: path.basename(chunkPath),
+                code: await readFile(chunkPath, 'utf8'),
+            })),
+        );
+        const pages = chunks.find((chunk) =>
+            chunk.code.includes('licenses-ok'),
+        );
+        const game = chunks.find((chunk) => chunk.code.includes('ggggg'));
+        assert.ok(pages && game && pages !== game);
+        const mainCode = await readFile(result.outputPath, 'utf8');
+        assert.ok(mainCode.includes('tiny-ok'));
+
+        // Each file is fetched once, and the shared store is one instance
+        // across both files.
+        const browser = new MockBrowser(path.join(tmpDir, 'dist'));
+        browser.run(mainCode);
+        assert.deepEqual(browser.prefetches, [pages.name]);
+        await waitFor(() =>
+            assert.deepEqual(browser.logs, [
+                'about:1',
+                'licenses-ok',
+                'game:2',
+                'tiny-ok',
+            ]),
+        );
+        assert.deepEqual(browser.requestedScripts, [pages.name, game.name]);
+
+        // The same input gives the same files.
+        const again = await build();
+        assert.deepEqual(
+            [again.outputPath, ...again.chunkOutputPaths].map((file) =>
+                path.basename(file),
+            ),
+            [result.outputPath, ...result.chunkOutputPaths].map((file) =>
+                path.basename(file),
+            ),
+        );
+    });
+});
+
 /**
  * A vm context standing in for a page: it records console output and answers
  * the chunk loader's `<script>` injections by running the file from `distDir`.

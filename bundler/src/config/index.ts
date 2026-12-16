@@ -33,6 +33,8 @@ export async function loadResolvedConfig(
         // The validated file config carries unset options as explicit `undefined`,
         // which would overwrite a default applied before the merge.
         minChunkBytes: mergedConfig.minChunkBytes ?? DEFAULT_MIN_CHUNK_BYTES,
+        // The chunker never merges below `minChunkBytes`, so 0 means "the same".
+        mergeChunkBytes: mergedConfig.mergeChunkBytes ?? 0,
         inlineAssets: normalizeInlineAssetExtensions(
             mergedConfig.inlineAssets ?? [],
         ),

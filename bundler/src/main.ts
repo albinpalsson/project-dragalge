@@ -41,7 +41,17 @@ export interface BundlerConfig {
     target?: BundlerTarget;
     env?: Record<string, string | undefined>;
     cacheDir?: string;
+    /**
+     * The smallest lazy file worth its own request (default 8 KiB). Small
+     * chunks left over after merging move into the file that imports them.
+     * `0` turns that move off, and merging too unless `mergeChunkBytes` is set.
+     */
     minChunkBytes?: number;
+    /**
+     * Lazy chunks under this size are merged, in order, until each merged
+     * chunk reaches it. Values below `minChunkBytes` act as `minChunkBytes`.
+     */
+    mergeChunkBytes?: number;
     inlineAssets?: string[];
     transforms?: Transform[];
 }
@@ -168,6 +178,7 @@ export async function runBundler(
             transpilationResult,
             options.performance,
             resolvedConfig.minChunkBytes,
+            resolvedConfig.mergeChunkBytes,
             compiler.api,
             resolvedConfig.target,
             resolvedConfig.mode,

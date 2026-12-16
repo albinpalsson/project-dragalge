@@ -37,13 +37,19 @@ export type VisitState =
 
 export interface Chunk {
     entries: DependencyEntry[];
-    /** Lazy roots whose static closure contains this chunk's modules. */
+    /**
+     * Lazy roots that load this chunk. Small chunks are merged, so a root may
+     * not need every module in it.
+     */
     roots: string[];
 }
 
 export interface LazyRoot {
     path: string;
-    /** Every chunk that must be loaded before `path` can be required. */
+    /**
+     * Every chunk that must be loaded before `path` can be required. Empty
+     * when all of the root's modules were moved into main.
+     */
     chunks: Chunk[];
     /** Whether the main script should prefetch these chunks at idle priority. */
     prefetch: boolean;

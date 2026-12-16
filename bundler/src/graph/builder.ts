@@ -53,6 +53,7 @@ export async function buildDependencyTree(
     transpilation: TranspilationResult,
     perfCollect: BundlerPerformanceCollector,
     minChunkBytes: number,
+    mergeChunkBytes: number,
     typescriptApi: API,
     target: BundlerTarget | undefined,
     mode: BundlerMode,
@@ -191,6 +192,11 @@ export async function buildDependencyTree(
     await moduleTransformCache.finalize();
     return {
         entries,
-        ...splitIntoChunks(entries, normalizedEntryPath, minChunkBytes),
+        ...splitIntoChunks(
+            entries,
+            normalizedEntryPath,
+            minChunkBytes,
+            mergeChunkBytes,
+        ),
     };
 }
