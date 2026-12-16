@@ -175,7 +175,7 @@ function BossEntry({ step }: { step: BossStep }) {
             ),
         },
         {
-            label: 'Partial answer (holds against some of the team)',
+            label: 'Partial answer (holds or trades against some of the team)',
             short: 'partial',
             items: candidates.filter(
                 (candidate) =>
@@ -183,7 +183,7 @@ function BossEntry({ step }: { step: BossStep }) {
             ),
         },
         {
-            label: 'No answer (weak to a threat from every Pokémon on the team)',
+            label: 'No answer (weak to every Pokémon on the team and hits none back as hard)',
             short: 'none',
             items: candidates.filter(
                 (candidate) => candidate.form && candidate.answer === 0,
@@ -217,6 +217,13 @@ function BossEntry({ step }: { step: BossStep }) {
                 <div>
                     No available Pokémon can take hits from{' '}
                     {step.unanswered.join(', ')}.
+                </div>
+            )}
+            {step.tradedOnly.length > 0 && (
+                <div>
+                    Nothing can take hits from {step.tradedOnly.join(', ')}{' '}
+                    without being hit super effectively, but some Pokémon hit
+                    back as hard: expect to lose one.
                 </div>
             )}
             <details className={disclosure}>
@@ -438,8 +445,9 @@ function CandidateEntry({ candidate }: { candidate: BossCandidate }) {
     ) => [...new Set(candidate.matchups.filter(isListed).map(describeOne))];
     const describeTrade = (matchup: BossMatchupTrace) =>
         `${matchup.member} (${matchup.bestHitType} hits it ${matchup.bestHitMultiplier}x, its ${matchup.worstType ? `${matchup.worstType} moves` : 'moves'} hit ${matchup.worstMultiplier}x)`;
+    const sacrifices = describe((matchup) => matchup.trades, describeTrade);
     const exposed = describe(
-        (matchup) => !matchup.holds,
+        (matchup) => !matchup.holds && !matchup.trades,
         (matchup) =>
             `${matchup.member} (its ${matchup.worstType} moves hit ${matchup.worstMultiplier}x)`,
     );
@@ -490,6 +498,11 @@ function CandidateEntry({ candidate }: { candidate: BossCandidate }) {
                 )}
                 {losses.length > 0 && (
                     <div>Loses the trade against {losses.join(', ')}</div>
+                )}
+                {sacrifices.length > 0 && (
+                    <div>
+                        Trades hits at a cost against {sacrifices.join(', ')}
+                    </div>
                 )}
                 {exposed.length > 0 && (
                     <div>Weak against {exposed.join(', ')}</div>

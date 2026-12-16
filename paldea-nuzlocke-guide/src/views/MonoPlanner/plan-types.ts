@@ -104,6 +104,8 @@ export interface BossMemberTrace {
 export interface BossMatchupTrace {
     member: string;
     holds: boolean;
+    /** Hit super effectively, but hits back at least as hard. */
+    trades: boolean;
     walls: boolean;
     /** Strongest relevant type against the candidate, empty without threats. */
     worstType: string;
@@ -112,8 +114,9 @@ export interface BossMatchupTrace {
     bestHitType: string;
     bestHitMultiplier: number;
     /**
-     * 0 when it does not hold; otherwise how the trade of hits goes: 0.5 when
-     * it loses, 1 when even, 1.25 when it hits at least twice as hard.
+     * How the trade of hits goes: 0.5 when it loses, 1 when even, 1.25 when it
+     * hits at least twice as hard. When it does not hold: 0.5 when it trades,
+     * otherwise 0.
      */
     score: number;
 }
@@ -205,6 +208,8 @@ export interface BossStep {
      * available candidate holds against. Any of them makes the fight Hard.
      */
     unanswered: string[];
+    /** Key boss Pokémon nothing holds against, but something trades with. */
+    tradedOnly: string[];
     level: DifficultyLevel;
 }
 

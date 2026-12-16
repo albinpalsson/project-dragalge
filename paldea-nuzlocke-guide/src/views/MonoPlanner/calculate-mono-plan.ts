@@ -37,17 +37,19 @@ import type {
  * - A move is a threat when its effective power (power x STAB, the ace's Tera
  *   type included) is at least 60% of that Pokémon's best.
  * - A candidate "holds" against a boss Pokémon when none of its threat types
- *   is super effective. A matchup it does not hold scores 0. Otherwise the
- *   candidate is assumed to have a solid move of each of its own types, and
- *   its best hit is compared with the worst hit it takes (the boss Pokémon's
- *   Tera type defends for a Tera ace): 1.25 when it hits at least twice as
- *   hard, 1 when at least as hard, 0.5 when it loses the trade.
+ *   is super effective. The candidate is assumed to have a solid move of each
+ *   of its own types, and its best hit is compared with the worst hit it
+ *   takes (the boss Pokémon's Tera type defends for a Tera ace). When it
+ *   holds: 1.25 when it hits at least twice as hard, 1 when at least as hard,
+ *   0.5 when it loses the trade. When it does not hold: 0.5 when it still
+ *   hits at least as hard (a trade that costs a Pokémon), otherwise 0.
  * - Coverage is the weighted average matchup score, and the answer value is
  *   min(1, 2 x coverage), scaled down for a Pokémon whose base stat total is
  *   well below the boss team's weighted average (BASE_STAT_TIERS).
  * - Required answers = ceil(total weight / 2).
  * - A Pokémon that counts double (Tera ace, Starmobile, Titan) and that no
- *   available candidate holds against makes the fight Hard.
+ *   available candidate holds against makes the fight Hard, or at best Tricky
+ *   when some candidate trades with it.
  * - An optional slot rolls one species, so it adds the chance-weighted average
  *   answer value of its pool. The score is those expectations plus the
  *   guaranteed catches. With the dupes clause each evolution family counts

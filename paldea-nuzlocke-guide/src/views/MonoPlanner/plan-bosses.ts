@@ -38,6 +38,11 @@ const CLEAR_WIN_SCORE = 1.25;
 /** Matchup score when it holds but is hit harder than it hits back. */
 const LOSING_TRADE_SCORE = 0.5;
 /**
+ * Matchup score when it is hit super effectively but hits back at least as
+ * hard: expect to lose a Pokémon to win it.
+ */
+const SACRIFICE_TRADE_SCORE = 0.5;
+/**
  * Answer score factor by base stat total compared with the boss team's
  * weighted average, highest tier first. Base stats are a rough measure, so a
  * few tiers are enough.
@@ -203,18 +208,27 @@ export function scoreBoss(
 
     // A key Pokémon (a Tera ace, Starmobile or Titan, the ones that count
     // double) that nothing available can take hits from makes the fight Hard,
-    // however well the rest of the team is covered.
+    // however well the rest of the team is covered. If something can at least
+    // trade hits with it, expect a sacrifice: Tricky at best.
     const candidates = [...guaranteedForms, ...optional];
-    const unanswered = members.filter(
-        (member, index) =>
-            member.weight > 1 &&
-            !candidates.some((candidate) => candidate.matchups[index]?.holds),
-    );
+    const keyMembers = members
+        .map((member, index) => ({ member, index }))
+        .filter(
+            ({ member, index }) =>
+                member.weight > 1 &&
+                !candidates.some(
+                    (candidate) => candidate.matchups[index]?.holds,
+                ),
+        );
+    const isTraded = (index: number) =>
+        candidates.some((candidate) => candidate.matchups[index]?.trades);
+    const unanswered = keyMembers.filter(({ index }) => !isTraded(index));
+    const tradedOnly = keyMembers.filter(({ index }) => isTraded(index));
 
     let level: DifficultyLevel = 'ok';
     if (score < orangeAt - EPSILON || unanswered.length > 0) {
         level = 'red';
-    } else if (score < required - EPSILON) {
+    } else if (score < required - EPSILON || tradedOnly.length > 0) {
         level = 'orange';
     }
     if (
@@ -249,7 +263,10 @@ export function scoreBoss(
         score,
         // Several boss Pokémon can share a name.
         unanswered: [
-            ...new Set(unanswered.map((member) => member.pokemonName)),
+            ...new Set(unanswered.map(({ member }) => member.pokemonName)),
+        ],
+        tradedOnly: [
+            ...new Set(tradedOnly.map(({ member }) => member.pokemonName)),
         ],
         level,
     };
@@ -786,11 +803,14 @@ function getMatchup(
         }
     }
 
-    // A candidate that cannot take the hits is no answer however hard it hits
-    // back. Otherwise compare the hits it deals with the hits it takes.
+    // Compare the hits it deals with the hits it takes. One that cannot take
+    // the hits only counts when it hits back at least as hard.
     const holds = worstMultiplier <= 1;
+    const trades = !holds && bestHitMultiplier >= worstMultiplier;
     let score = 0;
-    if (holds && bestHitMultiplier >= 2 * worstMultiplier) {
+    if (trades) {
+        score = SACRIFICE_TRADE_SCORE;
+    } else if (holds && bestHitMultiplier >= 2 * worstMultiplier) {
         score = CLEAR_WIN_SCORE;
     } else if (holds && bestHitMultiplier >= worstMultiplier) {
         score = 1;
@@ -800,6 +820,7 @@ function getMatchup(
     return {
         member: member.pokemonName,
         holds,
+        trades,
         walls: member.threatTypes.length === 0 || worstMultiplier < 1,
         worstType,
         worstMultiplier,
