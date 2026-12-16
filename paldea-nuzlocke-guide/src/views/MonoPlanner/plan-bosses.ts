@@ -4,6 +4,7 @@ import type {
 } from '../../db/pokemon-data/queries';
 import { getNemonaBattleName } from '../../db/pokemon-data/starter-battles';
 import { getEncounterGroupKey } from '../../pokemon-species';
+import { toSpeciesName } from '../../utils/ban-list';
 import { defensiveEffectiveness } from '../../utils/type-effectiveness';
 import { PROGRESSION_ITEMS } from '../Game/progression/progression-items';
 import type { BossConfig } from './boss-config';
@@ -91,6 +92,19 @@ export function scoreBoss(
     const guaranteedSpecies: EvaluatedSpecies[] = [];
     const optionalByName = new Map<string, EvaluatedSpecies>();
     const slotExpectations: SlotExpectation[] = [];
+    // Dupes clause: a family a guaranteed slot catches adds nothing in an
+    // optional slot, since exactly one of it is caught either way. A family an
+    // earlier optional slot may have caught is banned before the roll, so its
+    // share of the chance goes to the species still possible.
+    const { dupesClause } = context.inputs;
+    const guaranteedFamilies = new Set(
+        dupesClause
+            ? state.slots
+                  .filter((slot) => slot.kind === 'guaranteed')
+                  .map((slot) => getFamilyKey(context, slot.pool[0]))
+            : [],
+    );
+    const stillFree = new Map<string, number>();
     let optionalSlots = 0;
     for (const slot of state.slots) {
         if (slot.kind === 'guaranteed') {
@@ -107,8 +121,11 @@ export function scoreBoss(
             continue;
         }
         optionalSlots += 1;
-        let expected = 0;
+        let open = 0;
+        let weight = 0;
+        let weighted = 0;
         let best = 0;
+        const familyChances = new Map<string, number>();
         for (const species of slot.pool) {
             let evaluated = optionalByName.get(species.name);
             if (evaluated) {
@@ -126,11 +143,28 @@ export function scoreBoss(
                 );
                 optionalByName.set(species.name, evaluated);
             }
-            // The slot rolls one species, so it adds the chance-weighted
-            // average answer value of its pool.
             const value = getBestForm(evaluated).value;
-            expected += species.chance * value;
             best = Math.max(best, value);
+            let free = 1;
+            if (dupesClause) {
+                const family = getFamilyKey(context, species);
+                if (guaranteedFamilies.has(family)) {
+                    continue;
+                }
+                free = stillFree.get(family) ?? 1;
+                familyChances.set(
+                    family,
+                    (familyChances.get(family) ?? 0) + species.chance,
+                );
+            }
+            open += species.chance;
+            weight += species.chance * free;
+            weighted += species.chance * free * value;
+        }
+        const expected = weight > EPSILON ? (open * weighted) / weight : 0;
+        // One roll per slot, so families are marked after the whole pool.
+        for (const [family, chance] of familyChances) {
+            stillFree.set(family, (stillFree.get(family) ?? 1) * (1 - chance));
         }
         slotExpectations.push({
             locationName: slot.locationName,
@@ -219,6 +253,14 @@ export function scoreBoss(
         ],
         level,
     };
+}
+
+/** The dupes clause bans by species name, so a family is its first stage's. */
+function getFamilyKey(context: PlanContext, species: PoolSpecies): string {
+    const name = species.memberNames[0];
+    return toSpeciesName(
+        context.data.evolutionGraph.getFirstStage(name) ?? name,
+    );
 }
 
 /** The boss team as every candidate is scored against it. */

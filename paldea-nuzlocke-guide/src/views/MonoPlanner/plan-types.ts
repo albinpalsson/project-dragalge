@@ -156,7 +156,10 @@ export interface SlotExpectation {
     locationName: string;
     /** Number of species the slot can roll. */
     species: number;
-    /** sum of chance x answer value over the pool. */
+    /**
+     * Sum of chance x answer value over the pool, with each evolution family
+     * counted once under the dupes clause (see `scoreBoss`).
+     */
     expected: number;
     /** Answer value of the best species in the pool. */
     best: number;

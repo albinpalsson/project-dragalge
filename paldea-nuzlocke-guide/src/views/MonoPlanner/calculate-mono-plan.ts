@@ -50,7 +50,10 @@ import type {
  *   available candidate holds against makes the fight Hard.
  * - An optional slot rolls one species, so it adds the chance-weighted average
  *   answer value of its pool. The score is those expectations plus the
- *   guaranteed catches.
+ *   guaranteed catches. With the dupes clause each evolution family counts
+ *   once: a family a guaranteed slot catches adds nothing in an optional slot,
+ *   and one an earlier optional slot may have caught counts by the chance it
+ *   is still free, the rest of its chance going to the pool's other species.
  */
 
 /** Every location the planner needs encounter rows for. */

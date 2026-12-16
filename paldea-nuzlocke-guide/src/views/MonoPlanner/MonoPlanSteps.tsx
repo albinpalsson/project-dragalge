@@ -245,7 +245,12 @@ function BossEntry({ step }: { step: BossStep }) {
                         Expected {formatNumber(step.optionalExpected)} from{' '}
                         {step.optionalSlots} optional slots (each adds the
                         chance-weighted answer score of its pool) +{' '}
-                        {formatNumber(step.guaranteedSum)} guaranteed.
+                        {formatNumber(step.guaranteedSum)} guaranteed. With the
+                        dupes clause, each evolution family counts once: a
+                        family a guaranteed slot catches adds nothing in an
+                        optional slot, and one an earlier slot may have caught
+                        counts by the chance it is still free, the rest of its
+                        chance going to the pool's other species.
                     </div>
                     {step.teamBaseStats > 0 && (
                         <div>
