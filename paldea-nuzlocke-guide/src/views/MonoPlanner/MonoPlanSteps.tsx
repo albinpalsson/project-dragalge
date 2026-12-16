@@ -1,7 +1,7 @@
 import { css, cx } from '@project-dragalge/css-in-js';
 import { PokemonIcon } from '../../components/PokemonIcon';
 import { TypeBadge } from '../../components/TypeBadge';
-import { BASE_STAT_TIERS } from './plan-bosses';
+import { BASE_STAT_SCALE } from './plan-bosses';
 import type {
     BossCandidate,
     BossMatchupTrace,
@@ -263,14 +263,11 @@ function BossEntry({ step }: { step: BossStep }) {
                         <div>
                             Boss team base stats average{' '}
                             {Math.round(step.teamBaseStats)} (the ace counts
-                            double). An answer score is multiplied by{' '}
-                            {BASE_STAT_TIERS.slice(1)
-                                .map(
-                                    (tier, index) =>
-                                        `${formatNumber(tier.factor)}x below ${Math.round(BASE_STAT_TIERS[index].atLeast * 100)}%`,
-                                )
-                                .join(' and ')}{' '}
-                            of that.
+                            double). An answer score is multiplied by 1x at{' '}
+                            {Math.round(BASE_STAT_SCALE.full * 100)}% of that or
+                            more, falling evenly to{' '}
+                            {formatNumber(BASE_STAT_SCALE.floorFactor)}x at{' '}
+                            {Math.round(BASE_STAT_SCALE.floor * 100)}% or less.
                         </div>
                     )}
                     <div className={muted}>

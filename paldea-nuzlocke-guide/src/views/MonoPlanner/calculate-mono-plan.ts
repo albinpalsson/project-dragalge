@@ -45,7 +45,7 @@ import type {
  *   hits at least as hard (a trade that costs a Pokémon), otherwise 0.
  * - Coverage is the weighted average matchup score, and the answer value is
  *   min(1, 2 x coverage), scaled down for a Pokémon whose base stat total is
- *   well below the boss team's weighted average (BASE_STAT_TIERS).
+ *   below the boss team's weighted average (BASE_STAT_SCALE).
  * - Required answers = ceil(total weight / 2).
  * - A Pokémon that counts double (Tera ace, Starmobile, Titan) and that no
  *   available candidate holds against makes the fight Hard, or at best Tricky

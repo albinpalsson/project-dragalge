@@ -44,14 +44,14 @@ const LOSING_TRADE_SCORE = 0.5;
 const SACRIFICE_TRADE_SCORE = 0.5;
 /**
  * Answer score factor by base stat total compared with the boss team's
- * weighted average, highest tier first. Base stats are a rough measure, so a
- * few tiers are enough.
+ * weighted average: 1 from `full` up, falling evenly to `floorFactor` at
+ * `floor` and below.
  */
-export const BASE_STAT_TIERS: readonly { atLeast: number; factor: number }[] = [
-    { atLeast: 0.85, factor: 1 },
-    { atLeast: 0.65, factor: 0.6 },
-    { atLeast: 0, factor: 0.3 },
-];
+export const BASE_STAT_SCALE = {
+    full: 0.85,
+    floor: 0.5,
+    floorFactor: 0.3,
+} as const;
 const EPSILON = 1e-9;
 const LEVEL_ORDER: readonly DifficultyLevel[] = ['ok', 'orange', 'red'];
 
@@ -313,11 +313,9 @@ function getBaseStatFactor(baseStats: number, teamBaseStats: number): number {
     if (baseStats <= 0 || teamBaseStats <= 0) {
         return 1;
     }
-    const ratio = baseStats / teamBaseStats;
-    return (
-        BASE_STAT_TIERS.find((tier) => ratio >= tier.atLeast - EPSILON)
-            ?.factor ?? 1
-    );
+    const { full, floor, floorFactor } = BASE_STAT_SCALE;
+    const position = (baseStats / teamBaseStats - floor) / (full - floor);
+    return floorFactor + (1 - floorFactor) * Math.min(1, Math.max(0, position));
 }
 
 /**
