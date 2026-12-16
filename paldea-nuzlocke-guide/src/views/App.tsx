@@ -27,24 +27,22 @@ import { RandomizerModes } from './RandomizerModes';
 import { ReleaseNewsModal } from './ReleaseNewsModal';
 import { ThemeToggle } from './ThemeToggle';
 
-// Home stays static: it is the landing view. Game and MonoPlanner are their
-// own chunks; About, Licenses and IvCalculator share one chunk through a
-// single import() target. Friendship and RandomizerModes stay static: their
-// guides are also used from main-bundle and Game code, so lazy-loading them
-// would move almost nothing.
+// Home stays static: it is the landing view. Every other page has its own
+// import(); the bundler merges small chunks, so small pages do not each cost a
+// request (`mergeChunkBytes` in bundler.config.cjs). Friendship and
+// RandomizerModes stay static: their guides are also used from main-bundle and
+// Game code, so lazy-loading them would move almost nothing.
 const Game = lazy(() =>
     import('./Game/Game').then((module) => ({ default: module.Game })),
 );
 const About = lazy(() =>
-    import('./secondary-views').then((module) => ({ default: module.About })),
+    import('./About').then((module) => ({ default: module.About })),
 );
 const Licenses = lazy(() =>
-    import('./secondary-views').then((module) => ({
-        default: module.Licenses,
-    })),
+    import('./Licenses').then((module) => ({ default: module.Licenses })),
 );
 const IvCalculator = lazy(() =>
-    import('./secondary-views').then((module) => ({
+    import('./IvCalculator/IvCalculator').then((module) => ({
         default: module.IvCalculator,
     })),
 );
