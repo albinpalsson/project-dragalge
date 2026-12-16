@@ -81,8 +81,6 @@ export interface BossAttackTrace {
     /** 1, 1.5, or 2 for a Tera type that is also an original type. */
     stab: number;
     effectivePower: number;
-    /** Whether it is strong enough to count as a threat. */
-    relevant: boolean;
 }
 
 export interface BossMemberTrace {
@@ -99,8 +97,6 @@ export interface BossMemberTrace {
     defenseTypes: string[];
     note?: string;
     attacks: BossAttackTrace[];
-    /** Types of the relevant moves. */
-    threatTypes: string[];
 }
 
 export interface BossMatchupTrace {
@@ -109,8 +105,9 @@ export interface BossMatchupTrace {
     /** Hit super effectively, but hits back at least as hard. */
     trades: boolean;
     walls: boolean;
-    /** Strongest relevant type against the candidate, empty without threats. */
-    worstType: string;
+    /** Its move that hits the candidate hardest, empty without attacks. */
+    worstMove: string;
+    /** That hit, compared with its best move hitting neutrally. */
     worstMultiplier: number;
     /** The candidate's own type that hits the boss Pokémon hardest. */
     bestHitType: string;

@@ -29,8 +29,6 @@ import type {
     PoolSpecies,
 } from './plan-types';
 
-/** A move counts as a threat from this share of the Pokémon's best move. */
-const RELEVANT_POWER_RATIO = 0.6;
 /** Matchup score when it holds and hits at least twice as hard as it is hit. */
 const CLEAR_WIN_SCORE = 1.25;
 /** Matchup score when it holds but is hit harder than it hits back. */
@@ -441,7 +439,7 @@ function buildBossMembers(
         const teraType = isAce && !isStarmobile ? config.teraType : undefined;
         const types = new Set([primaryType, secondaryType].filter(Boolean));
 
-        const rawAttacks = member.moves
+        const attacks: BossAttackTrace[] = member.moves
             .filter((move) => move.power > 0)
             .map((move) => {
                 const stab = getStab(move.type, types, teraType);
@@ -453,15 +451,6 @@ function buildBossMembers(
                     effectivePower: move.power * stab,
                 };
             });
-        const best = Math.max(
-            0,
-            ...rawAttacks.map((attack) => attack.effectivePower),
-        );
-        const attacks: BossAttackTrace[] = rawAttacks.map((attack) => ({
-            ...attack,
-            relevant:
-                attack.effectivePower >= best * RELEVANT_POWER_RATIO - EPSILON,
-        }));
 
         let note: string | undefined;
         if (isStarmobile) {
@@ -486,13 +475,6 @@ function buildBossMembers(
             defenseTypes: teraType ? [teraType] : [...types],
             note,
             attacks,
-            threatTypes: [
-                ...new Set(
-                    attacks
-                        .filter((attack) => attack.relevant)
-                        .map((attack) => attack.moveType),
-                ),
-            ],
         };
     });
 }
@@ -789,18 +771,27 @@ function getMatchup(
     form: CandidateForm,
     member: BossMemberTrace,
 ): BossMatchupTrace {
-    let worstType = '';
-    let worstMultiplier = member.threatTypes.length === 0 ? 1 : -1;
-    for (const threatType of member.threatTypes) {
-        const multiplier = getMultiplier(
-            context,
-            threatType,
-            form.primaryType,
-            form.secondaryType,
-        );
+    // Its hardest hit on the candidate, compared with its best move hitting
+    // neutrally: a weak move that is super effective can still be the worst.
+    const bestPower = Math.max(
+        0,
+        ...member.attacks.map((attack) => attack.effectivePower),
+    );
+    let worstMove = '';
+    let worstMultiplier = bestPower > 0 ? 0 : 1;
+    for (const attack of member.attacks) {
+        const multiplier =
+            (attack.effectivePower *
+                getMultiplier(
+                    context,
+                    attack.moveType,
+                    form.primaryType,
+                    form.secondaryType,
+                )) /
+            bestPower;
         if (multiplier > worstMultiplier) {
             worstMultiplier = multiplier;
-            worstType = threatType;
+            worstMove = attack.moveName;
         }
     }
     // Assume a solid move of each of the candidate's own types.
@@ -824,7 +815,7 @@ function getMatchup(
 
     // Compare the hits it deals with the hits it takes. One that cannot take
     // the hits only counts when it hits back at least as hard.
-    const holds = worstMultiplier <= 1;
+    const holds = worstMultiplier <= 1 + EPSILON;
     const trades = !holds && bestHitMultiplier >= worstMultiplier;
     let score = 0;
     if (trades) {
@@ -840,8 +831,8 @@ function getMatchup(
         member: member.pokemonName,
         holds,
         trades,
-        walls: member.threatTypes.length === 0 || worstMultiplier < 1,
-        worstType,
+        walls: worstMultiplier < 1 - EPSILON,
+        worstMove,
         worstMultiplier,
         bestHitType,
         bestHitMultiplier,

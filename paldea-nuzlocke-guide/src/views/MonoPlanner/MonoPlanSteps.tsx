@@ -302,6 +302,11 @@ function BossEntry({ step }: { step: BossStep }) {
             </details>
             <details className={disclosure}>
                 <summary>Opponent team ({step.members.length})</summary>
+                <div className={muted}>
+                    A Pokémon's hit on yours is its hardest move on it (power x
+                    STAB x type effectiveness), compared with its best move
+                    hitting neutrally.
+                </div>
                 <ul className={speciesList}>
                     {step.members.map((member) => (
                         <MemberEntry key={member.slot} member={member} />
@@ -381,18 +386,11 @@ function MemberEntry({ member }: { member: BossMemberTrace }) {
                 {member.baseStats > 0 && `, base stats ${member.baseStats}`}
                 {member.note && <span className={muted}> {member.note}</span>}
             </div>
-            <div className={muted}>
-                Threat types: {member.threatTypes.join(', ') || 'none'}
-            </div>
             <ul className={stageList}>
                 {member.attacks.map((attack) => (
-                    <li
-                        key={attack.moveName}
-                        className={attack.relevant ? undefined : muted}
-                    >
+                    <li key={attack.moveName}>
                         {attack.moveName} ({attack.moveType}) {attack.power} x
                         {attack.stab} = {attack.effectivePower}
-                        {attack.relevant ? ' threat' : ' ignored'}
                     </li>
                 ))}
             </ul>
@@ -445,12 +443,11 @@ function CandidateEntry({ candidate }: { candidate: BossCandidate }) {
         describeOne: (matchup: BossMatchupTrace) => string,
     ) => [...new Set(candidate.matchups.filter(isListed).map(describeOne))];
     const describeTrade = (matchup: BossMatchupTrace) =>
-        `${matchup.member} (${matchup.bestHitType} hits it ${matchup.bestHitMultiplier}x, its ${matchup.worstType ? `${matchup.worstType} moves` : 'moves'} hit ${matchup.worstMultiplier}x)`;
+        `${matchup.member} (${matchup.bestHitType} hits it ${matchup.bestHitMultiplier}x, ${describeWorstHit(matchup)})`;
     const sacrifices = describe((matchup) => matchup.trades, describeTrade);
     const exposed = describe(
         (matchup) => !matchup.holds && !matchup.trades,
-        (matchup) =>
-            `${matchup.member} (its ${matchup.worstType} moves hit ${matchup.worstMultiplier}x)`,
+        (matchup) => `${matchup.member} (${describeWorstHit(matchup)})`,
     );
     const wins = describe((matchup) => matchup.score > 1, describeTrade);
     const losses = describe(
@@ -509,6 +506,12 @@ function CandidateEntry({ candidate }: { candidate: BossCandidate }) {
             </div>
         </li>
     );
+}
+
+function describeWorstHit(matchup: BossMatchupTrace): string {
+    return matchup.worstMove
+        ? `its ${matchup.worstMove} hits ${formatNumber(matchup.worstMultiplier)}x`
+        : 'no attacking moves';
 }
 
 function formatNumber(value: number): string {

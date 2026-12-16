@@ -34,12 +34,13 @@ import type {
  * plan-bosses.ts. Boss scoring in short:
  * - Each boss Pokémon has a weight (1; Titans, the Starmobile ace and an ace
  *   that Terastallizes 2).
- * - A move is a threat when its effective power (power x STAB, the ace's Tera
- *   type included) is at least 60% of that Pokémon's best.
- * - A candidate "holds" against a boss Pokémon when none of its threat types
- *   is super effective. The candidate is assumed to have a solid move of each
- *   of its own types, and its best hit is compared with the worst hit it
- *   takes (the boss Pokémon's Tera type defends for a Tera ace). When it
+ * - The worst hit a candidate takes from a boss Pokémon is that Pokémon's
+ *   hardest move on it (power x STAB, the ace's Tera type included, x type
+ *   effectiveness), compared with its best move hitting neutrally. The
+ *   candidate "holds" when that is at most 1x. It is assumed to have a solid
+ *   move of each of its own types, and its best hit is compared with the
+ *   worst hit it takes (the boss Pokémon's Tera type defends for a Tera ace).
+ *   When it
  *   holds: 1.25 when it hits at least twice as hard, 1 when at least as hard,
  *   0.5 when it loses the trade. When it does not hold: 0.5 when it still
  *   hits at least as hard (a trade that costs a Pokémon), otherwise 0.
