@@ -83,7 +83,7 @@ export function scoreBoss(
     const team: BossTeam = {
         members,
         totalWeight,
-        baseStats: getTeamBaseStats(context, members),
+        baseStats: getTeamBaseStats(members),
     };
     const levelCap = Math.max(0, ...members.map((member) => member.level));
     const required = Math.ceil(totalWeight / 2);
@@ -288,20 +288,13 @@ interface BossTeam {
     baseStats: number;
 }
 
-/**
- * Weighted like the score, so the ace counts double. A Starmobile is stored as
- * a plain Revavroom (500), which is a fair stand-in for its boosted stats.
- */
-function getTeamBaseStats(
-    context: PlanContext,
-    members: readonly BossMemberTrace[],
-): number {
+/** Weighted like the score, so the ace counts double. */
+function getTeamBaseStats(members: readonly BossMemberTrace[]): number {
     let sum = 0;
     let weight = 0;
     for (const member of members) {
-        const total = context.data.baseStatTotals[member.pokemonName] ?? 0;
-        if (total > 0) {
-            sum += member.weight * total;
+        if (member.baseStats > 0) {
+            sum += member.weight * member.baseStats;
             weight += member.weight;
         }
     }
@@ -455,6 +448,9 @@ function buildBossMembers(
             primaryType,
             secondaryType,
             weight: config.titan || isStarmobile || teraType ? 2 : 1,
+            baseStats:
+                (isStarmobile && config.starmobileBaseStats) ||
+                (context.data.baseStatTotals[member.pokemonName] ?? 0),
             teraType,
             // A Terastallized Pokémon defends with its Tera type alone.
             defenseTypes: teraType ? [teraType] : [...types],

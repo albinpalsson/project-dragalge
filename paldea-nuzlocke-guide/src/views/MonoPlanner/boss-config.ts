@@ -31,6 +31,12 @@ export interface BossConfig {
      */
     starType?: string;
     /**
+     * The Starmobile's base stat total. The game sets its stats directly, with
+     * no IVs, EVs or Nature, so this is what its stats at its level work out
+     * to (stats from Bulbapedia's Starmobile page).
+     */
+    starmobileBaseStats?: number;
+    /**
      * Assume every Pokémon has had the chance to evolve by this fight: the level
      * cap is ignored and unevolved forms are not counted when a further
      * evolution is allowed in the run.
@@ -104,6 +110,7 @@ export const BOSS_CONFIGS: Readonly<Record<string, BossConfig>> = {
         battleName: 'Giacomo (Dark Star)',
         group: 'teamStar',
         starType: 'dark',
+        starmobileBaseStats: 975,
     },
     'iono-electric-gym': {
         label: 'Iono (Electric Gym)',
@@ -116,6 +123,7 @@ export const BOSS_CONFIGS: Readonly<Record<string, BossConfig>> = {
         battleName: 'Mela (Fire Star)',
         group: 'teamStar',
         starType: 'fire',
+        starmobileBaseStats: 885,
     },
     'orthworm-lurking-steel-titan': {
         label: 'Orthworm (Lurking Steel Titan)',
@@ -134,6 +142,7 @@ export const BOSS_CONFIGS: Readonly<Record<string, BossConfig>> = {
         battleName: 'Atticus (Poison Star)',
         group: 'teamStar',
         starType: 'poison',
+        starmobileBaseStats: 898,
     },
     'larry-normal-gym': {
         label: 'Larry (Normal Gym)',
@@ -171,12 +180,14 @@ export const BOSS_CONFIGS: Readonly<Record<string, BossConfig>> = {
         battleName: 'Ortega (Fairy Star)',
         group: 'teamStar',
         starType: 'fairy',
+        starmobileBaseStats: 797,
     },
     'eri-fighting-star': {
         label: 'Eri (Fighting Star)',
         battleName: 'Eri (Fighting Star)',
         group: 'teamStar',
         starType: 'fighting',
+        starmobileBaseStats: 739,
     },
     'dondozo-false-dragon-titan': {
         label: 'Dondozo (False Dragon Titan)',

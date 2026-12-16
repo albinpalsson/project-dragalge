@@ -92,6 +92,8 @@ export interface BossMemberTrace {
     primaryType: string;
     secondaryType: string;
     weight: number;
+    /** Base stat total, 0 when unknown. */
+    baseStats: number;
     teraType?: string;
     /** Typing it defends with: the Tera type alone for a Tera ace. */
     defenseTypes: string[];

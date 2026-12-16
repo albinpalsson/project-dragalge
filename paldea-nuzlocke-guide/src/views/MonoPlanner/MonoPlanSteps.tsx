@@ -375,6 +375,7 @@ function MemberEntry({ member }: { member: BossMemberTrace }) {
                 <strong>{member.pokemonName}</strong> Lv {member.level} ({types}
                 {member.teraType ? `, Tera ${member.teraType}` : ''}), weight{' '}
                 {member.weight}
+                {member.baseStats > 0 && `, base stats ${member.baseStats}`}
                 {member.note && <span className={muted}> {member.note}</span>}
             </div>
             <div className={muted}>
