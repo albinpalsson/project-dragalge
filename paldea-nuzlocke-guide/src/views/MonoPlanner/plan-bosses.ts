@@ -220,22 +220,8 @@ export function scoreBoss(
         0,
     );
 
-    // A key Pokémon (a Tera ace, Starmobile or Titan, the ones that count
-    // double) that nothing available can take hits from or trade hits with
-    // makes the fight Hard, however well the rest of the team is covered.
-    const candidates = [...guaranteedForms, ...optional];
-    const unanswered = members.filter(
-        (member, index) =>
-            member.weight > 1 &&
-            !candidates.some(
-                (candidate) =>
-                    candidate.matchups[index]?.holds ||
-                    candidate.matchups[index]?.trades,
-            ),
-    );
-
     let level: DifficultyLevel = 'ok';
-    if (score <= orangeAt + EPSILON || unanswered.length > 0) {
+    if (score <= orangeAt + EPSILON) {
         level = 'red';
     } else if (score <= required + EPSILON) {
         level = 'orange';
@@ -270,10 +256,6 @@ export function scoreBoss(
         answersNeeded,
         opponents,
         score,
-        // Several boss Pokémon can share a name.
-        unanswered: [
-            ...new Set(unanswered.map((member) => member.pokemonName)),
-        ],
         level,
     };
 }

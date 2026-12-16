@@ -52,8 +52,6 @@ import type {
  *   best single answer, so weak answers do not add up to a good one. The
  *   score is the covered weight. OK needs more than RATING_SHARES.ok of the
  *   total weight, Tricky more than RATING_SHARES.tricky.
- * - A Pokémon that counts double (Tera ace, Starmobile, Titan) and that no
- *   available candidate holds against or trades with makes the fight Hard.
  * - A guaranteed catch adds its answers in full. An optional slot rolls one
  *   species, so each species adds its answers times its chance. With the
  *   dupes clause each evolution family counts once: a family a guaranteed

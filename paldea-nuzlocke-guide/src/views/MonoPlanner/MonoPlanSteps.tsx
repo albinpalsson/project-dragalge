@@ -164,8 +164,7 @@ const LEVEL_LABELS = {
 
 function BossEntry({ step }: { step: BossStep }) {
     const candidates = [...step.guaranteed, ...step.optional];
-    const goodAnswerAt =
-        step.unanswered.length > 0 ? Number.POSITIVE_INFINITY : 0.5;
+    const goodAnswerAt = 0.5;
     const groups = [
         {
             label: 'Good answer (holds and trades evenly against at least half the team)',
@@ -213,12 +212,6 @@ function BossEntry({ step }: { step: BossStep }) {
                     {LEVEL_LABELS[step.level]}
                 </strong>
             </div>
-            {step.unanswered.length > 0 && (
-                <div>
-                    No available Pokémon can take hits from{' '}
-                    {step.unanswered.join(', ')}.
-                </div>
-            )}
             <details className={disclosure}>
                 <summary>How the score is calculated</summary>
                 <div className={details}>

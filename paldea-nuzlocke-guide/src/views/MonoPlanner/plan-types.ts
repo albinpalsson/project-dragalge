@@ -199,12 +199,6 @@ export interface BossStep {
     opponents: OpponentCoverage[];
     /** Expected optional value + guaranteed value; drives the level. */
     score: number;
-    /**
-     * Pokémon that count double (Tera ace, Starmobile, Titan) and that no
-     * available candidate holds against or trades with. Any of them makes the
-     * fight Hard.
-     */
-    unanswered: string[];
     level: DifficultyLevel;
 }
 
