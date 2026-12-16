@@ -1,7 +1,7 @@
 import { css, cx } from '@project-dragalge/css-in-js';
 import { PokemonIcon } from '../../components/PokemonIcon';
 import { TypeBadge } from '../../components/TypeBadge';
-import { BASE_STAT_SCALE } from './plan-bosses';
+import { BASE_STAT_SCALE, SURVIVAL_CHANCE } from './plan-bosses';
 import type {
     BossCandidate,
     BossMatchupTrace,
@@ -165,7 +165,7 @@ const LEVEL_LABELS = {
 function BossEntry({ step }: { step: BossStep }) {
     const candidates = [...step.guaranteed, ...step.optional];
     const goodAnswerAt =
-        step.unanswered.length > 0 ? Number.POSITIVE_INFINITY : 1;
+        step.unanswered.length > 0 ? Number.POSITIVE_INFINITY : 0.5;
     const groups = [
         {
             label: 'Good answer (holds and trades evenly against at least half the team)',
@@ -249,15 +249,36 @@ function BossEntry({ step }: { step: BossStep }) {
                             .join(', ')}
                     </div>
                     <div>
-                        Expected {formatNumber(step.optionalExpected)} from{' '}
-                        {step.optionalSlots} optional slots (each adds the
-                        chance-weighted answer score of its pool) +{' '}
-                        {formatNumber(step.guaranteedSum)} guaranteed. With the
-                        dupes clause, each evolution family counts once: a
-                        family a guaranteed slot catches adds nothing in an
-                        optional slot, and one an earlier slot may have caught
-                        counts by the chance it is still free, the rest of its
-                        chance going to the pool's other species.
+                        Each opponent Pokémon counts as covered, up to its
+                        weight, with {formatNumber(step.answersNeeded)} answers
+                        to it: {step.bossesBefore} boss fights come before this
+                        one, and each Pokémon survives a boss fight{' '}
+                        {Math.round(SURVIVAL_CHANCE * 100)}% of the time. An
+                        answer is a Pokémon's matchup score against it times its
+                        base stat factor. A guaranteed catch counts in full, an
+                        optional encounter by its chance. With the dupes clause,
+                        each evolution family counts once: a family a guaranteed
+                        slot catches adds nothing in an optional slot, and one
+                        an earlier slot may have caught counts by the chance it
+                        is still free, the rest of its chance going to the
+                        pool's other species.
+                        <ul className={stageList}>
+                            {step.opponents.map((opponent, index) => (
+                                <li key={`${opponent.name}:${index}`}>
+                                    {opponent.name} (weight {opponent.weight}):{' '}
+                                    {formatNumber(
+                                        opponent.guaranteedAnswers +
+                                            opponent.optionalAnswers,
+                                    )}{' '}
+                                    answers (
+                                    {formatNumber(opponent.guaranteedAnswers)}{' '}
+                                    guaranteed,{' '}
+                                    {formatNumber(opponent.optionalAnswers)}{' '}
+                                    optional), covered{' '}
+                                    {Math.round(opponent.covered * 100)}%
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                     {step.teamBaseStats > 0 && (
                         <div>
@@ -277,24 +298,6 @@ function BossEntry({ step }: { step: BossStep }) {
                         {step.optionalSlots} optional), {step.optional.length}{' '}
                         distinct optional Pokémon.
                     </div>
-                    {step.slotExpectations.length > 0 && (
-                        <div>
-                            Optional slots (expected answer score of each):
-                            <ul className={stageList}>
-                                {step.slotExpectations.map((slot, index) => (
-                                    <li key={`${slot.locationName}:${index}`}>
-                                        {slot.locationName}:{' '}
-                                        {formatNumber(slot.expected)}
-                                        <span className={muted}>
-                                            {' '}
-                                            ({slot.species} possible, best
-                                            species {formatNumber(slot.best)})
-                                        </span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
                 </div>
             </details>
             <details className={disclosure}>
@@ -469,8 +472,6 @@ function CandidateEntry({ candidate }: { candidate: BossCandidate }) {
                     <strong>{form?.name ?? candidate.name}</strong>
                     {types && ` (${types})`}
                     {candidate.guaranteed ? ' guaranteed' : ''}
-                    {candidate.value > candidate.answer &&
-                        `, adds ${formatNumber(candidate.value)} (guaranteed wall)`}
                     {candidate.unusableReason &&
                         `: ${candidate.unusableReason}`}
                 </span>

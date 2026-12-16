@@ -43,17 +43,20 @@ import type {
  *   holds: 1.25 when it hits at least twice as hard, 1 when at least as hard,
  *   0.5 when it loses the trade. When it does not hold: 0.5 when it still
  *   hits at least as hard (a trade that costs a Pokémon), otherwise 0.
- * - Coverage is the weighted average matchup score, and the answer value is
- *   min(1, 2 x coverage), scaled down for a Pokémon whose base stat total is
- *   below the boss team's weighted average (BASE_STAT_SCALE).
- * - Required answers = ceil(total weight / 2).
+ * - A candidate's answer to a boss Pokémon is its matchup score, scaled down
+ *   when its base stat total is below the boss team's weighted average
+ *   (BASE_STAT_SCALE). Answers to each boss Pokémon add up over the
+ *   candidates.
+ * - Each boss Pokémon counts as covered, up to its weight, once it has
+ *   1 / SURVIVAL_CHANCE^k answers, k being the boss fights before this one:
+ *   enough to expect one still alive. The score is the covered weight, and
+ *   OK needs ceil(total weight / 2).
  * - A Pokémon that counts double (Tera ace, Starmobile, Titan) and that no
  *   available candidate holds against makes the fight Hard, or at best Tricky
  *   when some candidate trades with it.
- * - An optional slot rolls one species, so it adds the chance-weighted average
- *   answer value of its pool. The score is those expectations plus the
- *   guaranteed catches. With the dupes clause each evolution family counts
- *   once: a family a guaranteed slot catches adds nothing in an optional slot,
+ * - A guaranteed catch adds its answers in full. An optional slot rolls one
+ *   species, so each species adds its answers times its chance. With the
+ *   dupes clause each evolution family counts once: a family a guaranteed slot catches adds nothing in an optional slot,
  *   and one an earlier optional slot may have caught counts by the chance it
  *   is still free, the rest of its chance going to the pool's other species.
  */
@@ -107,6 +110,7 @@ export function calculateMonoPlan(
         guaranteedSpecies: [],
     };
     const steps: PlanStep[] = [];
+    let bossesBefore = 0;
     const rawMilestones = new Map<string, RawMilestone>();
 
     for (const item of PROGRESSION_ITEMS) {
@@ -128,7 +132,14 @@ export function calculateMonoPlan(
         ) {
             continue;
         }
-        const bossStep = scoreBoss(context, state, item.key, config);
+        const bossStep = scoreBoss(
+            context,
+            state,
+            item.key,
+            config,
+            bossesBefore,
+        );
+        bossesBefore += 1;
         steps.push(bossStep);
         if (MILESTONE_KEYS.has(item.key)) {
             const entries = snapshotTeam(context, state, {

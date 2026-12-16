@@ -148,26 +148,22 @@ export interface BossCandidate {
     wallCoverage: number;
     /** Base stat total of the fielded form, 0 when unknown. */
     baseStats: number;
-    /** 1, 0.6 or 0.3 by base stats against the boss team's average. */
+    /** Up to 1, by base stats against the boss team's average. */
     baseStatFactor: number;
-    /** min(1, 2 x coverage) x baseStatFactor. */
+    /** coverage x baseStatFactor, to rank and group candidates. */
     answer: number;
-    /** What it adds to the score; a guaranteed wall counts double. */
-    value: number;
     matchups: BossMatchupTrace[];
 }
 
-export interface SlotExpectation {
-    locationName: string;
-    /** Number of species the slot can roll. */
-    species: number;
-    /**
-     * Sum of chance x answer value over the pool, with each evolution family
-     * counted once under the dupes clause (see `scoreBoss`).
-     */
-    expected: number;
-    /** Answer value of the best species in the pool. */
-    best: number;
+export interface OpponentCoverage {
+    name: string;
+    weight: number;
+    /** Sum of the guaranteed catches' answers to it. */
+    guaranteedAnswers: number;
+    /** Sum of the optional species' answers to it, times their chances. */
+    optionalAnswers: number;
+    /** Share of its weight covered, up to 1. */
+    covered: number;
 }
 
 export type DifficultyLevel = 'ok' | 'orange' | 'red';
@@ -199,10 +195,11 @@ export interface BossStep {
     guaranteed: BossCandidate[];
     optional: BossCandidate[];
     /** What each optional slot is expected to add, in progression order. */
-    slotExpectations: SlotExpectation[];
-    /** Sum of the slot expectations. */
-    optionalExpected: number;
-    guaranteedSum: number;
+    /** Boss fights in the plan before this one. */
+    bossesBefore: number;
+    /** Answers each boss Pokémon needs to be fully covered. */
+    answersNeeded: number;
+    opponents: OpponentCoverage[];
     /** Expected optional value + guaranteed value; drives the level. */
     score: number;
     /**

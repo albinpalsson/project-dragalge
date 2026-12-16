@@ -23,16 +23,14 @@ import type {
     CandidateForm,
     DifficultyLevel,
     FightLimits,
+    OpponentCoverage,
     PlanContext,
     PlanState,
     PoolSpecies,
-    SlotExpectation,
 } from './plan-types';
 
 /** A move counts as a threat from this share of the Pokémon's best move. */
 const RELEVANT_POWER_RATIO = 0.6;
-/** A guaranteed Pokémon that resists everything from this share counts double. */
-const GUARANTEED_WALL_SHARE = 0.5;
 /** Matchup score when it holds and hits at least twice as hard as it is hit. */
 const CLEAR_WIN_SCORE = 1.25;
 /** Matchup score when it holds but is hit harder than it hits back. */
@@ -52,6 +50,11 @@ export const BASE_STAT_SCALE = {
     floor: 0.5,
     floorFactor: 0.3,
 } as const;
+/**
+ * The chance that a Pokémon survives one boss fight. To expect one answer
+ * still alive after k earlier boss fights, you need 1 / SURVIVAL_CHANCE^k.
+ */
+export const SURVIVAL_CHANCE = 0.97;
 const EPSILON = 1e-9;
 const LEVEL_ORDER: readonly DifficultyLevel[] = ['ok', 'orange', 'red'];
 
@@ -69,6 +72,7 @@ export function scoreBoss(
     state: PlanState,
     key: string,
     config: BossConfig,
+    bossesBefore: number,
 ): BossStep {
     const battleName = config.nemonaSecondBattle
         ? getNemonaBattleName(context.nemonaStarter, 'Second')
@@ -96,7 +100,7 @@ export function scoreBoss(
 
     const guaranteedSpecies: EvaluatedSpecies[] = [];
     const optionalByName = new Map<string, EvaluatedSpecies>();
-    const slotExpectations: SlotExpectation[] = [];
+    const optionalAnswers = members.map(() => 0);
     // Dupes clause: a family a guaranteed slot catches adds nothing in an
     // optional slot, since exactly one of it is caught either way. A family an
     // earlier optional slot may have caught is banned before the roll, so its
@@ -128,8 +132,7 @@ export function scoreBoss(
         optionalSlots += 1;
         let open = 0;
         let weight = 0;
-        let weighted = 0;
-        let best = 0;
+        const rolls: { candidate: BossCandidate; share: number }[] = [];
         const familyChances = new Map<string, number>();
         for (const species of slot.pool) {
             let evaluated = optionalByName.get(species.name);
@@ -148,8 +151,6 @@ export function scoreBoss(
                 );
                 optionalByName.set(species.name, evaluated);
             }
-            const value = getBestForm(evaluated).value;
-            best = Math.max(best, value);
             let free = 1;
             if (dupesClause) {
                 const family = getFamilyKey(context, species);
@@ -164,19 +165,20 @@ export function scoreBoss(
             }
             open += species.chance;
             weight += species.chance * free;
-            weighted += species.chance * free * value;
+            rolls.push({
+                candidate: getBestForm(evaluated),
+                share: species.chance * free,
+            });
         }
-        const expected = weight > EPSILON ? (open * weighted) / weight : 0;
+        if (weight > EPSILON) {
+            for (const { candidate, share } of rolls) {
+                addAnswers(optionalAnswers, candidate, (open * share) / weight);
+            }
+        }
         // One roll per slot, so families are marked after the whole pool.
         for (const [family, chance] of familyChances) {
             stillFree.set(family, (stillFree.get(family) ?? 1) * (1 - chance));
         }
-        slotExpectations.push({
-            locationName: slot.locationName,
-            species: slot.pool.length,
-            expected,
-            best,
-        });
     }
     // One entry per Pokémon that would actually be fielded, so a species and
     // its own evolution (or two guaranteed catches of one species) do not
@@ -196,15 +198,27 @@ export function scoreBoss(
         guaranteedForms.map(getFormKey),
     );
 
-    const optionalExpected = slotExpectations.reduce(
-        (sum, slot) => sum + slot.expected,
+    const guaranteedAnswers = members.map(() => 0);
+    for (const candidate of guaranteedScored) {
+        addAnswers(guaranteedAnswers, candidate, 1);
+    }
+    // Each opponent Pokémon is covered, up to its weight, once there are
+    // enough answers to it to expect one still alive.
+    const answersNeeded = SURVIVAL_CHANCE ** -bossesBefore;
+    const opponents: OpponentCoverage[] = members.map((member, index) => ({
+        name: member.pokemonName,
+        weight: member.weight,
+        guaranteedAnswers: guaranteedAnswers[index],
+        optionalAnswers: optionalAnswers[index],
+        covered: Math.min(
+            1,
+            (guaranteedAnswers[index] + optionalAnswers[index]) / answersNeeded,
+        ),
+    }));
+    const score = opponents.reduce(
+        (sum, opponent) => sum + opponent.weight * opponent.covered,
         0,
     );
-    const guaranteedSum = guaranteedScored.reduce(
-        (sum, entry) => sum + entry.value,
-        0,
-    );
-    const score = optionalExpected + guaranteedSum;
 
     // A key Pokémon (a Tera ace, Starmobile or Titan, the ones that count
     // double) that nothing available can take hits from makes the fight Hard,
@@ -257,9 +271,9 @@ export function scoreBoss(
         optionalSlots,
         guaranteed: guaranteedForms,
         optional,
-        slotExpectations,
-        optionalExpected,
-        guaranteedSum,
+        bossesBefore,
+        answersNeeded,
+        opponents,
         score,
         // Several boss Pokémon can share a name.
         unanswered: [
@@ -270,6 +284,17 @@ export function scoreBoss(
         ],
         level,
     };
+}
+
+/** Adds a candidate's answer to each opponent Pokémon, times `chance`. */
+function addAnswers(
+    answers: number[],
+    candidate: BossCandidate,
+    chance: number,
+): void {
+    for (const [index, matchup] of candidate.matchups.entries()) {
+        answers[index] += chance * matchup.score * candidate.baseStatFactor;
+    }
 }
 
 /** The dupes clause bans by species name, so a family is its first stage's. */
@@ -701,9 +726,6 @@ function evaluateCandidate(
         const wallCoverage = walled / totalWeight;
         const baseStats = context.data.baseStatTotals[form.name] ?? 0;
         const baseStatFactor = getBaseStatFactor(baseStats, team.baseStats);
-        const answer = Math.min(1, 2 * coverage) * baseStatFactor;
-        const isWall =
-            guaranteed && wallCoverage >= GUARANTEED_WALL_SHARE - EPSILON;
         return {
             ...base,
             form,
@@ -711,8 +733,7 @@ function evaluateCandidate(
             wallCoverage,
             baseStats,
             baseStatFactor,
-            answer,
-            value: isWall ? answer * 2 : answer,
+            answer: coverage * baseStatFactor,
             matchups,
         };
     };
@@ -739,7 +760,6 @@ function evaluateCandidate(
                 baseStats: 0,
                 baseStatFactor: 1,
                 answer: 0,
-                value: 0,
                 matchups: [],
             },
             variants: [],
@@ -755,7 +775,7 @@ function getForms(species: EvaluatedSpecies): BossCandidate[] {
 /** The entry that scores highest, the plain one winning ties. */
 function getBestForm(species: EvaluatedSpecies): BossCandidate {
     return getForms(species).reduce((best, candidate) =>
-        candidate.value > best.value + EPSILON ? candidate : best,
+        candidate.answer > best.answer + EPSILON ? candidate : best,
     );
 }
 
