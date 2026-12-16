@@ -10,6 +10,9 @@ module.exports = configure({
     target: 'es2020',
     cacheDir: '.cache',
     inlineAssets: ['.avif'],
+    // Merge lazy chunks under 64 KiB, so a page needs one or two files.
+    // minChunkBytes keeps its 8 KiB default, which caps what merging adds to main.
+    mergeChunkBytes: 64 * 1024,
     env: {
         GA4_MEASUREMENT_ID: process.env.GA4_MEASUREMENT_ID,
         APP_VERSION: process.env.APP_VERSION,
