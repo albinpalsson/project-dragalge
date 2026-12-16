@@ -29,15 +29,6 @@ import type {
     PoolSpecies,
 } from './plan-types';
 
-/** Matchup score when it holds and hits at least twice as hard as it is hit. */
-const CLEAR_WIN_SCORE = 1.25;
-/** Matchup score when it holds but is hit harder than it hits back. */
-const LOSING_TRADE_SCORE = 0.5;
-/**
- * Matchup score when it is hit super effectively but hits back at least as
- * hard: expect to lose a Pokémon to win it.
- */
-const SACRIFICE_TRADE_SCORE = 0.5;
 /**
  * Answer score factor by base stat total compared with the boss team's
  * weighted average: 1 from `full` up, falling evenly to `floorFactor` at
@@ -103,7 +94,7 @@ export function scoreBoss(
 
     const guaranteedSpecies: EvaluatedSpecies[] = [];
     const optionalByName = new Map<string, EvaluatedSpecies>();
-    const optionalAnswers = members.map(() => 0);
+    const optionalAnswers = newAnswers(members.length);
     // Dupes clause: a family a guaranteed slot catches adds nothing in an
     // optional slot, since exactly one of it is caught either way. A family an
     // earlier optional slot may have caught is banned before the roll, so its
@@ -201,51 +192,52 @@ export function scoreBoss(
         guaranteedForms.map(getFormKey),
     );
 
-    const guaranteedAnswers = members.map(() => 0);
+    const guaranteedAnswers = newAnswers(members.length);
     for (const candidate of guaranteedScored) {
         addAnswers(guaranteedAnswers, candidate, 1);
     }
     // Each opponent Pokémon is covered, up to its weight, once there are
-    // enough answers to it to expect one still alive.
+    // enough answers to it to expect one still alive, but never better than
+    // its best answer: weak answers do not add up to a good one.
     const answersNeeded = SURVIVAL_CHANCE ** -bossesBefore;
-    const opponents: OpponentCoverage[] = members.map((member, index) => ({
-        name: member.pokemonName,
-        weight: member.weight,
-        guaranteedAnswers: guaranteedAnswers[index],
-        optionalAnswers: optionalAnswers[index],
-        covered: Math.min(
-            1,
-            (guaranteedAnswers[index] + optionalAnswers[index]) / answersNeeded,
-        ),
-    }));
+    const opponents: OpponentCoverage[] = members.map((member, index) => {
+        const bestAnswer = Math.max(
+            guaranteedAnswers.best[index],
+            optionalAnswers.best[index],
+        );
+        const sum = guaranteedAnswers.sum[index] + optionalAnswers.sum[index];
+        return {
+            name: member.pokemonName,
+            weight: member.weight,
+            guaranteedAnswers: guaranteedAnswers.sum[index],
+            optionalAnswers: optionalAnswers.sum[index],
+            bestAnswer,
+            covered: Math.min(bestAnswer, sum / answersNeeded),
+        };
+    });
     const score = opponents.reduce(
         (sum, opponent) => sum + opponent.weight * opponent.covered,
         0,
     );
 
     // A key Pokémon (a Tera ace, Starmobile or Titan, the ones that count
-    // double) that nothing available can take hits from makes the fight Hard,
-    // however well the rest of the team is covered. If something can at least
-    // trade hits with it, expect a sacrifice: Tricky at best.
+    // double) that nothing available can take hits from or trade hits with
+    // makes the fight Hard, however well the rest of the team is covered.
     const candidates = [...guaranteedForms, ...optional];
-    const keyMembers = members
-        .map((member, index) => ({ member, index }))
-        .filter(
-            ({ member, index }) =>
-                member.weight > 1 &&
-                !candidates.some(
-                    (candidate) => candidate.matchups[index]?.holds,
-                ),
-        );
-    const isTraded = (index: number) =>
-        candidates.some((candidate) => candidate.matchups[index]?.trades);
-    const unanswered = keyMembers.filter(({ index }) => !isTraded(index));
-    const tradedOnly = keyMembers.filter(({ index }) => isTraded(index));
+    const unanswered = members.filter(
+        (member, index) =>
+            member.weight > 1 &&
+            !candidates.some(
+                (candidate) =>
+                    candidate.matchups[index]?.holds ||
+                    candidate.matchups[index]?.trades,
+            ),
+    );
 
     let level: DifficultyLevel = 'ok';
     if (score <= orangeAt + EPSILON || unanswered.length > 0) {
         level = 'red';
-    } else if (score <= required + EPSILON || tradedOnly.length > 0) {
+    } else if (score <= required + EPSILON) {
         level = 'orange';
     }
     if (
@@ -280,23 +272,37 @@ export function scoreBoss(
         score,
         // Several boss Pokémon can share a name.
         unanswered: [
-            ...new Set(unanswered.map(({ member }) => member.pokemonName)),
-        ],
-        tradedOnly: [
-            ...new Set(tradedOnly.map(({ member }) => member.pokemonName)),
+            ...new Set(unanswered.map((member) => member.pokemonName)),
         ],
         level,
     };
 }
 
+/** Answers to each opponent Pokémon. */
+interface Answers {
+    /** Matchup score x base stat factor x chance, summed over candidates. */
+    sum: number[];
+    /** The best matchup score x base stat factor, whatever its chance. */
+    best: number[];
+}
+
+function newAnswers(count: number): Answers {
+    return { sum: Array(count).fill(0), best: Array(count).fill(0) };
+}
+
 /** Adds a candidate's answer to each opponent Pokémon, times `chance`. */
 function addAnswers(
-    answers: number[],
+    answers: Answers,
     candidate: BossCandidate,
     chance: number,
 ): void {
+    if (chance <= EPSILON) {
+        return;
+    }
     for (const [index, matchup] of candidate.matchups.entries()) {
-        answers[index] += chance * matchup.score * candidate.baseStatFactor;
+        const answer = matchup.score * candidate.baseStatFactor;
+        answers.sum[index] += chance * answer;
+        answers.best[index] = Math.max(answers.best[index], answer);
     }
 }
 
@@ -813,24 +819,14 @@ function getMatchup(
         }
     }
 
-    // Compare the hits it deals with the hits it takes. One that cannot take
-    // the hits only counts when it hits back at least as hard.
+    // Half for taking its hits, half for hitting back at least as hard.
     const holds = worstMultiplier <= 1 + EPSILON;
-    const trades = !holds && bestHitMultiplier >= worstMultiplier;
-    let score = 0;
-    if (trades) {
-        score = SACRIFICE_TRADE_SCORE;
-    } else if (holds && bestHitMultiplier >= 2 * worstMultiplier) {
-        score = CLEAR_WIN_SCORE;
-    } else if (holds && bestHitMultiplier >= worstMultiplier) {
-        score = 1;
-    } else if (holds) {
-        score = LOSING_TRADE_SCORE;
-    }
+    const hitsAsHard = bestHitMultiplier >= worstMultiplier - EPSILON;
+    const score = (holds ? 0.5 : 0) + (hitsAsHard ? 0.5 : 0);
     return {
         member: member.pokemonName,
         holds,
-        trades,
+        trades: !holds && hitsAsHard,
         walls: worstMultiplier < 1 - EPSILON,
         worstMove,
         worstMultiplier,

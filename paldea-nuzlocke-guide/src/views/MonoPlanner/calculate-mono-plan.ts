@@ -40,22 +40,20 @@ import type {
  *   candidate "holds" when that is at most 1x. It is assumed to have a solid
  *   move of each of its own types, and its best hit is compared with the
  *   worst hit it takes (the boss Pokémon's Tera type defends for a Tera ace).
- *   When it
- *   holds: 1.25 when it hits at least twice as hard, 1 when at least as hard,
- *   0.5 when it loses the trade. When it does not hold: 0.5 when it still
- *   hits at least as hard (a trade that costs a Pokémon), otherwise 0.
+ *   The matchup score is 0.5 when it holds plus 0.5 when it hits at least as
+ *   hard.
  * - A candidate's answer to a boss Pokémon is its matchup score, scaled down
  *   when its base stat total is below the boss team's weighted average
  *   (BASE_STAT_SCALE). Answers to each boss Pokémon add up over the
  *   candidates.
  * - Each boss Pokémon counts as covered, up to its weight, once it has
  *   1 / SURVIVAL_CHANCE^k answers, k being the boss fights before this one:
- *   enough to expect one still alive. The score is the covered weight. OK
- *   needs more than RATING_SHARES.ok of the total weight, Tricky more than
- *   RATING_SHARES.tricky.
+ *   enough to expect one still alive. It is never covered better than its
+ *   best single answer, so weak answers do not add up to a good one. The
+ *   score is the covered weight. OK needs more than RATING_SHARES.ok of the
+ *   total weight, Tricky more than RATING_SHARES.tricky.
  * - A Pokémon that counts double (Tera ace, Starmobile, Titan) and that no
- *   available candidate holds against makes the fight Hard, or at best Tricky
- *   when some candidate trades with it.
+ *   available candidate holds against or trades with makes the fight Hard.
  * - A guaranteed catch adds its answers in full. An optional slot rolls one
  *   species, so each species adds its answers times its chance. With the
  *   dupes clause each evolution family counts once: a family a guaranteed

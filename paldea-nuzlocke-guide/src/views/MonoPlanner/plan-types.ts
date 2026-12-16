@@ -112,11 +112,7 @@ export interface BossMatchupTrace {
     /** The candidate's own type that hits the boss Pokémon hardest. */
     bestHitType: string;
     bestHitMultiplier: number;
-    /**
-     * How the trade of hits goes: 0.5 when it loses, 1 when even, 1.25 when it
-     * hits at least twice as hard. When it does not hold: 0.5 when it trades,
-     * otherwise 0.
-     */
+    /** 0.5 when it holds plus 0.5 when it hits back at least as hard. */
     score: number;
 }
 
@@ -159,7 +155,9 @@ export interface OpponentCoverage {
     guaranteedAnswers: number;
     /** Sum of the optional species' answers to it, times their chances. */
     optionalAnswers: number;
-    /** Share of its weight covered, up to 1. */
+    /** The best single answer to it, whatever its chance. */
+    bestAnswer: number;
+    /** Share of its weight covered, up to its best answer. */
     covered: number;
 }
 
@@ -203,11 +201,10 @@ export interface BossStep {
     score: number;
     /**
      * Pokémon that count double (Tera ace, Starmobile, Titan) and that no
-     * available candidate holds against. Any of them makes the fight Hard.
+     * available candidate holds against or trades with. Any of them makes the
+     * fight Hard.
      */
     unanswered: string[];
-    /** Key boss Pokémon nothing holds against, but something trades with. */
-    tradedOnly: string[];
     level: DifficultyLevel;
 }
 

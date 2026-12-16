@@ -219,13 +219,6 @@ function BossEntry({ step }: { step: BossStep }) {
                     {step.unanswered.join(', ')}.
                 </div>
             )}
-            {step.tradedOnly.length > 0 && (
-                <div>
-                    Nothing can take hits from {step.tradedOnly.join(', ')}{' '}
-                    without being hit super effectively, but some Pokémon hit
-                    back as hard: expect to lose one.
-                </div>
-            )}
             <details className={disclosure}>
                 <summary>How the score is calculated</summary>
                 <div className={details}>
@@ -253,15 +246,19 @@ function BossEntry({ step }: { step: BossStep }) {
                         weight, with {formatNumber(step.answersNeeded)} answers
                         to it: {step.bossesBefore} boss fights come before this
                         one, and each Pokémon survives a boss fight{' '}
-                        {Math.round(SURVIVAL_CHANCE * 100)}% of the time. An
-                        answer is a Pokémon's matchup score against it times its
-                        base stat factor. A guaranteed catch counts in full, an
-                        optional encounter by its chance. With the dupes clause,
-                        each evolution family counts once: a family a guaranteed
-                        slot catches adds nothing in an optional slot, and one
-                        an earlier slot may have caught counts by the chance it
-                        is still free, the rest of its chance going to the
-                        pool's other species.
+                        {Math.round(SURVIVAL_CHANCE * 100)}% of the time, but
+                        never better than its best answer, so weak answers do
+                        not add up to a good one. An answer is a Pokémon's
+                        matchup score against it times its base stat factor. The
+                        matchup score is 0.5 for taking its hits (none hits
+                        harder than neutral) plus 0.5 for hitting back at least
+                        as hard. A guaranteed catch counts in full, an optional
+                        encounter by its chance. With the dupes clause, each
+                        evolution family counts once: a family a guaranteed slot
+                        catches adds nothing in an optional slot, and one an
+                        earlier slot may have caught counts by the chance it is
+                        still free, the rest of its chance going to the pool's
+                        other species.
                         <ul className={stageList}>
                             {step.opponents.map((opponent, index) => (
                                 <li key={`${opponent.name}:${index}`}>
@@ -274,7 +271,8 @@ function BossEntry({ step }: { step: BossStep }) {
                                     {formatNumber(opponent.guaranteedAnswers)}{' '}
                                     guaranteed,{' '}
                                     {formatNumber(opponent.optionalAnswers)}{' '}
-                                    optional), covered{' '}
+                                    optional), best answer{' '}
+                                    {formatNumber(opponent.bestAnswer)}, covered{' '}
                                     {Math.round(opponent.covered * 100)}%
                                 </li>
                             ))}
@@ -449,7 +447,7 @@ function CandidateEntry({ candidate }: { candidate: BossCandidate }) {
         (matchup) => !matchup.holds && !matchup.trades,
         (matchup) => `${matchup.member} (${describeWorstHit(matchup)})`,
     );
-    const wins = describe((matchup) => matchup.score > 1, describeTrade);
+    const wins = describe((matchup) => matchup.score >= 1, describeTrade);
     const losses = describe(
         (matchup) => matchup.holds && matchup.score < 1,
         describeTrade,
@@ -490,10 +488,16 @@ function CandidateEntry({ candidate }: { candidate: BossCandidate }) {
                 )}
                 <div>At {candidate.locations.join(', ')}</div>
                 {wins.length > 0 && (
-                    <div>Wins the trade against {wins.join(', ')}</div>
+                    <div>
+                        Takes its hits and hits back as hard against{' '}
+                        {wins.join(', ')}
+                    </div>
                 )}
                 {losses.length > 0 && (
-                    <div>Loses the trade against {losses.join(', ')}</div>
+                    <div>
+                        Takes its hits but hits back less hard against{' '}
+                        {losses.join(', ')}
+                    </div>
                 )}
                 {sacrifices.length > 0 && (
                     <div>
