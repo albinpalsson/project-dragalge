@@ -798,8 +798,9 @@ function getMatchup(
         }
     }
 
-    // Half for taking its hits, half for hitting back at least as hard.
-    const holds = worstMultiplier <= 1 + EPSILON;
+    // Half for taking its hits (none hits x2 or harder), half for hitting
+    // back at least as hard.
+    const holds = worstMultiplier < 2 - EPSILON;
     const hitsAsHard = bestHitMultiplier >= worstMultiplier - EPSILON;
     const score = (holds ? 0.5 : 0) + (hitsAsHard ? 0.5 : 0);
     return {

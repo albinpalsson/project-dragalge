@@ -101,6 +101,7 @@ export interface BossMemberTrace {
 
 export interface BossMatchupTrace {
     member: string;
+    /** Nothing hits it x2 or harder. */
     holds: boolean;
     /** Hit super effectively, but hits back at least as hard. */
     trades: boolean;

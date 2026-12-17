@@ -244,14 +244,14 @@ function BossEntry({ step }: { step: BossStep }) {
                         answers do not add up to a good one. An answer is a
                         Pokémon's matchup score against it times its base stat
                         factor. The matchup score is 0.5 for taking its hits
-                        (none hits harder than neutral) plus 0.5 for hitting
-                        back at least as hard. A guaranteed catch counts in
-                        full, an optional encounter by its chance. With the
-                        dupes clause, each evolution family counts once: a
-                        family a guaranteed slot catches adds nothing in an
-                        optional slot, and one an earlier slot may have caught
-                        counts by the chance it is still free, the rest of its
-                        chance going to the pool's other species.
+                        (nothing hits it x2 or harder) plus 0.5 for hitting back
+                        at least as hard. A guaranteed catch counts in full, an
+                        optional encounter by its chance. With the dupes clause,
+                        each evolution family counts once: a family a guaranteed
+                        slot catches adds nothing in an optional slot, and one
+                        an earlier slot may have caught counts by the chance it
+                        is still free, the rest of its chance going to the
+                        pool's other species.
                         <ul className={stageList}>
                             {step.opponents.map((opponent, index) => (
                                 <li key={`${opponent.name}:${index}`}>

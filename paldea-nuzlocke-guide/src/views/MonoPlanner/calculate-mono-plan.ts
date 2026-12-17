@@ -38,9 +38,12 @@ import type {
  *   hardest move on it (power x STAB, the ace's Tera type included, x type
  *   effectiveness), compared with its best move hitting neutrally with
  *   plain x1.5 STAB, so a Tera boost to x2 STAB counts as extra damage. The
- *   candidate "holds" when that is at most 1x. It is assumed to have a solid
- *   move of each of its own types, and its best hit is compared with the
- *   worst hit it takes (the boss Pokémon's Tera type defends for a Tera ace).
+ *   candidate "holds" when that is below 2x: nothing hits it super
+ *   effectively, though a Tera boost or coverage move may hit harder than
+ *   neutral, which still counts against its own hits. It is assumed to have
+ *   a solid move of each of its own types, and its best hit is compared with
+ *   the worst hit it takes (the boss Pokémon's Tera type defends for a Tera
+ *   ace).
  *   The matchup score is 0.5 when it holds plus 0.5 when it hits at least as
  *   hard.
  * - A candidate's answer to a boss Pokémon is its matchup score, scaled down
