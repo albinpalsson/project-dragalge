@@ -125,8 +125,7 @@ body {
 
 /*
  * Shared by AppHeader and the static shell in index.html, which paints before
- * the bundle runs. Must not gain transform/filter: it would become the
- * containing block for the fixed modals portaled into the header slot.
+ * the bundle runs. Modals portal to the body so their overlay covers it.
  */
 .app-header {
     position: sticky;

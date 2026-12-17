@@ -1,5 +1,6 @@
 import { css, cx } from '@project-dragalge/css-in-js';
 import { type ReactNode, useEffect, useId } from 'react';
+import { createPortal } from 'react-dom';
 
 interface ModalProps {
     title?: string;
@@ -59,7 +60,7 @@ export function Modal({
         }
     };
 
-    return (
+    return createPortal(
         // biome-ignore lint/a11y/noStaticElementInteractions: Only the default mode enables overlay interaction.
         <div
             className={overlay}
@@ -106,7 +107,8 @@ export function Modal({
                 </div>
                 {children}
             </div>
-        </div>
+        </div>,
+        document.body,
     );
 }
 
