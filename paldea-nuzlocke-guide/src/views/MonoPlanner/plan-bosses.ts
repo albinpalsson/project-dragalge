@@ -371,6 +371,9 @@ function mergeByForm(
     return [...byForm.values()];
 }
 
+/** STAB without a Tera boost. */
+const PLAIN_STAB = 1.5;
+
 function getStab(
     moveType: string,
     types: ReadonlySet<string>,
@@ -379,9 +382,9 @@ function getStab(
     if (teraType && moveType === teraType) {
         // A Tera type gives x1.5, or x2 when it is also an original type (the
         // game's cap, not 1.5 x 1.5). Original types keep their x1.5 below.
-        return types.has(teraType) ? 2 : 1.5;
+        return types.has(teraType) ? 2 : PLAIN_STAB;
     }
-    return types.has(moveType) ? 1.5 : 1;
+    return types.has(moveType) ? PLAIN_STAB : 1;
 }
 
 function buildBossMembers(
@@ -750,10 +753,14 @@ function getMatchup(
     member: BossMemberTrace,
 ): BossMatchupTrace {
     // Its hardest hit on the candidate, compared with its best move hitting
-    // neutrally: a weak move that is super effective can still be the worst.
+    // neutrally with plain STAB, as the candidate's own hits are: a weak move
+    // that is super effective can still be the worst, and a Tera boost to x2
+    // STAB hits harder than neutral.
     const bestPower = Math.max(
         0,
-        ...member.attacks.map((attack) => attack.effectivePower),
+        ...member.attacks.map(
+            (attack) => attack.power * Math.min(attack.stab, PLAIN_STAB),
+        ),
     );
     let worstMove = '';
     let worstMultiplier = bestPower > 0 ? 0 : 1;

@@ -296,7 +296,8 @@ function BossEntry({ step }: { step: BossStep }) {
                 <div className={muted}>
                     A Pokémon's hit on yours is its hardest move on it (power x
                     STAB x type effectiveness), compared with its best move
-                    hitting neutrally.
+                    hitting neutrally with plain x1.5 STAB, so a Tera boost to
+                    x2 STAB counts as extra damage.
                 </div>
                 <ul className={speciesList}>
                     {step.members.map((member) => (
