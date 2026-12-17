@@ -33,7 +33,8 @@ export interface BossConfig {
     /**
      * The Starmobile's base stat total. The game sets its stats directly, with
      * no IVs, EVs or Nature, so this is what its stats at its level work out
-     * to (stats from Bulbapedia's Starmobile page).
+     * to (stats from Bulbapedia's Starmobile page), with Speed counted up to
+     * 150: it outspeeds everything either way.
      */
     starmobileBaseStats?: number;
     /**
@@ -110,7 +111,7 @@ export const BOSS_CONFIGS: Readonly<Record<string, BossConfig>> = {
         battleName: 'Giacomo (Dark Star)',
         group: 'teamStar',
         starType: 'dark',
-        starmobileBaseStats: 975,
+        starmobileBaseStats: 815,
     },
     'iono-electric-gym': {
         label: 'Iono (Electric Gym)',
@@ -123,7 +124,7 @@ export const BOSS_CONFIGS: Readonly<Record<string, BossConfig>> = {
         battleName: 'Mela (Fire Star)',
         group: 'teamStar',
         starType: 'fire',
-        starmobileBaseStats: 885,
+        starmobileBaseStats: 798,
     },
     'orthworm-lurking-steel-titan': {
         label: 'Orthworm (Lurking Steel Titan)',
@@ -142,7 +143,7 @@ export const BOSS_CONFIGS: Readonly<Record<string, BossConfig>> = {
         battleName: 'Atticus (Poison Star)',
         group: 'teamStar',
         starType: 'poison',
-        starmobileBaseStats: 898,
+        starmobileBaseStats: 853,
     },
     'larry-normal-gym': {
         label: 'Larry (Normal Gym)',
