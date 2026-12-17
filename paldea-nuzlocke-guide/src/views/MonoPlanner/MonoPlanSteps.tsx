@@ -167,7 +167,7 @@ function BossEntry({ step }: { step: BossStep }) {
     const goodAnswerAt = 0.5;
     const groups = [
         {
-            label: 'Good answer (answer score 0.5 or more over the team)',
+            label: 'Good answer (answer score 0.5 or more)',
             short: 'good',
             items: candidates.filter(
                 (candidate) => candidate.answer >= goodAnswerAt,
@@ -234,53 +234,45 @@ function BossEntry({ step }: { step: BossStep }) {
                             )
                             .join(', ')}
                     </div>
-                    <div>
+                    <div className={muted}>
                         Each opponent Pokémon counts as covered, up to its
                         weight, with {formatNumber(step.answersNeeded)} answers
                         to it: {step.bossesBefore} boss fights come before this
                         one, and each Pokémon survives a boss fight{' '}
-                        {Math.round(SURVIVAL_CHANCE * 100)}% of the time. It is
-                        never covered better than its best answer, so weak
-                        answers do not add up to a good one. An answer is a
-                        Pokémon's matchup score against it times its base stat
-                        factor. The matchup score is 0.5 for taking its hits (no
-                        move scores 2x or more) plus 0.5 for hitting back at
-                        least as hard (its type hits at least that score). A
-                        guaranteed catch counts in full, an optional encounter
-                        by its chance. With the dupes clause, each evolution
-                        family counts once: a family a guaranteed slot catches
-                        adds nothing in an optional slot, and one an earlier
-                        slot may have caught counts by the chance it is still
-                        free, the rest of its chance going to the pool's other
-                        species.
-                        <ul className={stageList}>
-                            {step.opponents.map((opponent, index) => (
-                                <li key={`${opponent.name}:${index}`}>
-                                    {opponent.name} (weight {opponent.weight}):{' '}
-                                    {formatNumber(
-                                        opponent.guaranteedAnswers +
-                                            opponent.optionalAnswers,
-                                    )}{' '}
-                                    answers (
-                                    {formatNumber(opponent.guaranteedAnswers)}{' '}
-                                    guaranteed,{' '}
-                                    {formatNumber(opponent.optionalAnswers)}{' '}
-                                    optional), best answer{' '}
-                                    {formatNumber(opponent.bestAnswer)}, covered{' '}
-                                    {Math.round(opponent.covered * 100)}%
-                                </li>
-                            ))}
-                        </ul>
+                        {Math.round(SURVIVAL_CHANCE * 100)}% of the time. An
+                        answer is a Pokémon's matchup score against it times its
+                        base stats score. The matchup score is 0.5 for taking
+                        its hits (no move scores 2x or more) plus 0.5 for
+                        hitting back at least as hard (its type hits at least
+                        that score). A guaranteed catch counts in full, an
+                        optional encounter by its chance.
                     </div>
+                    <ul className={stageList}>
+                        {step.opponents.map((opponent, index) => (
+                            <li key={`${opponent.name}:${index}`}>
+                                {opponent.name} (weight {opponent.weight}):{' '}
+                                {formatNumber(
+                                    opponent.guaranteedAnswers +
+                                        opponent.optionalAnswers,
+                                )}{' '}
+                                answers (
+                                {formatNumber(opponent.guaranteedAnswers)}{' '}
+                                guaranteed,{' '}
+                                {formatNumber(opponent.optionalAnswers)}{' '}
+                                optional), best answer{' '}
+                                {formatNumber(opponent.bestAnswer)}, covered{' '}
+                                {Math.round(opponent.covered * 100)}%
+                            </li>
+                        ))}
+                    </ul>
                     {step.teamBaseStats > 0 && (
-                        <div>
+                        <div className={muted}>
                             Boss team base stats average{' '}
                             {Math.round(step.teamBaseStats)} (the ace counts
-                            double). An answer score is multiplied by 1x at{' '}
-                            {Math.round(BASE_STAT_SCALE.full * 100)}% of that or
-                            more, falling evenly to{' '}
-                            {formatNumber(BASE_STAT_SCALE.floorFactor)}x at{' '}
-                            {Math.round(BASE_STAT_SCALE.floor * 100)}% or less.
+                            double). Pokémon with lower base stats score less,
+                            down to {formatNumber(BASE_STAT_SCALE.floorFactor)}x
+                            at {Math.round(BASE_STAT_SCALE.floor * 100)}% of
+                            that.
                         </div>
                     )}
                     <div className={muted}>
@@ -296,9 +288,7 @@ function BossEntry({ step }: { step: BossStep }) {
                 <summary>Opponent team ({step.members.length})</summary>
                 <div className={muted}>
                     A move's score on your Pokémon counts its power, STAB and
-                    type effectiveness: 1x is its strongest move hitting
-                    neutrally, and a Tera boost to x2 STAB scores higher. Your
-                    Pokémon is assumed to hit back with a STAB move.
+                    type effectiveness.
                 </div>
                 <ul className={speciesList}>
                     {step.members.map((member) => (
@@ -472,15 +462,15 @@ function CandidateEntry({ candidate }: { candidate: BossCandidate }) {
                         {evolution &&
                             `Encountered as ${candidate.name}, fielded as ${form.name} (${evolution}). `}
                         {candidate.baseStats > 0 &&
-                            `Base stats ${candidate.baseStats} (${formatNumber(candidate.baseStatFactor)}x). `}
-                        Answer score {formatNumber(candidate.answer)} over the
-                        team.
+                            `Base stats ${candidate.baseStats} (scores ${formatNumber(candidate.baseStatFactor)}x). `}
+                        Answer score {formatNumber(candidate.answer)} (average
+                        against the boss team).
                     </div>
                 )}
                 <div>At {candidate.locations.join(', ')}</div>
                 {wins.length > 0 && (
                     <div>
-                        Takes its hits and hits back as hard against{' '}
+                        Takes its hits and hits back at least as hard against{' '}
                         {wins.join(', ')}
                     </div>
                 )}
@@ -515,7 +505,7 @@ function describeWorstHit(matchup: BossMatchupTrace): string {
             : matchup.worstStab > 1
               ? 'with STAB'
               : 'without STAB';
-    return `its ${matchup.worstMove} hits it ${matchup.worstTypeMultiplier}x ${stab}, scores ${formatNumber(matchup.worstMultiplier)}x`;
+    return `its ${matchup.worstMove} hits it ${matchup.worstTypeMultiplier}x ${stab} scoring ${formatNumber(matchup.worstMultiplier)}x`;
 }
 
 function formatNumber(value: number): string {

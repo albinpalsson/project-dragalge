@@ -262,9 +262,9 @@ export function scoreBoss(
 
 /** Answers to each opponent Pokémon. */
 interface Answers {
-    /** Matchup score x base stat factor x chance, summed over candidates. */
+    /** Matchup score x base stats score x chance, summed over candidates. */
     sum: number[];
-    /** The best matchup score x base stat factor, whatever its chance. */
+    /** The best matchup score x base stats score, whatever its chance. */
     best: number[];
 }
 
