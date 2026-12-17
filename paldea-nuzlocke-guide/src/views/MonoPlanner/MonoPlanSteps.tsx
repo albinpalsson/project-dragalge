@@ -345,6 +345,10 @@ function BossEntry({ step }: { step: BossStep }) {
                     <summary>
                         {group.label}: {group.items.length}
                     </summary>
+                    <div className={muted}>
+                        Lists every Pokémon you might field; with the dupes
+                        clause you get one per family.
+                    </div>
                     <ul className={speciesList}>
                         {group.items.map((candidate) => (
                             <CandidateEntry
