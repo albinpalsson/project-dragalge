@@ -86,13 +86,16 @@ export function DondozoFalseDragonTitan({
                     />
                     <ProgressionDescription>
                         This battle has <strong>three phases</strong>. First,
-                        you will face Dondozo alone at its base strength. After
-                        defeating it, you will face it again with{' '}
-                        <strong>twice as much HP</strong>. Arven will join you
-                        for the second phase with his Greedent. After Dondozo is
-                        defeated, Titan Tatsugiri reappears for the final phase.
-                        Your party is healed and your Tera Orb is restored
-                        before this last phase of the battle.
+                        you face Dondozo alone at its base strength. When it's
+                        defeated it flees, and the next phase starts only once
+                        you chase it down, so{' '}
+                        <strong>you can heal your party in between</strong>. In
+                        the second phase Dondozo has{' '}
+                        <strong>twice as much HP</strong>, and Arven joins you
+                        with his Greedent. Right after Dondozo is defeated,
+                        Titan Tatsugiri appears for the final phase, also with
+                        doubled HP. Your party is healed and your Tera Orb is
+                        restored before this phase starts.
                     </ProgressionDescription>
                     <BossResultControls
                         currentResult={currentResult}
