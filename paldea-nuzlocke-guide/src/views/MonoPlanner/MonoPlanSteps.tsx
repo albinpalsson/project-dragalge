@@ -242,9 +242,10 @@ function BossEntry({ step }: { step: BossStep }) {
                         {Math.round(SURVIVAL_CHANCE * 100)}% of the time. An
                         answer is a Pokémon's matchup score against it times its
                         base stats score. The matchup score is 0.5 for taking
-                        its hits (no move scores 2x or more) plus 0.5 for
-                        hitting back at least as hard (its type hits at least
-                        that score). A guaranteed catch counts in full, an
+                        its hits (no move scores{' '}
+                        {formatMultiplier(2 * PLAIN_STAB)} or more) plus 0.5 for
+                        hitting back at least as hard (its STAB hit scores at
+                        least as much). A guaranteed catch counts in full, an
                         optional encounter by its chance.
                     </div>
                     <ul className={stageList}>
@@ -426,7 +427,7 @@ function CandidateEntry({ candidate }: { candidate: BossCandidate }) {
         describeOne: (matchup: BossMatchupTrace) => string,
     ) => [...new Set(candidate.matchups.filter(isListed).map(describeOne))];
     const describeTrade = (matchup: BossMatchupTrace) =>
-        `${matchup.member} (${matchup.bestHitType} hits it ${matchup.bestHitMultiplier}x; ${describeWorstHit(matchup)})`;
+        `${matchup.member} (${matchup.bestHitType} hits it ${formatMultiplier(matchup.bestHitMultiplier * PLAIN_STAB)} with STAB; ${describeWorstHit(matchup)})`;
     const sacrifices = describe((matchup) => matchup.trades, describeTrade);
     const exposed = describe(
         (matchup) => !matchup.holds && !matchup.trades,
@@ -505,7 +506,17 @@ function describeWorstHit(matchup: BossMatchupTrace): string {
             : matchup.worstStab > 1
               ? 'with STAB'
               : 'without STAB';
-    return `its ${matchup.worstMove} hits it ${matchup.worstTypeMultiplier}x ${stab} scoring ${formatNumber(matchup.worstMultiplier)}x`;
+    // Scores are relative to a neutral STAB hit: scale them to read as
+    // type effectiveness x STAB. Power is all that can set them apart.
+    const hit = formatMultiplier(
+        matchup.worstTypeMultiplier * matchup.worstStab,
+    );
+    const score = formatMultiplier(matchup.worstMultiplier * PLAIN_STAB);
+    return `its ${matchup.worstMove} hits it ${hit} ${stab}${score === hit ? '' : ` scoring ${score}`}`;
+}
+
+function formatMultiplier(value: number): string {
+    return `${Number(value.toFixed(2))}x`;
 }
 
 function formatNumber(value: number): string {
