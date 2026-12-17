@@ -35,7 +35,7 @@ import type {
  * `floor` and below.
  */
 export const BASE_STAT_SCALE = {
-    full: 0.85,
+    full: 1,
     floor: 0.5,
     floorFactor: 0.3,
 } as const;
