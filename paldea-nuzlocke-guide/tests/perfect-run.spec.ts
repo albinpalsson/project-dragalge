@@ -81,6 +81,15 @@ test('Fun preset plays through the available progression', async ({ page }) => {
     await completeBossBattle(page, 'Katy (Gym)');
     await evolveCaughtPokemonInBox(page);
     await completeEncounter(page, 'South Province (A3)');
+    await test.step('inspect an optional strong trainer without changing progress', async () => {
+        const name = 'Strong trainer - Severino the Office Worker';
+        await expandCollapsedSummary(page, name);
+        const trainerCard = cardFor(page, name).first();
+        const skiddo = trainerCard
+            .locator('article')
+            .filter({ hasText: 'Skiddo' });
+        await expect(skiddo).toContainText('Leftovers');
+    });
     await completeBossBattle(page, 'Klawf (Stony Cliff Titan)');
     await completeBossBattle(page, 'Brassius (Gym)');
     await completeEncounter(page, 'South Province (A4)');
@@ -108,15 +117,6 @@ test('Fun preset plays through the available progression', async ({ page }) => {
     });
     await completeBossBattle(page, 'Iono (Gym)');
     await completeEncounter(page, 'Asado Desert');
-    await test.step('inspect an optional strong trainer without changing progress', async () => {
-        const name = 'Strong trainer - Elias the Black Belt';
-        await expandCollapsedSummary(page, name);
-        const trainerCard = cardFor(page, name).first();
-        const heracross = trainerCard
-            .locator('article')
-            .filter({ hasText: 'Heracross' });
-        await expect(heracross).toContainText('Focus Sash');
-    });
     await completeEncounter(page, 'East Paldean Sea');
     await completeEncounter(page, 'East Province (A3)');
     await completeBossBattle(page, 'Mela (Team Star)');

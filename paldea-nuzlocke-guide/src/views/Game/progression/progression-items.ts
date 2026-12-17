@@ -222,13 +222,6 @@ export const PROGRESSION_ITEMS: ProgressionItem[] = [
         countsTowardProgress: () => false,
     },
     {
-        key: 'strong-trainer-nerea',
-        kind: 'boss',
-        isVisible: ({ settings }) => settings.showStrongTrainers,
-        countsTowardProgress: () => false,
-        getBattleName: () => 'Hiker Nerea',
-    },
-    {
         key: 'strong-trainer-sofia',
         kind: 'boss',
         isVisible: ({ settings }) => settings.showStrongTrainers,
@@ -255,13 +248,6 @@ export const PROGRESSION_ITEMS: ProgressionItem[] = [
         kind: 'info',
         isVisible: ({ settings }) => settings.showHelpfulTips,
         countsTowardProgress: () => false,
-    },
-    {
-        key: 'strong-trainer-elias',
-        kind: 'boss',
-        isVisible: ({ settings }) => settings.showStrongTrainers,
-        countsTowardProgress: () => false,
-        getBattleName: () => 'Elias the Black Belt',
     },
     {
         key: 'east-paldean-sea',
@@ -348,13 +334,6 @@ export const PROGRESSION_ITEMS: ProgressionItem[] = [
         key: 'glaseado-mountain',
         kind: 'encounter',
         locationName: 'Glaseado Mountain',
-    },
-    {
-        key: 'strong-trainer-ignacio',
-        kind: 'boss',
-        isVisible: ({ settings }) => settings.showStrongTrainers,
-        countsTowardProgress: () => false,
-        getBattleName: () => 'Ignacio the Scientist',
     },
     {
         key: 'ryme-ghost-gym',

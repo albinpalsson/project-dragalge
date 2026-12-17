@@ -24,13 +24,10 @@ test('strong trainer cards de-emphasize collapsed summaries and show rosters', a
     await expectNextStep(page, 'Starter');
 
     const trainers = [
-        ['Hiker Nerea', 'South Province (A5)', 'Sudowoodo'],
         ['Sofia the Waitress', 'South Province (A5)', 'Indeedee'],
         ['Severino the Office Worker', 'South Province (A3)', 'Jigglypuff'],
         ['Candina the Model', 'West Province (A1)', 'Oinkologne'],
-        ['Elias the Black Belt', 'Asado Desert', 'Breloom'],
         ['Xavier the Student', 'East Province (A1)', 'Kirlia'],
-        ['Ignacio the Scientist', 'Glaseado Mountain', 'Magnezone'],
         ['Angel the Courier', 'South Province (A2)', 'Psyduck'],
     ] as const;
 
@@ -52,37 +49,33 @@ test('strong trainer cards de-emphasize collapsed summaries and show rosters', a
         ).toBeVisible();
     }
 
+    const angel = cardFor(page, 'Strong trainer - Angel the Courier').first();
+    await expect(angel).toContainText(
+        'Angel is found at the crossroads just east of Cortondo',
+    );
     await expect(
-        cardFor(page, 'Strong trainer - Angel the Courier').first(),
-    ).toContainText('Angel is found at the crossroads just east of Cortondo');
-
-    const elias = cardFor(
-        page,
-        'Strong trainer - Elias the Black Belt',
-    ).first();
-    await expect(
-        elias.getByRole('heading', {
-            name: 'Strong trainer - Elias the Black Belt',
+        angel.getByRole('heading', {
+            name: 'Strong trainer - Angel the Courier',
             exact: true,
         }),
     ).toBeVisible();
-    await expect(elias.locator('header img')).toHaveCount(0);
-    await expect(elias).toContainText('Asado Desert');
+    await expect(angel.locator('header img')).toHaveCount(0);
+    await expect(angel).toContainText('South Province (A2)');
 
-    const heracross = elias
+    const mudbray = angel
         .locator('article')
-        .filter({ hasText: 'Heracross' })
+        .filter({ hasText: 'Mudbray' })
         .last();
-    await expect(heracross).toContainText('Swarm or Guts');
-    await expect(heracross).toContainText('Focus Sash');
-    await heracross.getByRole('button', { name: 'Guts', exact: true }).hover();
+    await expect(mudbray).toContainText('Own Tempo or Stamina');
+    await expect(mudbray).toContainText('Oran Berry');
+    await mudbray.getByRole('button', { name: 'Stamina', exact: true }).hover();
     await expect(page.getByRole('tooltip')).toBeVisible();
-    const item = heracross.getByRole('button', {
-        name: 'Focus Sash',
+    const item = mudbray.getByRole('button', {
+        name: 'Oran Berry',
         exact: true,
     });
     await item.hover();
-    await expect(page.getByRole('tooltip')).toContainText('full HP');
+    await expect(page.getByRole('tooltip')).toContainText('restore 10 HP');
 
     await expectNextStep(page, 'Starter');
 
@@ -91,11 +84,11 @@ test('strong trainer cards de-emphasize collapsed summaries and show rosters', a
     await expect(setting).toBeChecked();
     await setting.uncheck();
     await expect(
-        cardFor(page, 'Strong trainer - Elias the Black Belt'),
+        cardFor(page, 'Strong trainer - Angel the Courier'),
     ).toHaveCount(0);
     await setting.check();
     await expect(
-        cardFor(page, 'Strong trainer - Elias the Black Belt'),
+        cardFor(page, 'Strong trainer - Angel the Courier'),
     ).toBeVisible();
     await page.getByRole('button', { name: 'Close dialog' }).click();
 });

@@ -74,9 +74,6 @@ import {
 import { AngelStrongTrainer } from './trainers/AngelStrongTrainer';
 import { ArvenFirstBattle } from './trainers/ArvenFirstBattle';
 import { CandinaStrongTrainer } from './trainers/CandinaStrongTrainer';
-import { EliasStrongTrainer } from './trainers/EliasStrongTrainer';
-import { IgnacioStrongTrainer } from './trainers/IgnacioStrongTrainer';
-import { NereaStrongTrainer } from './trainers/NereaStrongTrainer';
 import { SeverinoStrongTrainer } from './trainers/SeverinoStrongTrainer';
 import { SofiaStrongTrainer } from './trainers/SofiaStrongTrainer';
 import { XavierStrongTrainer } from './trainers/XavierStrongTrainer';
@@ -114,14 +111,12 @@ const PROGRESSION_COMPONENTS: Record<
     'nemona-third-battle': NemonaThirdBattle,
     'south-province-area-five': SouthProvinceAreaFive,
     'south-province-area-five-trainer-tip': SouthProvinceAreaFiveTrainerTip,
-    'strong-trainer-nerea': NereaStrongTrainer,
     'strong-trainer-sofia': SofiaStrongTrainer,
     'east-province-area-two': EastProvinceAreaTwo,
     'strong-trainer-xavier': XavierStrongTrainer,
     'iono-electric-gym': IonoElectricGym,
     'asado-desert': AsadoDesert,
     'asado-desert-trainer-tip': AsadoDesertTrainerTip,
-    'strong-trainer-elias': EliasStrongTrainer,
     'east-paldean-sea': EastPaldeanSea,
     'east-province-area-three': EastProvinceAreaThree,
     'mela-fire-star': MelaFireStar,
@@ -138,7 +133,6 @@ const PROGRESSION_COMPONENTS: Record<
     'larry-normal-gym': LarryNormalGym,
     'nemona-fourth-battle': NemonaFourthBattle,
     'glaseado-mountain': GlaseadoMountain,
-    'strong-trainer-ignacio': IgnacioStrongTrainer,
     'ryme-ghost-gym': RymeGhostGym,
     'mints-tip': MintsTip,
     'alfornada-cavern': AlfornadaCavern,
