@@ -105,8 +105,12 @@ export interface BossMatchupTrace {
     holds: boolean;
     /** Hit super effectively, but hits back at least as hard. */
     trades: boolean;
-    /** Its move that hits the candidate hardest, empty without attacks. */
+    /** Its move that hits the candidate hardest, empty when none hits it. */
     worstMove: string;
+    /** That move's type effectiveness on the candidate. */
+    worstTypeMultiplier: number;
+    /** That move's STAB, as in {@link BossAttackTrace.stab}. */
+    worstStab: number;
     /** That hit, compared with its best move hitting neutrally. */
     worstMultiplier: number;
     /** The candidate's own type that hits the boss Pokémon hardest. */

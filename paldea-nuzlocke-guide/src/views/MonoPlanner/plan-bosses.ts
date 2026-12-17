@@ -372,7 +372,7 @@ function mergeByForm(
 }
 
 /** STAB without a Tera boost. */
-const PLAIN_STAB = 1.5;
+export const PLAIN_STAB = 1.5;
 
 function getStab(
     moveType: string,
@@ -763,20 +763,22 @@ function getMatchup(
         ),
     );
     let worstMove = '';
+    let worstTypeMultiplier = 0;
+    let worstStab = 1;
     let worstMultiplier = bestPower > 0 ? 0 : 1;
     for (const attack of member.attacks) {
-        const multiplier =
-            (attack.effectivePower *
-                getMultiplier(
-                    context,
-                    attack.moveType,
-                    form.primaryType,
-                    form.secondaryType,
-                )) /
-            bestPower;
+        const typeMultiplier = getMultiplier(
+            context,
+            attack.moveType,
+            form.primaryType,
+            form.secondaryType,
+        );
+        const multiplier = (attack.effectivePower * typeMultiplier) / bestPower;
         if (multiplier > worstMultiplier) {
             worstMultiplier = multiplier;
             worstMove = attack.moveName;
+            worstTypeMultiplier = typeMultiplier;
+            worstStab = attack.stab;
         }
     }
     // Assume a solid move of each of the candidate's own types.
@@ -808,6 +810,8 @@ function getMatchup(
         holds,
         trades: !holds && hitsAsHard,
         worstMove,
+        worstTypeMultiplier,
+        worstStab,
         worstMultiplier,
         bestHitType,
         bestHitMultiplier,

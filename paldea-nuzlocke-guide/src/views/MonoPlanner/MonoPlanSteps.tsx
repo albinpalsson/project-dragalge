@@ -1,7 +1,7 @@
 import { css, cx } from '@project-dragalge/css-in-js';
 import { PokemonIcon } from '../../components/PokemonIcon';
 import { TypeBadge } from '../../components/TypeBadge';
-import { BASE_STAT_SCALE, SURVIVAL_CHANCE } from './plan-bosses';
+import { BASE_STAT_SCALE, PLAIN_STAB, SURVIVAL_CHANCE } from './plan-bosses';
 import type {
     BossCandidate,
     BossMatchupTrace,
@@ -243,15 +243,16 @@ function BossEntry({ step }: { step: BossStep }) {
                         never covered better than its best answer, so weak
                         answers do not add up to a good one. An answer is a
                         Pokémon's matchup score against it times its base stat
-                        factor. The matchup score is 0.5 for taking its hits
-                        (nothing hits it x2 or harder) plus 0.5 for hitting back
-                        at least as hard. A guaranteed catch counts in full, an
-                        optional encounter by its chance. With the dupes clause,
-                        each evolution family counts once: a family a guaranteed
-                        slot catches adds nothing in an optional slot, and one
-                        an earlier slot may have caught counts by the chance it
-                        is still free, the rest of its chance going to the
-                        pool's other species.
+                        factor. The matchup score is 0.5 for taking its hits (no
+                        move scores 2x or more) plus 0.5 for hitting back at
+                        least as hard (its type hits at least that score). A
+                        guaranteed catch counts in full, an optional encounter
+                        by its chance. With the dupes clause, each evolution
+                        family counts once: a family a guaranteed slot catches
+                        adds nothing in an optional slot, and one an earlier
+                        slot may have caught counts by the chance it is still
+                        free, the rest of its chance going to the pool's other
+                        species.
                         <ul className={stageList}>
                             {step.opponents.map((opponent, index) => (
                                 <li key={`${opponent.name}:${index}`}>
@@ -294,10 +295,10 @@ function BossEntry({ step }: { step: BossStep }) {
             <details className={disclosure}>
                 <summary>Opponent team ({step.members.length})</summary>
                 <div className={muted}>
-                    A Pokémon's hit on yours is its hardest move on it (power x
-                    STAB x type effectiveness), compared with its best move
-                    hitting neutrally with plain x1.5 STAB, so a Tera boost to
-                    x2 STAB counts as extra damage.
+                    A move's score on your Pokémon counts its power, STAB and
+                    type effectiveness: 1x is its strongest move hitting
+                    neutrally, and a Tera boost to x2 STAB scores higher. Your
+                    Pokémon is assumed to hit back with a STAB move.
                 </div>
                 <ul className={speciesList}>
                     {step.members.map((member) => (
@@ -435,7 +436,7 @@ function CandidateEntry({ candidate }: { candidate: BossCandidate }) {
         describeOne: (matchup: BossMatchupTrace) => string,
     ) => [...new Set(candidate.matchups.filter(isListed).map(describeOne))];
     const describeTrade = (matchup: BossMatchupTrace) =>
-        `${matchup.member} (${matchup.bestHitType} hits it ${matchup.bestHitMultiplier}x, ${describeWorstHit(matchup)})`;
+        `${matchup.member} (${matchup.bestHitType} hits it ${matchup.bestHitMultiplier}x; ${describeWorstHit(matchup)})`;
     const sacrifices = describe((matchup) => matchup.trades, describeTrade);
     const exposed = describe(
         (matchup) => !matchup.holds && !matchup.trades,
@@ -503,9 +504,18 @@ function CandidateEntry({ candidate }: { candidate: BossCandidate }) {
 }
 
 function describeWorstHit(matchup: BossMatchupTrace): string {
-    return matchup.worstMove
-        ? `its ${matchup.worstMove} hits ${formatNumber(matchup.worstMultiplier)}x`
-        : 'no attacking moves';
+    if (!matchup.worstMove) {
+        return matchup.worstMultiplier > 0
+            ? 'no attacking moves'
+            : 'none of its moves hit it';
+    }
+    const stab =
+        matchup.worstStab > PLAIN_STAB
+            ? 'with Tera STAB'
+            : matchup.worstStab > 1
+              ? 'with STAB'
+              : 'without STAB';
+    return `its ${matchup.worstMove} hits it ${matchup.worstTypeMultiplier}x ${stab}, scores ${formatNumber(matchup.worstMultiplier)}x`;
 }
 
 function formatNumber(value: number): string {
