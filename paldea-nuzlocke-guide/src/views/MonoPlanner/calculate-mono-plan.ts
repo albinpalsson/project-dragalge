@@ -1,6 +1,6 @@
 import { STARTER_LOCATION_NAME } from '../../db/game-db/queries';
 import { getEncounterGroupKey } from '../../pokemon-species';
-import { getMonoRunEligibleNames } from '../../utils/mono-run';
+import { getMonoRunBans } from '../../utils/mono-run';
 import { STARTER_NAMES } from '../../utils/starter-choices';
 import { PROGRESSION_ITEMS } from '../Game/progression/progression-items';
 import { BOSS_CONFIGS, EASIEST_STARTER_BY_MONO_TYPE } from './boss-config';
@@ -80,8 +80,8 @@ export function calculateMonoPlan(
     inputs: MonoPlanInputs,
     data: MonoPlanData,
 ): MonoPlan {
-    const monoEligible =
-        getMonoRunEligibleNames(
+    const monoBans =
+        getMonoRunBans(
             {
                 monoRunEnabled: true,
                 monoRunType: inputs.monoType,
@@ -90,7 +90,12 @@ export function calculateMonoPlan(
             data.catalog,
             data.evolutionGraph,
             inputs.variant,
-        ) ?? new Set<string>();
+        ) ?? new Map();
+    const monoEligible: ReadonlySet<string> = new Set(
+        data.catalog.pokemon
+            .map((entry) => entry.name)
+            .filter((name) => !monoBans.has(name)),
+    );
     const context: PlanContext = {
         inputs,
         data,

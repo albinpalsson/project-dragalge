@@ -107,20 +107,3 @@ export function getMonoRunBans(
     }
     return bans;
 }
-
-export function getMonoRunEligibleNames(
-    settings: MonoRunSettings,
-    catalog: PokemonTypeCatalog,
-    graph: Pick<EvolutionGraph, 'getNode'>,
-    variant: string,
-): ReadonlySet<string> | undefined {
-    const bans = getMonoRunBans(settings, catalog, graph, variant);
-    if (!bans) {
-        return undefined;
-    }
-    return new Set(
-        catalog.pokemon
-            .map((entry) => entry.name)
-            .filter((name) => !bans.has(name)),
-    );
-}
