@@ -4,6 +4,7 @@ import { AtticusPoisonStar } from './bosses/AtticusPoisonStar';
 import { BombirdierOpenSkyTitan } from './bosses/BombirdierOpenSkyTitan';
 import { BrassiusGrassGym } from './bosses/BrassiusGrassGym';
 import { DondozoFalseDragonTitan } from './bosses/DondozoFalseDragonTitan';
+import { EliteFourIntroInterstitial } from './bosses/EliteFourIntroInterstitial';
 import { EriFightingStar } from './bosses/EriFightingStar';
 import { GeetaTopChampion } from './bosses/GeetaTopChampion';
 import { GiacomoDarkStar } from './bosses/GiacomoDarkStar';
@@ -158,6 +159,7 @@ const PROGRESSION_COMPONENTS: Record<
     'hyper-training-tip': HyperTrainingTip,
     'eri-fighting-star': EriFightingStar,
     'dondozo-false-dragon-titan': DondozoFalseDragonTitan,
+    'elite-four-intro': EliteFourIntroInterstitial,
     'rika-elite-four': RikaEliteFour,
     'poppy-elite-four': PoppyEliteFour,
     'larry-elite-four': LarryEliteFour,

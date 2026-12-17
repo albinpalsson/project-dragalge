@@ -210,6 +210,9 @@ export async function navigateTo(
 export async function expectNextStep(page: Page, stepName: string) {
     const nextStepLabel = page.getByText('→ Next step', { exact: true });
     await expect(nextStepLabel).toHaveCount(1);
+    await expect(
+        nextStepLabel.locator('xpath=following-sibling::*[1]'),
+    ).toContainText(stepName);
 
     const stepItem = page
         .locator('li', { hasText: stepName })

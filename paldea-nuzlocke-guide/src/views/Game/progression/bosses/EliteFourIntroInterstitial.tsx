@@ -8,7 +8,7 @@ const heading = css`
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    margin: var(--space-4) 0 var(--space-2);
+    margin: var(--space-4) 0 0;
     color: var(--color-text-muted);
     font-size: var(--font-size-base);
     font-weight: inherit;

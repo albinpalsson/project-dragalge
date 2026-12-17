@@ -465,6 +465,11 @@ export const PROGRESSION_ITEMS: ProgressionItem[] = [
         getBattleName: () => 'Dondozo (False Dragon Titan)',
     },
     {
+        key: 'elite-four-intro',
+        kind: 'info',
+        countsTowardProgress: () => false,
+    },
+    {
         key: 'rika-elite-four',
         kind: 'boss',
         getBattleName: () => 'Rika (Elite Four)',
