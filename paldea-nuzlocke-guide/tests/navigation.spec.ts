@@ -76,7 +76,7 @@ test('progression windows, Home resume and browser history preserve the run', as
     await expect(showPrevious).toBeVisible();
     // Scroll slightly, then check the revealed steps do not move the card
     // the user was looking at.
-    await page.mouse.wheel(0, 40);
+    await page.evaluate(() => window.scrollBy(0, 40));
     const pinnedCard = await page
         .locator('ol > li:not([hidden])')
         .first()
