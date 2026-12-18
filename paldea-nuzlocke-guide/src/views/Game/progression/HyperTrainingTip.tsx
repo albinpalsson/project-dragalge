@@ -25,10 +25,9 @@ export function HyperTrainingTip() {
     return (
         <ProgressionInfoCard title="Hyper Training">
             <p>
-                The man next to the Pokémon Center in Montenevera asks for
-                Bottle Caps for Hyper Training, and trains Pokémon at level 50
-                or higher. Hyper Training gives a Pokémon perfect IV stats: a
-                Bottle Cap does one stat, and a Gold Bottle Cap does all six.
+                The man next to the Pokémon Center in Montenevera does Hyper
+                Training for Pokémon at level 50 or higher. Give him a Bottle
+                Cap and he raises one of a Pokémon's stats to a perfect IV.
             </p>
             <p>
                 After earning 6 Gym Badges, you can buy Bottle Caps at Delibird
