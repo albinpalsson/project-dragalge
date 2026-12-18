@@ -1,15 +1,18 @@
 import { literal, number, object, parse } from '@project-dragalge/validator';
+import type { ComponentType } from 'react';
 import type { ActiveView } from './router';
+import { SmallChangesNews } from './views/release-news/SmallChangesNews';
 
 export interface ReleaseNews {
     number: number;
+    date: string;
     title: string;
-    // Plain-text paragraphs, shown in order.
-    paragraphs: readonly string[];
+    Body: ComponentType<ReleaseNewsBodyProps>;
+}
+
+export interface ReleaseNewsBodyProps {
     // Opens a view in the app. It acknowledges the news like any dismissal.
-    action?: { label: string; view: ActiveView };
-    // A page outside the app, such as the privacy policy.
-    link?: { label: string; href: string };
+    openView: (view: ActiveView) => void;
 }
 
 // Append increasing positive numbers only when there is news worth announcing.
@@ -19,28 +22,19 @@ export interface ReleaseNews {
 // features available in that build. All pending news is shown in one popup.
 export const RELEASE_NEWS: readonly ReleaseNews[] = [
     {
-        number: 1,
-        title: 'Mono type planner',
-        paragraphs: [
-            'Planning a mono-type run? The new planner estimates how hard a run with each type will be, boss by boss.',
-            'It is experimental and less accurate than the rest of the guide, so treat its ratings as a rough heads-up. You can find it in the menu.',
-        ],
-        action: { label: 'Open the planner', view: { view: 'monoPlanner' } },
-    },
-    {
-        number: 2,
-        title: 'Keep your games in Google Drive',
-        paragraphs: [
-            'You can now keep your games in your own Google Drive instead of this browser, so you can play on any device. Choose where with the "Stored in" setting under Stored games on Home.',
-            'Games live in one place at a time. Switching does not move or delete anything: your games in this browser stay here and come back when you switch back. To move a game, export it and import it in the other place.',
-        ],
-        link: { label: 'Privacy policy', href: '/privacy.html' },
+        number: 3,
+        date: '2026-12-18',
+        title: 'Small fixes and tweaks',
+        Body: SmallChangesNews,
     },
 ];
 
+// Removed news keeps its numbers: new entries must be numbered above this.
+const RETIRED_THROUGH = 2;
+
 export const LATEST_NEWS_NUMBER = RELEASE_NEWS.reduce(
     (latest, news) => Math.max(latest, news.number),
-    0,
+    RETIRED_THROUGH,
 );
 
 export function getPendingReleaseNews(

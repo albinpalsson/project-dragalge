@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 
 const STORAGE_KEY = 'paldea-nuzlocke-guide:release-news';
+const LATEST = 3;
 
 // A browser that has opened the app before, having seen news up to `number`.
 // Only seeds a missing checkpoint, so reloads keep what the page stored.
@@ -32,6 +33,14 @@ async function storedCheckpoint(page: Page) {
     );
 }
 
+async function expectNoNewsAfterReload(page: Page) {
+    await page.reload();
+    await expect(
+        page.getByRole('heading', { name: 'Stored games' }),
+    ).toBeVisible();
+    await expect(newsDialog(page)).toHaveCount(0);
+}
+
 test('a first visit shows no news and starts from the latest', async ({
     page,
 }) => {
@@ -42,76 +51,69 @@ test('a first visit shows no news and starts from the latest', async ({
     await expect(newsDialog(page)).toHaveCount(0);
     expect(await storedCheckpoint(page)).toEqual({
         schemaVersion: 1,
-        acknowledgedThrough: 2,
+        acknowledgedThrough: LATEST,
     });
 });
 
-test('returning browsers see all pending news in one popup until they close it', async ({
+for (const seen of [0, 2]) {
+    test(`returning browsers that saw news up to ${seen} see it until they close it`, async ({
+        page,
+    }) => {
+        await returnHaving(page, seen);
+        await page.goto('/');
+
+        const dialog = newsDialog(page);
+        await expect(
+            dialog.getByRole('heading', {
+                name: '2026-12-18: Small fixes and tweaks',
+            }),
+        ).toBeVisible();
+
+        await dialog.getByRole('button', { name: 'Got it' }).click();
+        await expect(dialog).toHaveCount(0);
+        expect((await storedCheckpoint(page)).acknowledgedThrough).toBe(LATEST);
+
+        await expectNoNewsAfterReload(page);
+    });
+}
+
+test('the full list of changes starts collapsed and opens', async ({
     page,
 }) => {
-    await returnHaving(page, 0);
+    await returnHaving(page, 2);
     await page.goto('/');
 
     const dialog = newsDialog(page);
-    await expect(
-        dialog.getByRole('heading', { name: 'Mono type planner' }),
-    ).toBeVisible();
-    await expect(
-        dialog.getByRole('heading', {
-            name: 'Keep your games in Google Drive',
-        }),
-    ).toBeVisible();
-    await expect(
-        dialog.getByRole('link', { name: 'Privacy policy' }),
-    ).toHaveAttribute('href', '/privacy.html');
+    const ivCalculatorLink = dialog.getByRole('button', {
+        name: 'IV calculator',
+    });
+    await expect(ivCalculatorLink).toBeHidden();
 
-    await dialog.getByRole('button', { name: 'Got it' }).click();
-    await expect(dialog).toHaveCount(0);
-    expect((await storedCheckpoint(page)).acknowledgedThrough).toBe(2);
-
-    await page.reload();
-    await expect(
-        page.getByRole('heading', { name: 'Stored games' }),
-    ).toBeVisible();
-    await expect(newsDialog(page)).toHaveCount(0);
+    await dialog.getByText('Show full list of changes').click();
+    await expect(ivCalculatorLink).toBeVisible();
 });
 
 test('closing the popup with Escape counts as seen', async ({ page }) => {
-    await returnHaving(page, 1);
+    await returnHaving(page, 2);
+    await page.goto('/');
+
+    await expect(newsDialog(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(newsDialog(page)).toHaveCount(0);
+
+    await expectNoNewsAfterReload(page);
+});
+
+test('the IV calculator link opens it and counts as seen', async ({ page }) => {
+    await returnHaving(page, 2);
     await page.goto('/');
 
     const dialog = newsDialog(page);
-    await expect(
-        dialog.getByRole('heading', {
-            name: 'Keep your games in Google Drive',
-        }),
-    ).toBeVisible();
-    await expect(
-        dialog.getByRole('heading', { name: 'Mono type planner' }),
-    ).toHaveCount(0);
-
-    await page.keyboard.press('Escape');
-    await expect(dialog).toHaveCount(0);
-
-    await page.reload();
-    await expect(
-        page.getByRole('heading', { name: 'Stored games' }),
-    ).toBeVisible();
+    await dialog.getByText('Show full list of changes').click();
+    await dialog.getByRole('button', { name: 'IV calculator' }).click();
     await expect(newsDialog(page)).toHaveCount(0);
-});
-
-test('the planner action opens the planner and counts as seen', async ({
-    page,
-}) => {
-    await returnHaving(page, 0);
-    await page.goto('/');
-
-    await newsDialog(page)
-        .getByRole('button', { name: 'Open the planner' })
-        .click();
-    await expect(newsDialog(page)).toHaveCount(0);
-    await expect(page).toHaveURL(/#\/mono-planner$/);
-    expect((await storedCheckpoint(page)).acknowledgedThrough).toBe(2);
+    await expect(page).toHaveURL(/#\/iv-calculator$/);
+    expect((await storedCheckpoint(page)).acknowledgedThrough).toBe(LATEST);
 });
 
 test('closing the popup in one tab closes it in the others', async ({

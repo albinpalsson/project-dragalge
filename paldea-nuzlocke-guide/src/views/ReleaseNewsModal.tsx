@@ -1,8 +1,7 @@
-import { css, cx } from '@project-dragalge/css-in-js';
+import { css } from '@project-dragalge/css-in-js';
 import type { ReleaseNewsDismissal } from '../analytics/events';
 import { Button } from '../components/Button';
 import { Modal } from '../components/Modal';
-import { textLink } from '../components/text-link';
 import type { ReleaseNews } from '../release-news';
 import type { ActiveView } from '../router';
 
@@ -23,44 +22,24 @@ export function ReleaseNewsModal({
     const shownThrough = Math.max(...news.map((item) => item.number));
     const dismiss = (via: ReleaseNewsDismissal) =>
         onAcknowledge(shownThrough, via);
+    const openView = (view: ActiveView) => {
+        dismiss('action');
+        onNavigate(view);
+    };
 
     return (
         <Modal title="What's new" onClose={() => dismiss('close')}>
             <div className={content}>
-                {news.map(({ number, title, paragraphs, action, link }) => (
+                {news.map(({ number, date, title, Body }) => (
                     <section
                         key={number}
                         className={newsItem}
                         aria-labelledby={`release-news-${number}`}
                     >
-                        <h3 id={`release-news-${number}`}>{title}</h3>
-                        {paragraphs.map((paragraph) => (
-                            <p key={paragraph}>{paragraph}</p>
-                        ))}
-                        {(action || link) && (
-                            <div className={links}>
-                                {action && (
-                                    <button
-                                        type="button"
-                                        className={textLink}
-                                        onClick={() => {
-                                            dismiss('action');
-                                            onNavigate(action.view);
-                                        }}
-                                    >
-                                        {action.label}
-                                    </button>
-                                )}
-                                {link && (
-                                    <a
-                                        className={cx(textLink, quietLink)}
-                                        href={link.href}
-                                    >
-                                        {link.label}
-                                    </a>
-                                )}
-                            </div>
-                        )}
+                        <h3 id={`release-news-${number}`}>
+                            {date}: {title}
+                        </h3>
+                        <Body openView={openView} />
                     </section>
                 ))}
                 <Button
@@ -81,14 +60,28 @@ const content = css`
   padding: var(--space-2);
 `;
 
+// Bodies are plain markup and take their spacing and colours from here.
 const newsItem = css`
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  color: var(--color-text-secondary);
 
   h3,
-  p {
+  h4,
+  p,
+  ul,
+  details {
     margin: 0;
+  }
+
+  ul {
+    padding-left: var(--space-5);
+  }
+
+  li + li,
+  h4 + ul {
+    margin-top: var(--space-1);
   }
 
   /* Quieter than the modal title, but set off from the text below it: body
@@ -99,20 +92,16 @@ const newsItem = css`
     color: var(--color-text);
   }
 
-  p {
-    color: var(--color-text-secondary);
+  h4 {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
   }
-`;
 
-const links = css`
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
-`;
-
-const quietLink = css`
-  && {
-    font-weight: normal;
+  summary {
+    cursor: pointer;
+    color: var(--color-text);
   }
 `;
 
